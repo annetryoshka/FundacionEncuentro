@@ -221,6 +221,7 @@ test(
 
     const res = await verHistorial(casoA.id, "terapeutaA");
     assert.equal(res.status, 200);
+    assert.equal(res.headers.get("cache-control"), "private, no-store");
     const historial = await res.json();
 
     assert.deepEqual(Object.keys(historial).sort(), [
