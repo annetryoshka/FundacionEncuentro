@@ -175,6 +175,7 @@ test(
   async () => {
     const res = await guardarFicha(casoA.id, fichaValida, "terapeutaA");
     assert.equal(res.status, 200);
+    assert.equal(res.headers.get("cache-control"), "private, no-store");
     const { diagnostico: creadaFicha } = await res.json();
     assert.equal(creadaFicha.casoId, casoA.id);
     assert.equal(creadaFicha.fecha, "2026-10-12");
@@ -189,6 +190,7 @@ test(
 
     const recarga = await verFicha(casoA.id, "terapeutaA");
     assert.equal(recarga.status, 200);
+    assert.equal(res.headers.get("cache-control"), "private, no-store");
     assert.deepEqual((await recarga.json()).diagnostico, creadaFicha);
   },
 );

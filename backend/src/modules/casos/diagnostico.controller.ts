@@ -18,6 +18,7 @@ export class DiagnosticoController {
   constructor(private readonly diagnostico: DiagnosticoService) {}
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Consultar diagnóstico del caso autorizado' })
   @ApiResponse({ status: 200, description: 'Ficha actual o diagnostico: null.' })
   @ApiResponse({ status: 400, description: 'UUID inválido.' })
@@ -42,6 +43,7 @@ export class DiagnosticoController {
   }
 
   @Put()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({
     summary: 'Crear o reemplazar la ficha de diagnóstico',
     description: 'Conserva creadora y fecha de creación al actualizar.',

@@ -1,5 +1,5 @@
 import {
-  Controller, Get, Param, ParseUUIDPipe,
+  Controller, Get, Param, ParseUUIDPipe, Header,
 } from '@nestjs/common';
 import {
   ApiBearerAuth, ApiOperation, ApiResponse, ApiTags,
@@ -17,6 +17,7 @@ export class HistorialController {
   constructor(private readonly historial: HistorialService) {}
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({
     summary: 'Consultar historial clínico del caso autorizado',
     description:
