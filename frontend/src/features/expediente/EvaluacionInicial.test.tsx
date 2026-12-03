@@ -19,7 +19,7 @@ describe('FE-128 · evaluación inicial y diagnóstico opcional', () => {
     expect(await screen.findByText('Entrevista inicial QA sin diagnóstico')).toBeInTheDocument()
     await usuario.click(screen.getByRole('link', { name: 'Ver diagnóstico' }))
     expect(await screen.findByText('Entrevista inicial QA sin diagnóstico')).toBeInTheDocument()
-    expect(screen.getAllByText('Sin registro')).toHaveLength(3)
+    expect(screen.getAllByText('Sin registro')).toHaveLength(5)
   })
 
   it('un diagnóstico escrito no sustituye la evaluación obligatoria', async () => {

@@ -21,11 +21,13 @@ describe('Ficha de diagnóstico', () => {
     expect(await screen.findByText('Ficha de diagnóstico guardada.')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Evaluación del 3 de noviembre de 2026' })).toBeInTheDocument()
     expect(screen.getByText('Conflicto parental')).toBeInTheDocument()
-    expect(screen.getAllByText('Sin registro')).toHaveLength(2)
+    expect(screen.getAllByText('Sin registro')).toHaveLength(4)
     expect(screen.getByText(/Creada por Sofía Mamani \(tú\)/)).toBeInTheDocument()
     expect(cuerpo(llamadas(fetchEspia, 'PUT', `/api/carpetas/${CARPETA_VACIA_DE_SOFIA}/diagnostico`)[0])).toEqual({
       fecha: '2026-11-03',
       evaluacionInicial: 'Entrevista inicial QA',
+      informacionComplementaria: null,
+      historiaEventosSignificativos: null,
       diagnosticoIngreso: 'Conflicto parental',
       hipotesisRelacional: null,
       comentariosClinicos: null,

@@ -36,6 +36,8 @@ export interface DiagnosticoSim {
   casoId: string
   fecha: string
   evaluacionInicial?: string | null
+  informacionComplementaria?: string | null
+  historiaEventosSignificativos?: string | null
   diagnosticoIngreso: string | null
   hipotesisRelacional: string | null
   comentariosClinicos: string | null
@@ -318,11 +320,11 @@ function cambiarCumplimiento(ctx: Contexto, caso: CasoVisible, id: string) {
 const diagnosticoDe = (ctx: Contexto, casoId: string) => ctx.expediente.diagnosticos.find((d) => d.casoId === casoId)
 
 function guardarDiagnostico(ctx: Contexto, caso: CasoVisible) {
-  const { fecha, evaluacionInicial, diagnosticoIngreso, hipotesisRelacional, comentariosClinicos } = ctx.cuerpo
+  const { fecha, evaluacionInicial, informacionComplementaria, historiaEventosSignificativos, diagnosticoIngreso, hipotesisRelacional, comentariosClinicos } = ctx.cuerpo
   const errores: string[] = []
   if (!fechaValida(fecha)) errores.push('fecha must be a valid ISO 8601 date string')
   if (!conTexto(evaluacionInicial)) errores.push('La evaluación inicial es obligatoria')
-  for (const valor of [evaluacionInicial, diagnosticoIngreso, hipotesisRelacional, comentariosClinicos]) {
+  for (const valor of [evaluacionInicial, informacionComplementaria, historiaEventosSignificativos, diagnosticoIngreso, hipotesisRelacional, comentariosClinicos]) {
     if (valor !== undefined && valor !== null && (typeof valor !== 'string' || valor.length > 10000)) {
       errores.push('Los textos deben tener hasta 10000 caracteres')
     }
@@ -336,6 +338,8 @@ function guardarDiagnostico(ctx: Contexto, caso: CasoVisible) {
     casoId: caso.id,
     fecha: fecha as string,
     evaluacionInicial: (evaluacionInicial as string).trim(),
+    informacionComplementaria: informacionComplementaria === undefined ? previo?.informacionComplementaria ?? null : texto(informacionComplementaria),
+    historiaEventosSignificativos: historiaEventosSignificativos === undefined ? previo?.historiaEventosSignificativos ?? null : texto(historiaEventosSignificativos),
     diagnosticoIngreso: texto(diagnosticoIngreso),
     hipotesisRelacional: texto(hipotesisRelacional),
     comentariosClinicos: texto(comentariosClinicos),

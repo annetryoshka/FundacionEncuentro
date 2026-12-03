@@ -20,6 +20,18 @@ export class GuardarDiagnosticoDto {
   @ValidateIf((_obj, valor) => valor !== undefined && valor !== null)
   @IsString()
   @MaxLength(10000)
+  informacionComplementaria?: string | null;
+
+  @ApiPropertyOptional({ nullable: true, maxLength: 10000 })
+  @ValidateIf((_obj, valor) => valor !== undefined && valor !== null)
+  @IsString()
+  @MaxLength(10000)
+  historiaEventosSignificativos?: string | null;
+
+  @ApiPropertyOptional({ nullable: true, maxLength: 10000 })
+  @ValidateIf((_obj, valor) => valor !== undefined && valor !== null)
+  @IsString()
+  @MaxLength(10000)
   diagnosticoIngreso?: string | null;
 
   @ApiPropertyOptional({ nullable: true, maxLength: 10000 })

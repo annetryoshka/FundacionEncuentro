@@ -76,7 +76,7 @@ test('I1 · sistémico del caso A: identificación, evaluación vigente y solo l
   assert.equal(r.status, 201, JSON.stringify(r.cuerpo));
   const v = r.cuerpo;
   assert.equal(v.estado, 'borrador');
-  assert.equal(v.versionPlantilla, 'fe151-sistemica-v3');
+  assert.equal(v.versionPlantilla, 'fe151-sistemica-v4');
   assert.deepEqual(v.secciones.map((s) => s.titulo), [
     'Identificación', 'Profesional responsable', 'Evaluación', 'Intervención y evolución', 'Conclusiones y recomendaciones',
   ]);

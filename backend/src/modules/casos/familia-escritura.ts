@@ -10,6 +10,7 @@ const CAMPOS = {
   edadReferida: 'edad_referida',
   fechaReferencia: 'fecha_referencia',
   ocupacion: 'ocupacion',
+  nivelEducativo: 'nivel_educativo',
   lugarTrabajoEstudio: 'lugar_trabajo_estudio',
   conviveConPaciente: 'convive_con_paciente',
   observaciones: 'observaciones',

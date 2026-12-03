@@ -93,6 +93,8 @@ function VistaDiagnostico({ carpeta }: { carpeta: CarpetaDetalle }) {
         </div>
         <dl className="mt-5 space-y-5">
           <Campo titulo="Evaluación inicial">{ficha.evaluacionInicial ?? 'Sin evaluación inicial registrada'}</Campo>
+          <Campo titulo="Información complementaria">{ficha.informacionComplementaria}</Campo>
+          <Campo titulo="Historia de eventos significativos">{ficha.historiaEventosSignificativos}</Campo>
           <Campo titulo="Diagnóstico de ingreso">{ficha.diagnosticoIngreso}</Campo>
           <Campo titulo="Hipótesis relacional">{ficha.hipotesisRelacional}</Campo>
           <Campo titulo="Comentarios clínicos">{ficha.comentariosClinicos}</Campo>
@@ -131,6 +133,8 @@ function FormularioDiagnostico({
 }) {
   const [fecha, setFecha] = useState(actual?.fecha ?? hoyIso())
   const [evaluacionInicial, setEvaluacionInicial] = useState(actual?.evaluacionInicial ?? '')
+  const [informacionComplementaria, setInformacionComplementaria] = useState(actual?.informacionComplementaria ?? '')
+  const [historiaEventosSignificativos, setHistoriaEventosSignificativos] = useState(actual?.historiaEventosSignificativos ?? '')
   const [diagnosticoIngreso, setDiagnosticoIngreso] = useState(actual?.diagnosticoIngreso ?? '')
   const [hipotesisRelacional, setHipotesis] = useState(actual?.hipotesisRelacional ?? '')
   const [comentariosClinicos, setComentarios] = useState(actual?.comentariosClinicos ?? '')
@@ -159,6 +163,8 @@ function FormularioDiagnostico({
         await guardarDiagnostico(carpetaId, {
           fecha,
           evaluacionInicial: evaluacionInicial.trim(),
+          informacionComplementaria: informacionComplementaria.trim() || null,
+          historiaEventosSignificativos: historiaEventosSignificativos.trim() || null,
           diagnosticoIngreso: diagnosticoIngreso.trim() || null,
           hipotesisRelacional: hipotesisRelacional.trim() || null,
           comentariosClinicos: comentariosClinicos.trim() || null,
@@ -203,6 +209,20 @@ function FormularioDiagnostico({
               }
             }}
             error={errores.evaluacionInicial}
+          />
+        </div>
+        <div data-recorrido="complemento-diagnostico" className="space-y-5">
+          <AreaTexto
+            etiqueta="Información complementaria (opcional)"
+            value={informacionComplementaria}
+            maxLength={LIMITE_TEXTO_LARGO}
+            onChange={(e) => setInformacionComplementaria(e.target.value)}
+          />
+          <AreaTexto
+            etiqueta="Historia de eventos significativos (opcional)"
+            value={historiaEventosSignificativos}
+            maxLength={LIMITE_TEXTO_LARGO}
+            onChange={(e) => setHistoriaEventosSignificativos(e.target.value)}
           />
         </div>
         <AreaTexto

@@ -34,6 +34,7 @@ export class FamiliaService {
                     'edadReferida', f.edad_referida,
                     'fechaReferencia', f.fecha_referencia,
                     'ocupacion', f.ocupacion,
+                    'nivelEducativo', f.nivel_educativo,
                     'lugarTrabajoEstudio', f.lugar_trabajo_estudio,
                     'conviveConPaciente', f.convive_con_paciente,
                     'observaciones', f.observaciones,

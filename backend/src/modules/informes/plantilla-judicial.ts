@@ -11,7 +11,7 @@ export function definirPlantillaJudicial(
 
   return {
     tipo: 'judicial',
-    versionPlantilla: 'fe151-judicial-v3',
+    versionPlantilla: 'fe151-judicial-v4',
     comprobaciones: [
       { campo: 'paciente.nombreCompleto', presente: Boolean(origen.paciente.nombreCompleto.trim()) },
       { campo: 'judicial.juzgado', presente: Boolean(juzgado) },
@@ -35,6 +35,12 @@ export function definirPlantillaJudicial(
         { titulo: 'Objeto del informe', contenido: objetoInforme },
         ...(diagnostico.evaluacionInicial
           ? [{ titulo: 'Evaluación inicial', contenido: diagnostico.evaluacionInicial }]
+          : []),
+        ...(diagnostico.informacionComplementaria
+          ? [{ titulo: 'Información complementaria', contenido: diagnostico.informacionComplementaria }]
+          : []),
+        ...(diagnostico.historiaEventosSignificativos
+          ? [{ titulo: 'Historia de eventos significativos', contenido: diagnostico.historiaEventosSignificativos }]
           : []),
         {
           titulo: 'Intervención y observaciones',

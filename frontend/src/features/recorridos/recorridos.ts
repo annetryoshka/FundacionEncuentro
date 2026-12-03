@@ -343,7 +343,7 @@ const DIAGNOSTICO: PasoRecorrido[] = [
   {
     elemento: 'evaluacion-inicial',
     titulo: 'Evaluación inicial',
-    texto: 'Es lo único obligatorio. El diagnóstico, la hipótesis y los comentarios se pueden completar después.',
+    texto: 'Completa la evaluación inicial. Debajo puedes añadir información complementaria y la historia de eventos significativos; ambos espacios son opcionales.',
   },
   {
     elemento: 'guardar-ficha',
@@ -367,7 +367,7 @@ const FAMILIA: PasoRecorrido[] = [
   {
     elemento: 'lista-familia',
     titulo: 'Integrantes',
-    texto: 'Cada tarjeta es una persona: parentesco, nombre, edad, ocupación y si vive con el paciente.',
+    texto: 'Cada tarjeta muestra una persona, su relación con el paciente, edad, nivel de educación, ocupación y convivencia.',
   },
   {
     elemento: 'editar-familia',
@@ -378,7 +378,7 @@ const FAMILIA: PasoRecorrido[] = [
     elemento: 'agregar-integrante',
     titulo: 'Agregar a alguien',
     texto:
-      'Pulsa «Agregar integrante» por cada persona. Si no conoces un dato, déjalo vacío. Para sacar a alguien, usa «Quitar integrante» en su tarjeta.',
+      'Pulsa «Agregar integrante» por cada familiar o contacto. Para alguien sin parentesco, elige «Contacto de referencia». Puedes dejar vacíos los datos desconocidos.',
   },
   {
     elemento: 'guardar-familia',

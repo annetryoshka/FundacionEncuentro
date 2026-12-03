@@ -61,6 +61,8 @@ export interface Diagnostico {
   casoId: string
   fecha: string
   evaluacionInicial: string | null
+  informacionComplementaria?: string | null
+  historiaEventosSignificativos?: string | null
   diagnosticoIngreso: string | null
   hipotesisRelacional: string | null
   comentariosClinicos: string | null
@@ -73,6 +75,8 @@ export interface Diagnostico {
 export interface DiagnosticoAGuardar {
   fecha: string
   evaluacionInicial: string
+  informacionComplementaria?: string | null
+  historiaEventosSignificativos?: string | null
   diagnosticoIngreso: string | null
   hipotesisRelacional: string | null
   comentariosClinicos: string | null

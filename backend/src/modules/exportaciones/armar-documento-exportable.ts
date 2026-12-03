@@ -72,13 +72,15 @@ export function armarDocumentoExportable(
   ]);
   agregarCampos('', datos.diagnostico, [
     ['evaluacionInicial', 'Evaluación inicial'],
+    ['informacionComplementaria', 'Información complementaria'],
+    ['historiaEventosSignificativos', 'Historia de eventos significativos'],
     ['diagnosticoIngreso', 'Diagnóstico de ingreso'],
     ['hipotesisRelacional', 'Hipótesis relacional'],
     ['comentariosClinicos', 'Comentarios clínicos'],
   ]);
 
   lista(objeto(datos.familia).integrantes).forEach((integrante, indice) => {
-    agregarCampos(`Familiar ${indice + 1} · `, integrante, [
+    agregarCampos(`${integrante.parentesco === 'contacto' ? 'Contacto' : 'Familiar'} ${indice + 1} · `, integrante, [
       ['nombreCompleto', 'Nombre'],
       ['parentesco', 'Parentesco', 'parentesco'],
       ['parentescoDetalle', 'Detalle del parentesco'],
@@ -86,6 +88,7 @@ export function armarDocumentoExportable(
       ['edadReferida', 'Edad referida'],
       ['fechaReferencia', 'Fecha de referencia', 'fecha'],
       ['ocupacion', 'Ocupación'],
+      ['nivelEducativo', 'Nivel de educación'],
       ['lugarTrabajoEstudio', 'Lugar de trabajo o estudio'],
       ['conviveConPaciente', 'Convive con el paciente'],
       ['observaciones', 'Observaciones'],

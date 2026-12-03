@@ -1,5 +1,9 @@
 # FE-123 · Ficha familiar y diagnóstico vigente
 
+La ampliación de Sprint 4 se especifica en
+[FE-218: campos educativos y complementarios](../sprint-4/FE-218-campos-ficha.md).
+Es un contrato adicional; no acredita que los campos nuevos ya estén implementados.
+
 **Responsable:** Andrea Carolina Narváez Ortega.
 
 **Fecha:** 23/11/2026.

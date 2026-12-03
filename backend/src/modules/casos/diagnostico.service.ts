@@ -10,6 +10,8 @@ interface Ficha {
   fecha: string;
   contenido: {
     evaluacionInicial?: string | null;
+    informacionComplementaria?: string | null;
+    historiaEventosSignificativos?: string | null;
     diagnosticoIngreso?: string | null;
     hipotesisRelacional?: string | null;
     comentariosClinicos?: string | null;
@@ -93,6 +95,8 @@ export class DiagnosticoService {
                 ficha_id as "fichaId",
                 to_char(ficha_fecha, 'YYYY-MM-DD') as "fichaFecha",
                 evaluacion_inicial as "evaluacionInicial",
+                informacion_complementaria as "informacionComplementaria",
+                historia_eventos_significativos as "historiaEventosSignificativos",
                 diagnostico_ingreso as "diagnosticoIngreso",
                 hipotesis_relacional as "hipotesisRelacional",
                 comentarios_clinicos as "comentariosClinicos",
@@ -121,6 +125,13 @@ export class DiagnosticoService {
   ) {
     const contenido = {
       evaluacionInicial: dto.evaluacionInicial.trim(),
+      // Omitir conserva el dato de clientes nuevos; null lo limpia explícitamente.
+      ...(dto.informacionComplementaria === undefined ? {} : {
+        informacionComplementaria: dto.informacionComplementaria?.trim() || null,
+      }),
+      ...(dto.historiaEventosSignificativos === undefined ? {} : {
+        historiaEventosSignificativos: dto.historiaEventosSignificativos?.trim() || null,
+      }),
       diagnosticoIngreso: dto.diagnosticoIngreso?.trim() || null,
       hipotesisRelacional: dto.hipotesisRelacional?.trim() || null,
       comentariosClinicos: dto.comentariosClinicos?.trim() || null,
@@ -155,6 +166,8 @@ export class DiagnosticoService {
       casoId: fila.caso_id,
       fecha: fila.fecha,
       evaluacionInicial: fila.contenido.evaluacionInicial ?? null,
+      informacionComplementaria: fila.contenido.informacionComplementaria ?? null,
+      historiaEventosSignificativos: fila.contenido.historiaEventosSignificativos ?? null,
       diagnosticoIngreso: fila.contenido.diagnosticoIngreso ?? null,
       hipotesisRelacional: fila.contenido.hipotesisRelacional ?? null,
       comentariosClinicos: fila.contenido.comentariosClinicos ?? null,

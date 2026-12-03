@@ -21,6 +21,10 @@ export function ResumenFamilia({ familiares }: { familiares: Familiar[] }) {
             <span className="block text-suave">{textoEdad(f, fechaLarga)}</span>
             <dl className="mt-1 text-sm">
               <div>
+                <dt className="inline font-medium">Nivel de educación: </dt>
+                <dd className="inline">{f.nivelEducativo || 'Sin dato'}</dd>
+              </div>
+              <div>
                 <dt className="inline font-medium">Ocupación: </dt>
                 <dd className="inline">{f.ocupacion || 'Desconocida'}</dd>
               </div>

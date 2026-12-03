@@ -28,6 +28,7 @@ export interface FamiliarSim {
   edadReferida: number | null
   fechaReferencia: string | null
   ocupacion: string | null
+  nivelEducativo?: string | null
   lugarTrabajoEstudio: string | null
   conviveConPaciente: boolean | null
   observaciones: string | null
@@ -238,6 +239,7 @@ const PARENTESCOS = [
   'tutor',
   'tutora',
   'otro',
+  'contacto',
 ]
 const CAMPOS_FAMILIAR = [
   'parentesco',
@@ -247,6 +249,7 @@ const CAMPOS_FAMILIAR = [
   'edadReferida',
   'fechaReferencia',
   'ocupacion',
+  'nivelEducativo',
   'lugarTrabajoEstudio',
   'conviveConPaciente',
   'observaciones',
@@ -271,6 +274,7 @@ function valido(f: Omit<FamiliarSim, 'id' | 'creadoPor' | 'creadoEn' | 'actualiz
     (f.parentesco === 'otro' ? Boolean(f.parentescoDetalle?.trim()) : f.parentescoDetalle === null) &&
     largo(f.nombreCompleto, 150) &&
     largo(f.ocupacion, 200) &&
+    largo(f.nivelEducativo ?? null, 150) &&
     largo(f.lugarTrabajoEstudio, 150) &&
     largo(f.observaciones, 2000) &&
     (f.fechaNacimiento === null || (fechaValida(f.fechaNacimiento) && f.fechaNacimiento <= hoy())) &&
@@ -369,6 +373,8 @@ function diagnosticoVigente(ctx: Contexto3, caso: CasoSprint3) {
     fichaId: ficha.id,
     fichaFecha: ficha.fecha,
     evaluacionInicial: ficha.evaluacionInicial ?? null,
+    informacionComplementaria: ficha.informacionComplementaria ?? null,
+    historiaEventosSignificativos: ficha.historiaEventosSignificativos ?? null,
     diagnosticoIngreso: ficha.diagnosticoIngreso,
     hipotesisRelacional: ficha.hipotesisRelacional,
     comentariosClinicos: ficha.comentariosClinicos,
@@ -850,6 +856,8 @@ function generarInformeSim(ctx: Contexto3, caso: CasoSprint3) {
         : []),
       { titulo: 'Objeto del informe', contenido: objeto },
       ...(diag?.evaluacionInicial ? [{ titulo: 'Evaluación inicial', contenido: diag.evaluacionInicial }] : []),
+      ...(diag?.informacionComplementaria ? [{ titulo: 'Información complementaria', contenido: diag.informacionComplementaria }] : []),
+      ...(diag?.historiaEventosSignificativos ? [{ titulo: 'Historia de eventos significativos', contenido: diag.historiaEventosSignificativos }] : []),
       { titulo: 'Intervención y observaciones', contenido: seguimiento || 'Sin sesiones seleccionadas.' },
       { titulo: 'Conclusiones', contenido: 'Pendiente de redacción profesional.' },
     ]
@@ -863,7 +871,7 @@ function generarInformeSim(ctx: Contexto3, caso: CasoSprint3) {
       {
         titulo: 'Evaluación',
         contenido:
-          [diag?.evaluacionInicial, diag?.diagnosticoIngreso, diag?.hipotesisRelacional].filter(Boolean).join('\n') ||
+          [diag?.evaluacionInicial, diag?.informacionComplementaria, diag?.historiaEventosSignificativos, diag?.diagnosticoIngreso, diag?.hipotesisRelacional].filter(Boolean).join('\n') ||
           'Sin datos registrados.',
       },
       { titulo: 'Intervención y evolución', contenido: seguimiento || 'Sin sesiones seleccionadas.' },
@@ -1569,6 +1577,8 @@ function contenidoPaquete(ctx: Contexto3, p: PaqueteSim) {
         ? {
             origen: 'ficha',
             ...(diag.evaluacionInicial ? { evaluacionInicial: diag.evaluacionInicial } : {}),
+            ...(diag.informacionComplementaria ? { informacionComplementaria: diag.informacionComplementaria } : {}),
+            ...(diag.historiaEventosSignificativos ? { historiaEventosSignificativos: diag.historiaEventosSignificativos } : {}),
             diagnosticoIngreso: diag.diagnosticoIngreso,
             hipotesisRelacional: diag.hipotesisRelacional,
             comentariosClinicos: diag.comentariosClinicos,
