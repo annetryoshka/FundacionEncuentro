@@ -1,5 +1,10 @@
 # FE-86 · Reglas y ejemplos de pago por sesión
 
+Actualización de Sprint 4 en [FE-227](../sprint-4/FE-227-permisos-consentimiento.md):
+se conserva un pago por sesión mediante QR/transferencia. La política de
+corrección/anulación (DEC-P03) sigue pendiente y no se implementa un reemplazo
+mediante un segundo POST.
+
 Propuesta funcional para FE-7. Administración registra y consulta pagos. El pago se vincula con una sesión del mismo caso.
 
 | Campo | Regla |
