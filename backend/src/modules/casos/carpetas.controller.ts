@@ -1,4 +1,4 @@
-import {Body, Controller, Get, Param, Query, ParseUUIDPipe, Put, Patch} from '@nestjs/common';
+import {Body, Controller, Get, Header, Param, Query, ParseUUIDPipe, Put, Patch} from '@nestjs/common';
 import { CarpetaAutorizadaRespuestaDto } from './dto/carpeta-autorizada-respuesta.dto.js';
 import { Roles } from '../../common/decorators/roles.decorator.js';
 import { UsuarioActual } from '../../common/decorators/usuario-actual.decorator.js';
@@ -27,6 +27,7 @@ export class CarpetasController {
   ) {}
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @Roles('administrador', 'terapeuta')
   @ApiOperation({
     summary: 'Listar carpetas',
@@ -43,6 +44,7 @@ export class CarpetasController {
 
   //consultar una carpeta con autorización por caso
   @Get(':id')
+  @Header('Cache-Control', 'private, no-store')
   @Roles('administrador', 'terapeuta')
   @ApiOperation({
     summary: 'Consultar carpeta autorizada',
@@ -144,6 +146,7 @@ export class CarpetasController {
   }
   
   @Get(':id/constancia')
+  @Header('Cache-Control', 'private, no-store')
 @Roles('administrador', 'terapeuta')
 @ApiOperation({ summary: 'Consultar origen y constancia de consentimiento' })
 @ApiResponse({ status: 200, description: 'Constancia actual o null si no existe.' })

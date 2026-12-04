@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query,
+  Body, Controller, Get, Header, Param, ParseUUIDPipe, Patch, Post, Query,
 } from '@nestjs/common';
 import {
   ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags,
@@ -49,6 +49,7 @@ export class CasosController {
   }
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @Roles('administrador', 'terapeuta')
   @ApiOperation({
     summary: 'Listar casos autorizados',
@@ -71,6 +72,7 @@ export class CasosController {
   }
 
   @Get(':id')
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({
     summary: 'Obtener caso por ID',
     description: 'Consulta la información de un caso. Solo administradores.',

@@ -7,10 +7,10 @@ import { hayErrores, validarLogin, type ErroresLogin } from './validacion'
 
 /** FE-21 · Formulario de acceso (historia FE-20). */
 export function PaginaLogin() {
-  const { usuario, recuperando, guardarSesion, avisoSalida } = useSesion()
+  const { usuario, recuperando, guardarSesion, avisoSalida, destinoTrasLogin } = useSesion()
   const navegar = useNavigate()
   const ubicacion = useLocation()
-  const destino = (ubicacion.state as { desde?: string } | null)?.desde ?? '/inicio'
+  const desde = (ubicacion.state as { desde?: string } | null)?.desde
 
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
@@ -26,7 +26,7 @@ export function PaginaLogin() {
   const refErrorServidor = useRef<HTMLDivElement>(null)
   const id = useId()
 
-  if (usuario) return <Navigate to={destino} replace />
+  if (usuario) return <Navigate to={destinoTrasLogin(usuario.id, desde)} replace />
   if (recuperando) return null
 
   // Tras el primer intento, los errores se corrigen mientras la persona escribe.
@@ -55,7 +55,7 @@ export function PaginaLogin() {
     try {
       const respuesta = await iniciarSesion({ email: correo.trim(), password: contrasena })
       guardarSesion(respuesta)
-      navegar(destino, { replace: true })
+      navegar(destinoTrasLogin(respuesta.usuario.id, desde), { replace: true })
     } catch (error) {
       // La contraseña no se conserva tras un intento fallido.
       setContrasena('')

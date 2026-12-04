@@ -22,7 +22,7 @@ export interface PasoRecorrido {
 const MENU: PasoRecorrido = {
   elemento: 'menu',
   titulo: 'Menú',
-  texto: 'Estas pestañas te llevan a cada sección. Siempre están arriba, en todas las pantallas.',
+  texto: 'Desde aquí puedes ir a cada sección. En celular, pulsa «Menú» para mostrar las opciones; en una pantalla grande verás las pestañas arriba.',
 }
 
 const PAGINACION: PasoRecorrido = {

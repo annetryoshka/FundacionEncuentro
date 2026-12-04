@@ -71,25 +71,28 @@ export function PaginaGastos() {
         descripcion="Gastos de funcionamiento de la Fundación: internet, electricidad, alquiler y otros. Solo administración."
       />
 
-      <nav aria-label="Mes" className="flex flex-wrap items-center gap-2" data-recorrido="gastos-mes">
-        <Boton variante="secundario" icono="anterior" onClick={() => irA(moverMes(mes, -1))}>
-          <span className="sr-only">Mes anterior</span>
-        </Boton>
-        <label className="sr-only" htmlFor="gastos-mes">
-          Mes
-        </label>
-        <input
-          id="gastos-mes"
-          type="month"
-          value={mes}
-          max={mesActual()}
-          onChange={(e) => MES.test(e.target.value) && irA(e.target.value)}
-          className="rounded-full border border-linea bg-white px-4 py-2.5 font-semibold text-texto"
-        />
-        <Boton variante="secundario" disabled={mes >= mesActual()} onClick={() => irA(moverMes(mes, 1))}>
-          <span className="sr-only">Mes siguiente</span>
-          <Icono nombre="siguiente" className="size-[1.125rem]" />
-        </Boton>
+      <nav aria-label="Mes" className="flex flex-wrap items-center gap-x-3 gap-y-2" data-recorrido="gastos-mes">
+        {/* FE-224: en celular las flechas y el mes quedan en una sola fila; el nombre del mes va debajo. */}
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <Boton variante="secundario" icono="anterior" onClick={() => irA(moverMes(mes, -1))}>
+            <span className="sr-only">Mes anterior</span>
+          </Boton>
+          <label className="sr-only" htmlFor="gastos-mes">
+            Mes
+          </label>
+          <input
+            id="gastos-mes"
+            type="month"
+            value={mes}
+            max={mesActual()}
+            onChange={(e) => MES.test(e.target.value) && irA(e.target.value)}
+            className="min-w-0 flex-1 rounded-full border border-linea bg-white px-4 py-2.5 font-semibold text-texto sm:flex-none"
+          />
+          <Boton variante="secundario" disabled={mes >= mesActual()} onClick={() => irA(moverMes(mes, 1))}>
+            <span className="sr-only">Mes siguiente</span>
+            <Icono nombre="siguiente" className="size-[1.125rem]" />
+          </Boton>
+        </div>
         <h2 className="ml-1 text-lg font-semibold text-verde-oscuro first-letter:uppercase">{nombreMes(mes)}</h2>
       </nav>
 

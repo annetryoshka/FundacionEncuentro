@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post,
+  Body, Controller, Get, Header, HttpCode, Param, ParseUUIDPipe, Post,
 } from '@nestjs/common';
 import {
   ApiBearerAuth, ApiOperation, ApiResponse, ApiTags,
@@ -18,6 +18,7 @@ export class PagosController {
   constructor(private readonly pagos: PagosService) {}
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Consultar pagos del caso; solo administración' })
   @ApiResponse({ status: 200, description: 'Pagos guardados del caso.' })
   @ApiResponse({ status: 400, description: 'UUID inválido.' })

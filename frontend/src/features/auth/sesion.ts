@@ -11,6 +11,11 @@ export interface EstadoSesion {
   /** Limpia inmediatamente el estado local y después intenta revocar en el backend. */
   cerrarSesion: () => Promise<void>
   tieneRol: (...roles: Rol[]) => boolean
+  /**
+   * A dónde ir después de iniciar sesión (FE-230). Vuelve a `desde` solo si es una ruta interna
+   * y si quien entra es la misma persona cuya sesión se cerró; si no, a /inicio.
+   */
+  destinoTrasLogin: (usuarioId: string, desde: string | undefined) => string
 }
 
 export const ContextoSesion = createContext<EstadoSesion | null>(null)

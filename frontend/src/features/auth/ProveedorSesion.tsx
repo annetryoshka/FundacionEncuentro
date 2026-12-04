@@ -7,6 +7,8 @@ import type { RespuestaSesion, Rol, UsuarioSesion } from './tipos'
 /** Propuesta de FE-20, pendiente de confirmar con la fundación. */
 export const MINUTOS_INACTIVIDAD = 30
 const AVISO_VENCIDA = 'Tu sesión terminó. Vuelve a iniciar sesión.'
+const AVISO_SIN_ACCESO =
+  'Tu cuenta ya no tiene acceso al sistema y cerramos la sesión. Si crees que es un error, consúltalo con la dirección del centro.'
 const AVISO_INACTIVIDAD = `Cerramos tu sesión tras ${MINUTOS_INACTIVIDAD} minutos sin actividad, para proteger la información.`
 /** El refresh token vive solo en esta pestaña: se borra al cerrarla. */
 const CLAVE_REFRESH = 'fundacion-encuentro:refresh'
@@ -46,8 +48,14 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   const accessToken = useRef<string | null>(null)
   const renovacionEnCurso = useRef<Promise<string | null> | null>(null)
   const generacion = useRef(0)
+  // FE-230: quién tenía la sesión. Tras un cierre que no pidió (vencida, inactividad, cuenta
+  // desactivada), solo esa misma persona vuelve a la pantalla donde estaba.
+  const idActual = useRef<string | null>(null)
+  const idAnterior = useRef<string | null>(null)
 
   const limpiar = useCallback((aviso: string | null) => {
+    if (idActual.current) idAnterior.current = idActual.current
+    idActual.current = null
     generacion.current++
     renovacionEnCurso.current = null
     descartarPeticionesPrivadas()
@@ -60,6 +68,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   }, [])
 
   const guardarSesion = useCallback((respuesta: RespuestaSesion) => {
+    idActual.current = respuesta.usuario.id
     accessToken.current = respuesta.accessToken
     guardarRefresh(respuesta.refreshToken)
     setUsuario(respuesta.usuario)
@@ -87,28 +96,38 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     return pendiente
   }, [guardarSesion])
 
-  const salir = useCallback(async (aviso: string | null) => {
-    const token = accessToken.current
-    limpiar(aviso ?? 'Sesión cerrada en este dispositivo. Revocación en el servidor pendiente de confirmar.')
-    const actual = generacion.current
-    try {
-      if (!token) throw new Error('Sin token para confirmar la revocación')
-      await cerrarSesionEnServidor(token)
-      if (actual === generacion.current && !accessToken.current) setAvisoSalida(aviso)
-    } catch {
-      if (actual === generacion.current && !accessToken.current) {
-        setAvisoSalida(`${aviso ? aviso + ' ' : ''}Sesión cerrada en este dispositivo. No se pudo confirmar la revocación en el servidor.`)
+  const salir = useCallback(
+    async (aviso: string | null) => {
+      const token = accessToken.current
+      limpiar(aviso ?? 'Sesión cerrada en este dispositivo. Revocación en el servidor pendiente de confirmar.')
+      const actual = generacion.current
+      try {
+        if (!token) throw new Error('Sin token para confirmar la revocación')
+        await cerrarSesionEnServidor(token)
+        if (actual === generacion.current && !accessToken.current) setAvisoSalida(aviso)
+      } catch {
+        if (actual === generacion.current && !accessToken.current) {
+          setAvisoSalida(
+            `${aviso ? aviso + ' ' : ''}Sesión cerrada en este dispositivo. No se pudo confirmar la revocación en el servidor.`,
+          )
+        }
       }
-    }
-  }, [limpiar])
-  const cerrarSesion = useCallback(() => salir(null), [salir])
+    },
+    [limpiar],
+  )
+  const cerrarSesion = useCallback(() => {
+    const salida = salir(null)
+    // Salida pedida por la persona: quien entre después empieza en el inicio, sea quien sea.
+    idAnterior.current = ''
+    return salida
+  }, [salir])
 
   // El cliente HTTP usa este token, lo renueva ante un 401 y nos avisa si ya no sirve.
   useEffect(() => {
     configurarSesionApi({
       token: () => accessToken.current,
       renovar,
-      invalidar: () => limpiar(AVISO_VENCIDA),
+      invalidar: (motivo) => limpiar(motivo === 'sin-acceso' ? AVISO_SIN_ACCESO : AVISO_VENCIDA),
     })
     return () => configurarSesionApi(null)
   }, [renovar, limpiar])
@@ -161,11 +180,17 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     }
   }, [usuario, salir])
 
+  const destinoTrasLogin = useCallback((usuarioId: string, desde: string | undefined) => {
+    const interna = !!desde && desde.startsWith('/') && !desde.startsWith('//') && !desde.startsWith('/login')
+    if (!interna) return '/inicio'
+    return idAnterior.current === null || idAnterior.current === usuarioId ? desde : '/inicio'
+  }, [])
+
   const tieneRol = useCallback((...roles: Rol[]) => !!usuario && roles.includes(usuario.rol), [usuario])
 
   const valor = useMemo<EstadoSesion>(
-    () => ({ usuario, recuperando, avisoSalida, guardarSesion, cerrarSesion, tieneRol }),
-    [usuario, recuperando, avisoSalida, guardarSesion, cerrarSesion, tieneRol],
+    () => ({ usuario, recuperando, avisoSalida, guardarSesion, cerrarSesion, tieneRol, destinoTrasLogin }),
+    [usuario, recuperando, avisoSalida, guardarSesion, cerrarSesion, tieneRol, destinoTrasLogin],
   )
 
   return <ContextoSesion.Provider value={valor}>{children}</ContextoSesion.Provider>

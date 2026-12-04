@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post,
+  Body, Controller, Get, Header, Param, ParseUUIDPipe, Patch, Post,
 } from '@nestjs/common';
 import {
   ApiBearerAuth, ApiOperation, ApiResponse, ApiTags,
@@ -34,6 +34,7 @@ export class TareasController {
   }
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Listar tareas del caso autorizado' })
   @ApiResponse({ status: 200, description: 'Tareas del caso; lista vacía si no existen.' })
   listar(
