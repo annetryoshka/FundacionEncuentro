@@ -238,3 +238,103 @@ test('P7 · flujos autorizados siguen funcionando', opciones, async () => {
   assert.equal(diagnostico.creadoPor, PERFILES.t1);
   assert.equal(diagnostico.actualizadoPor, PERFILES.admin);
 });
+
+// FE-227 (decisiones cerradas por Andrea el 04/12/2026): pruebas de las reglas ratificadas.
+const CITA_PREVIA = {
+  procedencia: 'Derivación ficticia QA', origenJudicial: false, estado: 'registrado',
+  fechaConsentimiento: '2026-12-01', referenciaEvidencia: 'Cita previa del 2026-12-01 (registro de agenda, QA FE-231)',
+  explicacion: null, contextoJudicial: null,
+};
+
+test('C01/C04 · la terapeuta asignada acredita el consentimiento con la cita previa; dirección corrige sin perder la autoría', opciones, async () => {
+  const constancia = `/carpetas/${caso.id}/constancia`;
+  for (const [token, esperado] of [['marketing', 403], ['t2', 404]]) {
+    assert.equal((await pedir(constancia, token, 'PUT', CITA_PREVIA)).status, esperado, `${token} no puede acreditarla`);
+  }
+  const guardada = await pedir(constancia, 't1', 'PUT', CITA_PREVIA);
+  assert.equal(guardada.status, 200, await guardada.clone().text());
+  const leida = (await (await pedir(constancia, 't1')).json()).constancia;
+  assert.equal(leida.estado, 'registrado');
+  assert.equal(leida.fechaConsentimiento, '2026-12-01');
+  assert.equal(leida.referenciaEvidencia, CITA_PREVIA.referenciaEvidencia);
+  assert.equal(leida.creadoPor, PERFILES.t1);
+  for (const [nombre, cambio] of [['sin fecha', { fechaConsentimiento: null }], ['sin referencia', { referenciaEvidencia: null }],
+    ['referencia en blanco', { referenciaEvidencia: '   ' }]]) {
+    assert.equal((await pedir(constancia, 't1', 'PUT', { ...CITA_PREVIA, ...cambio })).status, 400, nombre);
+  }
+  const corregida = await pedir(constancia, 'admin', 'PUT', { ...CITA_PREVIA, fechaConsentimiento: '2026-12-02' });
+  assert.equal(corregida.status, 200);
+  const { constancia: final } = await corregida.json();
+  assert.equal(final.creadoPor, PERFILES.t1, 'se conserva quién la registró');
+  assert.equal(final.actualizadoPor, PERFILES.admin);
+});
+
+test('C03 · «No aplica» no sirve de atajo vacío ni se mezcla con una constancia registrada', opciones, async () => {
+  const constancia = `/carpetas/${caso.id}/constancia`;
+  const antes = (await (await pedir(constancia, 'admin')).json()).constancia;
+  const noAplica = { ...CITA_PREVIA, estado: 'no_aplica', fechaConsentimiento: null, referenciaEvidencia: null };
+  for (const [nombre, cambio] of [['sin explicación', {}], ['explicación en blanco', { explicacion: '   ' }],
+    ['con fecha de una cita', { explicacion: 'x', fechaConsentimiento: '2026-12-01' }],
+    ['con referencia de evidencia', { explicacion: 'x', referenciaEvidencia: 'cita' }]]) {
+    assert.equal((await pedir(constancia, 't1', 'PUT', { ...noAplica, ...cambio })).status, 400, nombre);
+  }
+  assert.deepEqual((await (await pedir(constancia, 'admin')).json()).constancia, antes, 'los rechazos no cambian la constancia');
+});
+
+test('C05 · familia y genograma se guardan sin constancia adicional y siguen restringidos al caso', opciones, async () => {
+  const otro = await crearCaso(base.cliente, { nombre: 'Paciente FE231 sin constancia', terapeuta: PERFILES.t1 });
+  const constancia = await (await pedir(`/carpetas/${otro.id}/constancia`, 't1')).json();
+  assert.equal(constancia.constancia, null, 'el caso no tiene constancia');
+  const familia = await pedir(`/carpetas/${otro.id}/familia`, 't1', 'PUT', {
+    version: null, familiares: [{ parentesco: 'padre', nombreCompleto: MARCAS.familiar }],
+  });
+  assert.equal(familia.status, 200, await familia.clone().text());
+  for (const [token, esperado] of [[null, 401], ['marketing', 403], ['t2', 404]]) {
+    const r = await pedir(`/carpetas/${otro.id}/familia`, token);
+    assert.equal(r.status, esperado);
+    assert.ok(!contieneMarca(await r.text()));
+  }
+  const subir = (token) => {
+    const body = new FormData();
+    body.set('archivo', new Blob([createCanvas(40, 40).toBuffer('image/png')], { type: 'image/png' }), 'genograma-c05.png');
+    return fetch(`${api.base}/api/carpetas/${otro.id}/genograma`, {
+      method: 'PUT', body, headers: { Authorization: `Bearer ${token}` },
+    });
+  };
+  assert.equal((await subir('t2')).status, 404, 'la terapeuta ajena no sube genograma');
+  const subido = await subir('t1');
+  assert.equal(subido.status, 204, await subido.clone().text());
+  assert.equal((await pedir(`/carpetas/${otro.id}/genograma`, 't1')).status, 200);
+  for (const [token, esperado] of [[null, 401], ['marketing', 403], ['t2', 404]]) {
+    assert.equal((await pedir(`/carpetas/${otro.id}/genograma/archivo`, token)).status, esperado);
+  }
+});
+
+test('P01/P02 · un solo pago por sesión, sin cuotas ni efectivo', opciones, async () => {
+  const antes = await contar('pagos');
+  const segundo = await pedir(`/carpetas/${caso.id}/pagos`, 'admin', 'POST', {
+    sesionId: sesion.id, monto: '30.00', fecha: '2026-12-05', metodo: 'qr', referencia: 'QA-FE231-CUOTA',
+  });
+  assert.equal(segundo.status, 409, await segundo.clone().text());
+  for (const metodo of ['efectivo', 'tarjeta']) {
+    const r = await pedir(`/carpetas/${caso.id}/pagos`, 'admin', 'POST', {
+      sesionId: sesion.id, monto: '60.00', fecha: '2026-12-04', metodo, referencia: 'QA-FE231',
+    });
+    assert.equal(r.status, 400, metodo);
+  }
+  assert.equal(await contar('pagos'), antes, 'no se agregó ningún pago');
+  const { pagos } = await (await pedir(`/carpetas/${caso.id}/pagos`, 'admin')).json();
+  assert.equal(pagos.filter((p) => p.sesionId === sesion.id).length, 1);
+});
+
+// DEC-P03 no está implementada (PagosController solo tiene GET y POST): incidencia FE231-02.
+// Se deja escrita la conducta esperada como «todo»: no cuenta como fallo ni como aprobada.
+test('P03 · solo dirección corrige o anula un pago, con motivo y rastro del valor anterior', { ...opciones, todo: 'FE231-02: falta implementar' }, async () => {
+  const { pagos } = await (await pedir(`/carpetas/${caso.id}/pagos`, 'admin')).json();
+  const ruta = `/carpetas/${caso.id}/pagos/${pagos[0].id}`;
+  const cuerpo = { monto: '55.00', motivo: 'Corrección ficticia QA' };
+  assert.equal((await pedir(ruta, 't1', 'PATCH', cuerpo)).status, 403);
+  assert.equal((await pedir(ruta, 'marketing', 'PATCH', cuerpo)).status, 403);
+  assert.equal((await pedir(ruta, 'admin', 'PATCH', { monto: '55.00' })).status, 400, 'sin motivo');
+  assert.equal((await pedir(ruta, 'admin', 'PATCH', cuerpo)).status, 200);
+});

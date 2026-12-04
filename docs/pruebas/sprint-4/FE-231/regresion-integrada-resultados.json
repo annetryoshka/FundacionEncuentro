@@ -1,8 +1,8 @@
 {
   "subtarea": "FE-231",
-  "fecha": "2026-12-04T10:43:30.488Z",
-  "commit": "c19aed0",
-  "rama": "feature/FE-224-FE-230-front",
+  "fecha": "2026-12-04T11:20:07.146Z",
+  "commit": "f3471d5",
+  "rama": "feature/FE-231-regresion-main",
   "node": "v22.20.0",
   "postgres": "17.5",
   "supabaseReal": "no incluido en esta corrida",
@@ -11,16 +11,18 @@
     "aprobadas": 373,
     "fallidas": 0,
     "omitidas": 0,
-    "segundos": 31
+    "segundos": 16
   },
   "integracion": {
     "suites": 57,
-    "pruebas": 578,
-    "aprobadas": 565,
+    "pruebas": 583,
+    "aprobadas": 569,
     "fallidas": 0,
     "omitidas": 13,
-    "todo": 0,
-    "nombresFallidas": [],
+    "todo": 1,
+    "nombresFallidas": [
+      "P03 · solo dirección corrige o anula un pago, con motivo y rastro del valor anterior"
+    ],
     "nombresOmitidas": [
       "genograma: sin la migración 012 se informa en lugar de omitirlo (la base tiene la 012: ver la prueba siguiente)",
       "R0 · login real de dos sesiones de la misma cuenta y del rol marketing (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
@@ -36,6 +38,6 @@
       "R10 · permisos: marketing no entra a /casos (403) y su logout es 204 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
       "R11 · cierre de la sesión B (limpieza) → 204 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))"
     ],
-    "segundos": 686
+    "segundos": 348
   }
 }
