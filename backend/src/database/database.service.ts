@@ -1,7 +1,9 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import type { PoolClient, QueryResult, QueryResultRow } from 'pg';
+import { configurarConexion } from './conexion.js';
 
 const { Pool } = pg;
 
@@ -12,13 +14,20 @@ export class DatabaseService implements OnModuleDestroy {
 
   constructor(config: ConfigService) {
     const url = config.getOrThrow<string>('DATABASE_URL');
-    const esLocal = /@(localhost|127\.0\.0\.1)/.test(url);
+    const rutaCa = config.get?.<string>('DATABASE_SSL_CA');
+    const { connectionString, ssl, modo, local } = configurarConexion(
+      url,
+      rutaCa ? readFileSync(rutaCa, 'utf8') : undefined,
+    );
+    if (modo === 'sin-verificar') {
+      this.logger.warn(
+        'La conexión a la base está cifrada pero no valida el certificado del servidor. Configura DATABASE_SSL_CA.',
+      );
+    } else if (modo === 'desactivado' && !local) {
+      this.logger.warn('La conexión a una base remota no está cifrada (sslmode=disable).');
+    }
 
-    this.pool = new Pool({
-      connectionString: url,
-      ssl: esLocal ? false : { rejectUnauthorized: false },
-      max: 10,
-    });
+    this.pool = new Pool({ connectionString, ssl, max: 10 });
 
     this.pool.on('error', (err) => {
       this.logger.error(`Error inesperado en el pool de la base: ${err.message}`);

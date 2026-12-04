@@ -1,3 +1,5 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validarEnv } from './env.validation.js';
@@ -25,5 +27,28 @@ describe('validarEnv · EXPORTACIONES_DIR', () => {
     expect(() => validarEnv({ ...base, EXPORTACIONES_DIR: 'exportaciones' })).toThrow(
       'EXPORTACIONES_DIR debe ser una ruta absoluta.',
     );
+  });
+});
+
+describe('validarEnv · DATABASE_SSL_CA', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fe229-'));
+  const certificado = join(dir, 'ca.crt');
+  const otro = join(dir, 'otro.txt');
+  writeFileSync(certificado, '-----BEGIN CERTIFICATE-----\nficticio\n-----END CERTIFICATE-----\n');
+  writeFileSync(otro, 'no es un certificado');
+
+  it('es opcional', () => {
+    expect(validarEnv(base).DATABASE_SSL_CA).toBeUndefined();
+    expect(validarEnv({ ...base, DATABASE_SSL_CA: '  ' }).DATABASE_SSL_CA).toBeUndefined();
+  });
+
+  it('acepta una ruta absoluta a un certificado PEM', () => {
+    expect(validarEnv({ ...base, DATABASE_SSL_CA: certificado }).DATABASE_SSL_CA).toBe(certificado);
+  });
+
+  it('rechaza ruta relativa, archivo inexistente o sin certificado', () => {
+    expect(() => validarEnv({ ...base, DATABASE_SSL_CA: 'ca.crt' })).toThrow('ruta absoluta');
+    expect(() => validarEnv({ ...base, DATABASE_SSL_CA: join(dir, 'falta.crt') })).toThrow('No se pudo leer');
+    expect(() => validarEnv({ ...base, DATABASE_SSL_CA: otro })).toThrow('certificado PEM');
   });
 });

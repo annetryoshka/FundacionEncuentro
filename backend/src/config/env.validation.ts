@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 
 const REQUERIDAS = [
@@ -25,10 +26,27 @@ export function validarEnv(config: Record<string, unknown>) {
     throw new Error('EXPORTACIONES_DIR debe ser una ruta absoluta.');
   }
 
+  const certificadoCa = String(config.DATABASE_SSL_CA ?? '').trim();
+  if (certificadoCa) validarCertificadoCa(certificadoCa);
+
   return {
     ...config,
+    DATABASE_SSL_CA: certificadoCa || undefined,
     PORT: Number(config.PORT ?? 3000),
     FRONTEND_URL: String(config.FRONTEND_URL ?? 'http://localhost:5173'),
     EXPORTACIONES_DIR: exportaciones || resolve('almacenamiento', 'exportaciones'),
   };
+}
+
+function validarCertificadoCa(ruta: string) {
+  if (!isAbsolute(ruta)) throw new Error('DATABASE_SSL_CA debe ser una ruta absoluta.');
+  let contenido: string;
+  try {
+    contenido = readFileSync(ruta, 'utf8');
+  } catch {
+    throw new Error(`No se pudo leer DATABASE_SSL_CA (${ruta}).`);
+  }
+  if (!contenido.includes('-----BEGIN CERTIFICATE-----')) {
+    throw new Error('DATABASE_SSL_CA no contiene un certificado PEM.');
+  }
 }
