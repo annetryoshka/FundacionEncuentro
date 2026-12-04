@@ -1,0 +1,47 @@
+import { screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { CARPETA_VACIA_DE_SOFIA, montarApp } from '../../test/montarApp'
+
+describe('FE-218 · campos complementarios y educación', () => {
+  it('guarda y vuelve a consultar los textos sin mezclarlos con evaluación o diagnóstico', async () => {
+    const { usuario } = await montarApp(`/carpetas/${CARPETA_VACIA_DE_SOFIA}/diagnostico`, 'sofia')
+    await usuario.click(await screen.findByRole('button', { name: 'Crear ficha' }))
+    await usuario.type(screen.getByLabelText('Evaluación inicial'), 'Evaluación ficticia QA')
+    await usuario.type(screen.getByLabelText('Información complementaria (opcional)'), 'Complemento ficticio QA')
+    await usuario.type(screen.getByLabelText('Historia de eventos significativos (opcional)'), 'Traslado ficticio QA')
+    const etiquetas = screen.getAllByRole('textbox').map((e) => e.getAttribute('id'))
+    expect(etiquetas.indexOf(screen.getByLabelText('Información complementaria (opcional)').id))
+      .toBe(etiquetas.indexOf(screen.getByLabelText('Evaluación inicial').id) + 1)
+    await usuario.click(screen.getByRole('button', { name: 'Guardar ficha' }))
+    expect(await screen.findByText('Complemento ficticio QA')).toBeInTheDocument()
+    await usuario.click(screen.getByRole('link', { name: /Volver a la carpeta/ }))
+    await usuario.click(await screen.findByRole('link', { name: 'Ver diagnóstico' }))
+    expect(await screen.findByText('Traslado ficticio QA')).toBeInTheDocument()
+    await usuario.click(screen.getByRole('button', { name: 'Editar ficha' }))
+    expect(screen.getByLabelText('Evaluación inicial')).toHaveValue('Evaluación ficticia QA')
+    expect(screen.getByLabelText('Diagnóstico de ingreso (opcional)')).toHaveValue('')
+    await usuario.clear(screen.getByLabelText('Información complementaria (opcional)'))
+    await usuario.click(screen.getByRole('button', { name: 'Guardar ficha' }))
+    await screen.findByText('Ficha de diagnóstico guardada.')
+    expect(screen.queryByText('Complemento ficticio QA')).not.toBeInTheDocument()
+    expect(screen.getByText('Traslado ficticio QA')).toBeInTheDocument()
+  })
+
+  it('registra educación de una persona de contacto sin atribuirle parentesco', async () => {
+    const { usuario } = await montarApp(`/carpetas/${CARPETA_VACIA_DE_SOFIA}/familia`, 'sofia')
+    await usuario.click(await screen.findByRole('button', { name: 'Registrar composición familiar' }))
+    await usuario.selectOptions(screen.getByLabelText('Parentesco respecto del paciente'), 'contacto')
+    await usuario.type(screen.getByLabelText('Nombre completo'), 'Contacto ficticio QA')
+    await usuario.type(screen.getByLabelText('Nivel de educación'), 'Formación técnica')
+    await usuario.click(screen.getByRole('button', { name: 'Guardar composición' }))
+    expect(await screen.findByText('Formación técnica')).toBeInTheDocument()
+    expect(screen.getByText('Contacto de referencia (sin parentesco)')).toBeInTheDocument()
+    await usuario.click(screen.getByRole('button', { name: 'Editar composición' }))
+    expect(screen.getByLabelText('Nivel de educación')).toHaveValue('Formación técnica')
+    await usuario.clear(screen.getByLabelText('Nivel de educación'))
+    await usuario.click(screen.getByRole('button', { name: 'Guardar composición' }))
+    await screen.findByText('Composición familiar guardada.')
+    expect(screen.queryByText('Formación técnica')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Contacto ficticio QA' })).toBeInTheDocument()
+  })
+})

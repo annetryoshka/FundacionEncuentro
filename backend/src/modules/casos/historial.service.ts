@@ -75,6 +75,8 @@ export class HistorialService {
            'id', id,
            'fecha', to_char(fecha, 'YYYY-MM-DD'),
            'evaluacionInicial', contenido ->> 'evaluacionInicial',
+           'informacionComplementaria', contenido ->> 'informacionComplementaria',
+           'historiaEventosSignificativos', contenido ->> 'historiaEventosSignificativos',
            'diagnosticoIngreso', contenido ->> 'diagnosticoIngreso',
            'hipotesisRelacional', contenido ->> 'hipotesisRelacional',
            'comentariosClinicos', contenido ->> 'comentariosClinicos',

@@ -20,8 +20,8 @@ Los pasos están en `frontend/src/features/recorridos/recorridos.ts`; cada eleme
 | 4 | Registrar paciente | `/carpetas/nueva` | A | Formulario para registrar un paciente y abrir su carpeta. | borrador |
 | 5 | Carpeta del paciente | `/carpetas/:id` | A T | Resumen de la carpeta: datos del paciente, terapeuta asignada, clasificación y estado; acceso a los apartados del expediente. | borrador |
 | 6 | Origen y consentimiento | `/carpetas/:id/constancia` | A T | Tipo de ingreso, procedencia y constancia de consentimiento; contexto judicial si el caso es derivado. | pendiente |
-| 7 | Ficha de diagnóstico | `/carpetas/:id/diagnostico` | A T | Evaluación inicial y diagnóstico de ingreso (opcional) del caso. | borrador |
-| 8 | Composición familiar | `/carpetas/:id/familia` | A T | Registro y edición de los integrantes de la familia. | borrador |
+| 7 | Ficha de diagnóstico | `/carpetas/:id/diagnostico` | A T | Evaluación inicial, información complementaria, eventos significativos y diagnóstico opcional. | borrador |
+| 8 | Composición familiar | `/carpetas/:id/familia` | A T | Familiares y contactos de referencia, incluido su nivel de educación. | borrador |
 | 9 | Genograma | `/carpetas/:id/genograma` | A T | Ver, ampliar, descargar y subir el genograma exportado de GenoPro (PDF, PNG o JPEG). No se dibuja aquí. | borrador |
 | 10 | Sesiones y tareas | `/carpetas/:id/sesiones` | A T | Lista de sesiones del caso por fecha. | borrador |
 | 11 | Registrar sesión | `/carpetas/:id/sesiones/nueva` | A T | Formulario de una sesión nueva con su seguimiento (fecha y evolución). | borrador |

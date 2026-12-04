@@ -6,6 +6,8 @@ export interface DiagnosticoVigente {
   fichaId: string | null
   fichaFecha: string | null
   evaluacionInicial: string | null
+  informacionComplementaria?: string | null
+  historiaEventosSignificativos?: string | null
   diagnosticoIngreso: string | null
   hipotesisRelacional: string | null
   comentariosClinicos: string | null

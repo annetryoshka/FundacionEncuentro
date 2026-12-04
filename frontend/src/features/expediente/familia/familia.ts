@@ -23,6 +23,7 @@ export const PARENTESCOS = [
   'tutor',
   'tutora',
   'otro',
+  'contacto',
 ] as const
 
 export type Parentesco = (typeof PARENTESCOS)[number]
@@ -44,6 +45,7 @@ export const NOMBRE_PARENTESCO: Record<Parentesco, string> = {
   tutor: 'Tutor',
   tutora: 'Tutora',
   otro: 'Otro parentesco',
+  contacto: 'Contacto de referencia (sin parentesco)',
 }
 
 /** Integrante tal como lo devuelve GET /api/carpetas/:id/familia. */
@@ -56,6 +58,7 @@ export interface Familiar {
   edadReferida: number | null
   fechaReferencia: string | null
   ocupacion: string | null
+  nivelEducativo?: string | null
   lugarTrabajoEstudio: string | null
   conviveConPaciente: boolean | null
   observaciones: string | null
@@ -110,6 +113,7 @@ export interface FilaFamiliar {
   edadReferida: string
   fechaReferencia: string
   ocupacion: string
+  nivelEducativo: string
   lugarTrabajoEstudio: string
   convive: Convivencia
   observaciones: string
@@ -117,7 +121,7 @@ export interface FilaFamiliar {
 
 export type ErroresFila = Partial<Record<keyof FilaFamiliar, string>>
 
-export const LIMITES = { nombre: 150, detalle: 100, ocupacion: 200, lugar: 150, observaciones: 2000 } as const
+export const LIMITES = { nombre: 150, detalle: 100, ocupacion: 200, nivelEducativo: 150, lugar: 150, observaciones: 2000 } as const
 const FECHA_MINIMA = '1900-01-01'
 
 let contador = 0
@@ -135,6 +139,7 @@ export function filaVacia(): FilaFamiliar {
     edadReferida: '',
     fechaReferencia: hoyIso(),
     ocupacion: '',
+    nivelEducativo: '',
     lugarTrabajoEstudio: '',
     convive: '',
     observaciones: '',
@@ -153,6 +158,7 @@ export function aFila(f: Familiar): FilaFamiliar {
     edadReferida: f.edadReferida === null ? '' : String(f.edadReferida),
     fechaReferencia: f.fechaReferencia ?? hoyIso(),
     ocupacion: f.ocupacion ?? '',
+    nivelEducativo: f.nivelEducativo ?? '',
     lugarTrabajoEstudio: f.lugarTrabajoEstudio ?? '',
     convive: f.conviveConPaciente === null ? '' : f.conviveConPaciente ? 'si' : 'no',
     observaciones: f.observaciones ?? '',
@@ -171,6 +177,7 @@ export function aEntrada(fila: FilaFamiliar): FamiliarEntrada {
     edadReferida: fila.modoEdad === 'referida' ? Number(fila.edadReferida) : null,
     fechaReferencia: fila.modoEdad === 'referida' ? fila.fechaReferencia : null,
     ocupacion: texto(fila.ocupacion),
+    nivelEducativo: texto(fila.nivelEducativo),
     lugarTrabajoEstudio: texto(fila.lugarTrabajoEstudio),
     conviveConPaciente: fila.convive === '' ? null : fila.convive === 'si',
     // Las observaciones conservan los saltos de línea.
@@ -203,6 +210,8 @@ export function validarFila(fila: FilaFamiliar): ErroresFila {
     if (!/^\d{1,3}$/.test(edad) || Number(edad) > 130) e.edadReferida = 'Escribe una edad entre 0 y 130 años.'
     e.fechaReferencia = validarFecha(fila.fechaReferencia, 'fecha en que se informó la edad')
   }
+  if (fila.nivelEducativo.trim().length > LIMITES.nivelEducativo)
+    e.nivelEducativo = `Máximo ${LIMITES.nivelEducativo} caracteres.`
   if (fila.ocupacion.trim().length > LIMITES.ocupacion) e.ocupacion = `Máximo ${LIMITES.ocupacion} caracteres.`
   if (fila.lugarTrabajoEstudio.trim().length > LIMITES.lugar)
     e.lugarTrabajoEstudio = `Máximo ${LIMITES.lugar} caracteres.`

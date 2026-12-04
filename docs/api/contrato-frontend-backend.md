@@ -335,7 +335,7 @@ inexistente responde 404 "Caso no encontrado"; marketing, 403. Fechas sin hora e
 | FE-77 | `POST /api/carpetas/:id/tareas` `{ sesionId, descripcion }` → 201 `{ tarea }` | Nace `pendiente`. 400 si la sesión es de otro caso. |
 | FE-77 | `PATCH /api/carpetas/:id/tareas/:tareaId/cumplimiento` `{ estado: 'pendiente' \| 'realizada' }` → `{ tarea }` | Si el estado no cambia, no registra otra actualización. |
 | FE-67 | `GET /api/carpetas/:id/diagnostico` → `{ diagnostico \| null }` | `null` = sin ficha (no es un error). |
-| FE-67 | `PUT /api/carpetas/:id/diagnostico` `{ fecha, evaluacionInicial, diagnosticoIngreso?, hipotesisRelacional?, comentariosClinicos? }` | Crea o actualiza la ficha única y conserva claves adicionales del JSON; conserva `id`, `creadoPor` y `creadoEn`. |
+| FE-67 / FE-219 | `PUT /api/carpetas/:id/diagnostico` `{ fecha, evaluacionInicial, informacionComplementaria?, historiaEventosSignificativos?, diagnosticoIngreso?, hipotesisRelacional?, comentariosClinicos? }` | Crea o actualiza la ficha. Conserva `id`, `creadoPor`, `creadoEn` y las claves adicionales del JSON. |
 | FE-62 | `GET /api/carpetas/:id/constancia` → `{ constancia \| null }` | Incluye `contextoJudicial` (o `null`). Fechas en `AAAA-MM-DD` desde el commit 8c77aa3. |
 | FE-62 | `PUT /api/carpetas/:id/constancia` `{ procedencia?, origenJudicial, estado, fechaConsentimiento?, referenciaEvidencia?, explicacion?, contextoJudicial? }` | `pendiente`: sin fecha, evidencia ni explicación. `registrado`: fecha y evidencia. `no_aplica`: explicación. `origenJudicial: true` exige `contextoJudicial` con `juzgado` (`nroExpediente`, `fechaDerivacion` y `observaciones` opcionales); `false` lo rechaza y borra el guardado. |
 | FE-87 | `GET /api/carpetas/:id/pagos` → `{ pagos }` | Solo administración (403 para terapeutas). `monto` es texto decimal con punto. |
@@ -533,6 +533,12 @@ administración y la terapeuta asignada al caso.
   última versión recibida. Si quedó desactualizada, la API devuelve `409`.
 - Un integrante sin `id` se crea. Con `id`, se edita el integrante del
   caso. Omitir un campo opcional conserva su valor; enviar `null` lo limpia.
+- FE-219 agrega `nivelEducativo` a cada integrante en las solicitudes y
+  respuestas. Es texto opcional de hasta 150 caracteres. Se recortan
+  los espacios exteriores y el texto vacío se guarda como `null`.
+- Un contacto personal usa `parentesco: "contacto"` y
+  `parentescoDetalle: null`. Se guarda en la misma ficha familiar,
+  con los mismos permisos por caso y el mismo control de versión.
 - Para eliminar un integrante, incluir su ID en `eliminarIds`. Dejarlo
   fuera de `familiares` conserva su registro.
 - Una solicitud inválida devuelve `400` y revierte todos sus cambios.
@@ -657,7 +663,9 @@ importación en Atlas.ti corresponde a FE-171.
 
 Decisión de Andrea (PO), 26/11/2026: evaluación inicial obligatoria y diagnóstico de ingreso opcional. Implementada con apoyo de Andrea en FE-126/127/128; aplicar la migración 021 antes de desplegar esta versión.
 
-El PUT recibe `fecha`, `evaluacionInicial` (texto con contenido, hasta 10000 caracteres) y diagnóstico/hipótesis/comentarios opcionales (string hasta 10000 o null). Guardar normaliza espacios y conserva claves adicionales del JSON. Es un formulario completo: omitir o vaciar un opcional lo deja en null. La evaluación no se obtiene automáticamente de comentarios históricos.
+El PUT recibe `fecha`, `evaluacionInicial` (texto con contenido, hasta 10000 caracteres) y diagnóstico/hipótesis/comentarios opcionales (string hasta 10000 o null). Guardar normaliza espacios y conserva claves adicionales del JSON. Si se omiten o se envían vacíos diagnosticoIngreso, hipotesisRelacional o comentariosClinicos, se guardan como null. La evaluación no se obtiene automáticamente de comentarios históricos.
+
+Con FE-219, `informacionComplementaria` e `historiaEventosSignificativos` son textos opcionales de hasta 10.000 caracteres cada uno. Se recortan los espacios exteriores y se conservan los saltos de línea internos. Al editar, omitir cualquiera de estos dos campos conserva su valor. Enviar `null` o texto en blanco lo limpia. El GET de diagnóstico, la fuente clínica vigente y el historial devuelven ambos campos como texto o `null`, también para las fichas anteriores. Aplicar `025_campos_complementarios_ficha.sql` antes de desplegar esta versión.
 
 GET de diagnóstico, GET de fuente vigente e historial devuelven `evaluacionInicial` (null para fichas antiguas). Leer una ficha antigua sigue permitido; editar solicita completar la evaluación. Familia, genograma, ID y autoría se conservan. Un diagnóstico null de una ficha vigente no se completa desde el alta.
 

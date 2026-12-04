@@ -1,5 +1,10 @@
 # FE-61 · Contexto de origen y constancia
 
+Para las decisiones vigentes de Sprint 4, consultar
+[FE-227](../sprint-4/FE-227-permisos-consentimiento.md). La confirmación de
+edición clínica por psicólogos y directora no define evidencia admitida,
+supuestos de No aplica ni alcance familiar del consentimiento.
+
 Propuesta funcional para FE-50. Registrar el contexto en la carpeta existente, conservando su identificador, correlativo, origen técnico y clasificación.
 
 | Dato | Regla propuesta |

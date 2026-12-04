@@ -20,6 +20,7 @@ const NOMBRES = {
     tutor: 'Tutor',
     tutora: 'Tutora',
     otro: 'Otro parentesco',
+    contacto: 'Contacto de referencia (sin parentesco)',
   },
   moneda: { BOB: 'Bs', USD: 'USD' },
   metodo: { qr: 'QR', transferencia: 'Transferencia', efectivo: 'Efectivo' },

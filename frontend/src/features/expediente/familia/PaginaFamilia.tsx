@@ -90,7 +90,7 @@ function VistaFamilia({ carpeta }: { carpeta: CarpetaDetalle }) {
       )}
       <p className="text-sm text-suave">
         Cada integrante se describe por su relación con el paciente ({carpeta.paciente.nombreCompleto}). Los familiares
-        no tienen carpeta propia.
+        no tienen carpeta propia. Para una persona sin parentesco, elige «Contacto de referencia».
       </p>
 
       {!ficha.registrada ? (
@@ -129,6 +129,8 @@ function VistaFamilia({ carpeta }: { carpeta: CarpetaDetalle }) {
                     <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_minmax(0,1fr)]">
                       <dt className="text-suave">Edad</dt>
                       <dd className="text-texto">{textoEdad(f, fechaLarga)}</dd>
+                      <dt className="text-suave">Nivel de educación</dt>
+                      <dd className="text-texto">{f.nivelEducativo ?? 'Sin dato'}</dd>
                       <dt className="text-suave">Ocupación</dt>
                       <dd className="text-texto">{f.ocupacion ?? 'Sin dato'}</dd>
                       <dt className="text-suave">Trabajo o estudio</dt>
@@ -415,6 +417,14 @@ function FilaEditable({
             </div>
           )}
           {fila.modoEdad === 'desconocida' && <div className="hidden sm:block" />}
+          <CampoTexto
+            etiqueta="Nivel de educación"
+            value={fila.nivelEducativo}
+            maxLength={LIMITES.nivelEducativo}
+            error={errores.nivelEducativo}
+            ayuda="Por ejemplo: secundaria incompleta o formación técnica. Si no lo conoces, déjalo vacío."
+            onChange={(e) => alCambiar({ nivelEducativo: e.target.value })}
+          />
           <CampoTexto
             etiqueta="Ocupación o actividad"
             value={fila.ocupacion}

@@ -466,3 +466,13 @@ Aplicar `024_imagenes_publicas.sql` después de la 023 y junto con la API nueva 
 Aplicar `021_evaluacion_inicial.sql` después de la 020 y antes de desplegar la API nueva. Añade la evaluación a la vista y a las fotografías; no ejecuta UPDATE sobre fichas ni transforma comentarios/diagnósticos antiguos. Las fotografías sin evaluación conservan su estructura, y los informes revisados y archivos anteriores no se reescriben.
 
 El PUT de la API pide evaluación al crear o editar; las fichas antiguas siguen siendo legibles. Se probó la 021 sobre una base con ficha histórica e informe revisado, verificando igualdad del JSON, fotografía e informe previo. Ver [evidencia](../../docs/pruebas/sprint-3/evaluacion-inicial.md). Esta ejecución se hizo en PostgreSQL local; no acredita aplicación de la migración en Supabase.
+
+## 025 · Campos complementarios de ficha (FE-218)
+
+Aplicar `025_campos_complementarios_ficha.sql` después de 024 y antes de iniciar
+la API actualizada. Añade nivel educativo a familiares/contactos y el vínculo
+`contacto` sin parentesco; amplía la fuente clínica y las nuevas fotografías
+con información complementaria y eventos significativos. No rellena registros
+antiguos ni modifica informes/fotografías almacenados. La interfaz y API se
+despliegan juntas; omitir los textos nuevos conserva lo existente y `null` limpia
+el campo. Los ensayos locales no acreditan su ejecución en Supabase.

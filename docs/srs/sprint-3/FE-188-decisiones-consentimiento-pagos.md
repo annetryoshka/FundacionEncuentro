@@ -1,5 +1,10 @@
 # FE-188 · Decisiones de consentimiento y pagos
 
+Actualización de Sprint 4: [FE-227](../sprint-4/FE-227-permisos-consentimiento.md)
+registra la confirmación de edición clínica por psicólogos y directora recibida
+de Andrea el 02/12/2026. DEC-C01/C03/C05/P03 siguen pendientes; este documento
+se conserva como antecedente del Sprint 3.
+
 **Responsable:** Andrea Carolina Narváez Ortega.  
 **Fecha:** 23/11/2026.  
 **Base revisada:** `main` en `37ed16bcca9bb3d6842c62f41b58a1bf17f7616f`.  

@@ -7,7 +7,7 @@ export function definirPlantillaSistemica(
 ): Omit<EntradaBorrador<FotografiaInforme>, 'origen'> {
   return {
     tipo: 'intervencion_sistemica',
-    versionPlantilla: 'fe151-sistemica-v3',
+    versionPlantilla: 'fe151-sistemica-v4',
     comprobaciones: [
       {
         campo: 'paciente.nombreCompleto',
@@ -17,6 +17,8 @@ export function definirPlantillaSistemica(
     generarSecciones: ({ paciente, responsable, diagnostico, sesiones, familia }) => {
       const evaluacion = [
         diagnostico.evaluacionInicial,
+        diagnostico.informacionComplementaria,
+        diagnostico.historiaEventosSignificativos,
         diagnostico.diagnosticoIngreso,
         diagnostico.hipotesisRelacional,
       ].filter((texto) => texto?.trim()).join('\n');

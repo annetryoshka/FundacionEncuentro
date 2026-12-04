@@ -30,7 +30,7 @@ describe('FE-128 · verificación QA de la interfaz de la composición familiar'
     const abuelo = screen.getByText('Abuelo paterno').closest('li')!
     expect(within(abuelo).getByText('Nombre no registrado')).toBeInTheDocument()
     expect(within(abuelo).getByText('Edad no registrada')).toBeInTheDocument()
-    expect(within(abuelo).getAllByText('Sin dato')).toHaveLength(3)
+    expect(within(abuelo).getAllByText('Sin dato')).toHaveLength(4)
   }, 30_000)
 
   it('registrar sin integrantes se distingue de no haber registrado la familia', async () => {

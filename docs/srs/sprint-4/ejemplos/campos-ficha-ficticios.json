@@ -1,0 +1,25 @@
+{
+  "naturaleza": "Valores ficticios del contrato nuevo; no son un payload completo de la API actual",
+  "familiar": {
+    "nombreCompleto": "Familiar ficticio A",
+    "nivelEducativo": "Secundaria incompleta"
+  },
+  "contactoPersonal": {
+    "nombreCompleto": "Contacto ficticio B",
+    "nivelEducativo": "Formación técnica"
+  },
+  "ficha": {
+    "fecha": "2026-12-02",
+    "evaluacionInicial": "Ejemplo ficticio de entrevista inicial.",
+    "informacionComplementaria": "Información adicional ficticia.\nSe conserva separada de la evaluación.",
+    "historiaEventosSignificativos": "2025: cambio de residencia ficticio.\n2026: cambio de actividad ficticio.",
+    "diagnosticoIngreso": null,
+    "hipotesisRelacional": null,
+    "comentariosClinicos": null
+  },
+  "datosDesconocidos": {
+    "nivelEducativo": null,
+    "informacionComplementaria": null,
+    "historiaEventosSignificativos": null
+  }
+}

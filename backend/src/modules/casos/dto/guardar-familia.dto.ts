@@ -19,7 +19,7 @@ import {
 const PARENTESCOS = [
   'madre', 'padre', 'hermano', 'hermana', 'hijo', 'hija',
   'abuelo_materno', 'abuela_materna', 'abuelo_paterno', 'abuela_paterna',
-  'tio', 'tia', 'pareja', 'tutor', 'tutora', 'otro',
+  'tio', 'tia', 'pareja', 'tutor', 'tutora', 'otro', 'contacto',
 ] as const;
 
 export class FamiliarEntradaDto {
@@ -58,6 +58,11 @@ export class FamiliarEntradaDto {
   @IsString()
   @MaxLength(200)
   ocupacion?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(150)
+  nivelEducativo?: string | null;
 
   @IsOptional()
   @IsString()

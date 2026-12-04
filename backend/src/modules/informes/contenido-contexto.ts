@@ -11,6 +11,7 @@ export function contextoFamiliar(familia: FotografiaInforme['familia']) {
       f.fechaNacimiento ? `Nacimiento: ${f.fechaNacimiento}`
         : f.edadReferida != null ? `${f.edadReferida} años al ${f.fechaReferencia ?? 'momento no registrado'} (edad referida)` : 'Edad no registrada',
       f.ocupacion?.trim(), f.lugarTrabajoEstudio?.trim(),
+      f.nivelEducativo?.trim() ? `Nivel de educación: ${f.nivelEducativo.trim()}` : null,
     ].filter(Boolean).join(' · ')).join('\n');
   return [{ titulo: 'Contexto familiar', contenido }];
 }

@@ -118,6 +118,8 @@ function VistaHistorial({ carpeta }: { carpeta: CarpetaDetalle }) {
             <Texto titulo="Evaluación inicial">
               {diagnostico.evaluacionInicial ?? 'Sin evaluación inicial registrada'}
             </Texto>
+            <Texto titulo="Información complementaria">{diagnostico.informacionComplementaria ?? null}</Texto>
+            <Texto titulo="Historia de eventos significativos">{diagnostico.historiaEventosSignificativos ?? null}</Texto>
             <Texto titulo="Diagnóstico de ingreso">{diagnostico.diagnosticoIngreso}</Texto>
             <Texto titulo="Hipótesis relacional">{diagnostico.hipotesisRelacional}</Texto>
             <Texto titulo="Comentarios clínicos">{diagnostico.comentariosClinicos}</Texto>
