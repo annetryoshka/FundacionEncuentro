@@ -7,7 +7,7 @@ const ENFOQUE = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-vi
 const ANIO = new Date().getFullYear()
 
 const claseEnlace = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold ${ENFOQUE} ${isActive ? 'text-verde-oscuro underline decoration-2 underline-offset-8' : 'text-suave hover:text-verde-oscuro'}`
+  `inline-flex min-h-11 items-center rounded-full px-1.5 text-[0.8125rem] font-semibold whitespace-nowrap sm:px-3 sm:text-sm ${ENFOQUE} ${isActive ? 'text-verde-oscuro underline decoration-2 underline-offset-8' : 'text-suave hover:text-verde-oscuro'}`
 
 /**
  * Estructura del portal público (visitantes sin cuenta). No muestra ninguna navegación clínica.
@@ -38,7 +38,7 @@ export function PlantillaPublica({ anchoCompleto = false }: { anchoCompleto?: bo
             </span>
             <span className="sr-only sm:not-sr-only">Ingreso del personal</span>
           </Link>
-          <nav aria-label="Portal" className="-mx-3 flex w-full items-center sm:mx-0 sm:ml-auto sm:w-auto">
+          <nav aria-label="Portal" className="-mx-1.5 flex w-[calc(100%+0.75rem)] flex-wrap items-center justify-between sm:mx-0 sm:ml-auto sm:w-auto sm:flex-nowrap sm:justify-start">
             <NavLink to="/" end className={claseEnlace}>
               Inicio
             </NavLink>

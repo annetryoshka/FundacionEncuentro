@@ -6,7 +6,7 @@
 - **Fecha de ejecución:** 2026-12-04 (America/La_Paz).
 - **Entorno:** `npm run dev:simulado` (API simulada, datos ficticios) en el navegador integrado de Claude (Chromium). Cuenta ficticia de dirección.
 - **Anchos:** 360 × 780 y 390 × 780 (celular) y 1366 (escritorio).
-- **Resultado global:** 31 pantallas × 3 anchos = **93 mediciones**. **2 defectos** de desplazamiento horizontal en celular (FE226-01 y FE226-02), **0** errores de JavaScript y **0** controles tapados que impidan operar. En escritorio no hay incidencias.
+- **Resultado global:** 31 pantallas × 3 anchos = **93 mediciones**. La primera pasada encontró **2 defectos** de desplazamiento horizontal en celular (FE226-01 y FE226-02). **Se corrigieron y se volvió a medir: 93/93 sin desplazamiento horizontal**, 0 errores de JavaScript y 0 controles tapados que impidan operar. Interfaz 367/367; lint y tipos sin errores.
 
 ## 1. Cómo se midió
 
@@ -22,28 +22,28 @@ No se usó Playwright: la medición de Jorge (FE-224) lo requiere y no está ins
 
 ## 2. Resultados
 
-✅ = sin desplazamiento horizontal de la página ni elementos fuera de la pantalla. ❌ = defecto (ver sección 3).
+✅ = sin desplazamiento horizontal de la página ni elementos fuera de la pantalla. ❌ → ✅ = defecto de la primera pasada (ver sección 3), corregido y vuelto a medir.
 
 ### Sin sesión (login y portal público)
 
 | Pantalla | 360 | 390 | 1366 |
 |---|---|---|---|
 | `/login` | ✅ | ✅ | ✅ |
-| `/` portada | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/#servicios` | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/#contacto` | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/publicaciones` | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/publicaciones/:id` (curso) | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/publicaciones/:id` (campaña) | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/investigaciones` | ❌ FE226-01 | ❌ FE226-01 | ✅ |
-| `/investigaciones/:id` | ❌ FE226-01 | ❌ FE226-01 | ✅ |
+| `/` portada | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/#servicios` | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/#contacto` | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/publicaciones` | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/publicaciones/:id` (curso) | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/publicaciones/:id` (campaña) | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/investigaciones` | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
+| `/investigaciones/:id` | ❌ → ✅ FE226-01 | ❌ → ✅ FE226-01 | ✅ |
 
 ### Con sesión (dirección)
 
 | Pantalla | 360 | 390 | 1366 |
 |---|---|---|---|
 | `/inicio` | ✅ | ✅ | ✅ |
-| `/carpetas` (listado) | ❌ FE226-02 | ✅ | ✅ |
+| `/carpetas` (listado) | ❌ → ✅ FE226-02 | ✅ | ✅ |
 | `/carpetas/nueva` | ✅ | ✅ | ✅ |
 | `/carpetas/:id` (ficha) | ✅ | ✅ | ✅ |
 | `/carpetas/:id/familia` | ✅ | ✅ | ✅ |
@@ -80,7 +80,16 @@ No se usó Playwright: la medición de Jorge (FE-224) lo requiere y no está ins
 | FE226-01 | Encabezado del portal público (`features/publico/PlantillaPublica.tsx`, `<nav aria-label="Portal">`), en todas las páginas públicas | Los 4 enlaces (Inicio, Actividades, Investigaciones, Contacto) no caben en una fila por debajo de unos 404 px. El menú no se parte en dos líneas ni tiene desplazamiento propio, así que «Contacto» queda cortado («Conte…») y **toda la página** se desplaza de lado: 404 px de ancho en una ventana de 360. | Ventana de 360: enlace «Contacto» de 312 a 403 px; `scrollWidth` de la página = 404 | Media: el enlace se alcanza deslizando la página, pero se ve cortado y la página «baila» de lado | Gemina (FE-225). Ya estaba en `main`; no lo introduce el PR #109 |
 | FE226-02 | Paginación del listado de carpetas (`features/carpetas/PaginaCarpetas.tsx`, `<nav aria-label="Paginación">`) | A 360 px, «Anterior», «Página 1 de 2» y «Siguiente» no caben: «Siguiente» llega hasta el píxel 367 y la página se desplaza 7 px de lado. A 390 px está bien. | Ventana de 360: botón de 223 a 367 px; `scrollWidth` = 367 | Baja: el botón se ve y se puede tocar | Jorge (FE-224) |
 
-Ninguno impide operar, pero FE-216 pide que no haya desplazamiento horizontal de la página. Hay que corregirlos y repetir las filas marcadas con ❌.
+Ninguno impedía operar, pero FE-216 pide que no haya desplazamiento horizontal de la página.
+
+### Corrección y nueva comprobación
+
+| ID | Corrección | Nueva medición |
+|---|---|---|
+| FE226-01 | `PlantillaPublica.tsx`: en celular, los enlaces del menú usan letra de 13 px y menos relleno lateral, y el menú aprovecha los márgenes del encabezado. Si una pantalla fuera aún más angosta, los enlaces pasan a una segunda línea en vez de salirse. Desde 640 px el menú queda igual que antes. | Ventana de 360: los 4 enlaces en una fila (Contacto de 276 a 350 px), página de 360 px. Las 9 páginas sin sesión a 360, 390 y 1366: ancho sobrante 0, ningún elemento fuera y menú en 1 fila. Los enlaces conservan 44 px de alto para tocar. |
+| FE226-02 | `PaginaCarpetas.tsx`: en celular, «Página 1 de 2» va en su propia fila arriba y «Anterior» y «Siguiente» debajo. Desde 640 px queda igual que antes. Se conserva la marca `data-recorrido="paginacion"`, y el texto del recorrido sigue correcto. | Ventana de 360: «Siguiente» de 199 a 344 px, página de 360 px. `/carpetas` a 360, 390 y 1366: ancho sobrante 0. |
+
+La segunda medición ocultó la barra de desplazamiento del marco, para que el ancho útil fuera exactamente 360 o 390 px.
 
 ## 4. Observaciones (no son defectos)
 
@@ -90,6 +99,7 @@ Ninguno impide operar, pero FE-216 pide que no haya desplazamiento horizontal de
 
 ## 5. Pendiente para cerrar
 
-- [ ] Corregir FE226-01 y FE226-02.
-- [ ] Repetir las filas con ❌ a 360 y 390 px.
+- [x] Corregir FE226-01 y FE226-02 (2026-12-04).
+- [x] Repetir las filas con ❌ a 360, 390 y 1366 px: todas sin desplazamiento horizontal.
+- [x] Interfaz completa 367/367, lint y tipos sin errores.
 - [ ] Repetir con `main` después de fusionar el PR #109.

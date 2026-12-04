@@ -335,7 +335,7 @@ function Resultados({
         <nav
           aria-label="Paginación"
           data-recorrido="paginacion"
-          className="mt-5 flex items-center justify-between gap-3"
+          className="mt-5 flex flex-wrap items-center justify-between gap-3"
         >
           <Boton
             variante="secundario"
@@ -345,7 +345,7 @@ function Resultados({
           >
             Anterior
           </Boton>
-          <p className="text-sm text-suave">
+          <p className="order-first w-full text-center text-sm text-suave sm:order-none sm:w-auto">
             Página {datos.pagina} de {totalPaginas}
           </p>
           <Boton
