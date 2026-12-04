@@ -31,6 +31,7 @@ migraciones 001 y 002. Esto no equivale a validar Supabase Auth real ni el naveg
 - Errores con el formato de NestJS: `{ "statusCode": 400, "message": "texto" | ["textos"], "error": "Bad Request" }`.
 - **401** → el frontend intenta **una** renovación con `/auth/refresh`; si falla, cierra la sesión y vuelve al login.
 - **403** → falta de permiso. El frontend muestra un aviso y no cierra la sesión.
+- **403 `Tu usuario no tiene acceso al sistema`** (perfil inactivo o inexistente, `AuthGuard` → `cargarPerfil`): la cuenta se desactivó con la sesión abierta. El frontend cierra la sesión local y lo explica en el login, sin intentar renovar (FE-230). Si el backend cambia ese texto, actualizar `MENSAJE_CUENTA_SIN_ACCESO` en `frontend/src/api/cliente.ts` en el mismo PR.
 - **404 `Cannot GET /api/…`** (ruta inexistente) → el frontend muestra "todavía no está disponible en el servidor".
 - **404 en una carpeta ajena:** una terapeuta que pide un caso no asignado debe recibir lo mismo que si no existiera.
 - Fechas sin hora: `"AAAA-MM-DD"`. Momentos: ISO 8601.

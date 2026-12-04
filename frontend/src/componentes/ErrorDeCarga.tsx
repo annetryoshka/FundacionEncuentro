@@ -1,4 +1,5 @@
-import { esEndpointPendiente, mensajeErrorGeneral } from '../api/cliente'
+import { Link } from 'react-router'
+import { ErrorApi, esEndpointPendiente, mensajeErrorGeneral } from '../api/cliente'
 import { Aviso } from './ui'
 
 interface Props {
@@ -18,6 +19,18 @@ export function ErrorDeCarga({ error, alReintentar, contexto, className = '' }: 
     return (
       <Aviso tipo="info" className={className}>
         {mensajeErrorGeneral(error)}
+      </Aviso>
+    )
+  }
+  // FE-230: un permiso que falta (403) no se arregla reintentando; se ofrece volver al inicio.
+  if (error instanceof ErrorApi && error.estado === 403) {
+    return (
+      <Aviso tipo="error" className={className}>
+        {contexto && `${contexto} `}
+        {mensajeErrorGeneral(error)}{' '}
+        <Link to="/inicio" className="font-semibold underline">
+          Volver al inicio
+        </Link>
       </Aviso>
     )
   }

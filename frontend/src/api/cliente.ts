@@ -29,9 +29,15 @@ interface ManejoSesion {
   token: () => string | null
   /** Pide un token nuevo con el refresh token. Devuelve null si no se pudo. */
   renovar: () => Promise<string | null>
-  /** La sesión ya no sirve: ProveedorSesion la cierra y vuelve al login. */
-  invalidar: () => void
+  /**
+   * La sesión ya no sirve: ProveedorSesion la cierra y vuelve al login.
+   * `sin-acceso`: la cuenta se desactivó o perdió su perfil mientras estaba abierta (FE-230).
+   */
+  invalidar: (motivo?: 'vencida' | 'sin-acceso') => void
 }
+
+/** Mensaje del AuthGuard cuando el perfil está inactivo o no existe (auth.service.ts, cargarPerfil). */
+export const MENSAJE_CUENTA_SIN_ACCESO = 'Tu usuario no tiene acceso al sistema'
 
 let sesion: ManejoSesion | null = null
 let generacion = 0
@@ -90,7 +96,12 @@ export async function peticion<T>(ruta: string, opciones: OpcionesPeticion = {})
     comprobar()
     if (nuevo) respuesta = await enviar(ruta, opciones, nuevo)
     comprobar()
-    if (respuesta.status === 401) manejo!.invalidar()
+    if (respuesta.status === 401) manejo!.invalidar('vencida')
+  }
+  // FE-230: si la cuenta se desactivó con la sesión abierta, todo responde 403 con este mensaje.
+  // No es un permiso que falte en una pantalla: la sesión ya no sirve y se cierra en este dispositivo.
+  if (respuesta.status === 403 && !opciones.publica && manejo && (await esCuentaSinAcceso(respuesta))) {
+    manejo.invalidar('sin-acceso')
   }
   const datos =
     opciones.respuesta === 'archivo' ? ((await procesarArchivo(respuesta)) as T) : await procesar<T>(respuesta)
@@ -177,6 +188,11 @@ function aQueryString(consulta?: Consulta): string {
   }
   const texto = params.toString()
   return texto ? `?${texto}` : ''
+}
+
+async function esCuentaSinAcceso(respuesta: Response): Promise<boolean> {
+  const { message } = await leerJson(respuesta.clone())
+  return message === MENSAJE_CUENTA_SIN_ACCESO
 }
 
 async function leerJson(respuesta: Response): Promise<Record<string, unknown>> {

@@ -30,6 +30,25 @@ describe('Plantilla y navegación', () => {
     expect(screen.getByText(/no tiene acceso a la información clínica/)).toBeInTheDocument()
   })
 
+  it('en celular, el botón Menú abre todas las secciones y se cierra al elegir una (FE-224)', async () => {
+    const { usuario } = await montarApp('/inicio', 'direccion')
+    const boton = menu().getByRole('button', { name: /Menú/ })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(boton).toHaveTextContent('Menú· Inicio8 secciones')
+    const lista = document.getElementById(boton.getAttribute('aria-controls')!)!
+    expect(lista).toHaveClass('hidden', 'sm:flex')
+
+    await usuario.click(boton)
+    expect(boton).toHaveAttribute('aria-expanded', 'true')
+    expect(lista).toHaveClass('flex')
+    expect(lista).not.toHaveClass('hidden')
+
+    await usuario.click(menu().getByRole('link', { name: 'Gastos' }))
+    expect(await screen.findByRole('heading', { name: 'Gastos del mes' })).toBeInTheDocument()
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(boton).toHaveTextContent('· Gastos')
+  })
+
   it('una terapeuta que abre /usuarios a mano ve el aviso de permiso', async () => {
     await montarApp('/usuarios', 'sofia')
     expect(screen.getByRole('heading', { name: /no está disponible para tu cuenta/ })).toBeInTheDocument()

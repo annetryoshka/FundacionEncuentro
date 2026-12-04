@@ -58,7 +58,7 @@ export function EnlaceVolver({ a, children }: { a: string; children: ReactNode }
   return (
     <Link
       to={a}
-      className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja"
+      className="-my-1.5 inline-flex items-center gap-1.5 rounded-full py-1.5 text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja"
     >
       <Icono nombre="atras" className="size-4" />
       {children}

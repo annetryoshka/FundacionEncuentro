@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
-import { NavLink, useParams } from 'react-router'
+import { useRef, type ReactNode } from 'react'
+import { NavLink, useLocation, useParams } from 'react-router'
 import { ErrorApi } from '../../api/cliente'
 import { useCarga } from '../../api/useCarga'
 import { ErrorDeCarga } from '../../componentes/ErrorDeCarga'
 import { Icono } from '../../componentes/iconos'
 import { Cargando, EnlaceVolver } from '../../componentes/ui'
+import { useDesplazamientoHorizontal } from '../../componentes/useDesplazamientoHorizontal'
 import { useSesion } from '../auth/sesion'
 import { obtenerCarpeta } from '../carpetas/carpetasApi'
 import { NOMBRE_TIPO, numeroCarpeta, type CarpetaDetalle } from '../carpetas/tipos'
@@ -23,6 +24,9 @@ export function SeccionCarpeta({ titulo, children }: Props) {
   const { id = '' } = useParams()
   const { tieneRol } = useSesion()
   const { datos: carpeta, error, recargar } = useCarga(() => obtenerCarpeta(id), [id])
+  const { pathname } = useLocation()
+  const refApartados = useRef<HTMLElement>(null)
+  const estiloApartados = useDesplazamientoHorizontal(refApartados, `${pathname}${carpeta ? '' : ':cargando'}`)
 
   if (error !== undefined) {
     if (error instanceof ErrorApi && (error.estado === 404 || error.estado === 403)) {
@@ -54,9 +58,11 @@ export function SeccionCarpeta({ titulo, children }: Props) {
       </div>
 
       <nav
+        ref={refApartados}
         aria-label="Apartados de la carpeta"
         data-recorrido="apartados"
         className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+        style={estiloApartados}
       >
         <ul className="flex min-w-max gap-2 border-b border-linea">
           {apartados.map((a) => (

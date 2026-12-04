@@ -1,11 +1,12 @@
-import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router'
+import { useId, useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useSesion } from '../features/auth/sesion'
 import { BotonAyuda } from '../features/recorridos/BotonAyuda'
 import type { Rol } from '../features/auth/tipos'
 import { nombreRol } from '../features/usuarios/tipos'
 import { Icono, type NombreIcono } from './iconos'
 import { Logo, PieContacto } from './marca'
+import { useDesplazamientoHorizontal } from './useDesplazamientoHorizontal'
 
 interface Seccion {
   ruta: string
@@ -31,9 +32,18 @@ export function Plantilla() {
   const { usuario, cerrarSesion } = useSesion()
   const navegar = useNavigate()
   const [saliendo, setSaliendo] = useState(false)
+  const { pathname } = useLocation()
+  // FE-224: en celular el menú se abre con un botón; se cierra al cambiar de pantalla.
+  // Se guarda en qué ruta se abrió: al cambiar de pantalla queda cerrado sin un efecto extra.
+  const [abiertoEn, setAbiertoEn] = useState<string | null>(null)
+  const menuAbierto = abiertoEn === pathname
+  const idMenu = useId()
+  const refMenu = useRef<HTMLUListElement>(null)
+  const estiloMenu = useDesplazamientoHorizontal(refMenu, pathname)
   if (!usuario) return null
 
   const secciones = SECCIONES.filter((s) => s.roles.includes(usuario.rol))
+  const actual = secciones.find((s) => pathname === s.ruta || pathname.startsWith(`${s.ruta}/`))
 
   // FE-25: limpia localmente al salir. Las rutas protegidas también bloquean el historial previo.
   const salir = () => {
@@ -80,16 +90,35 @@ export function Plantilla() {
         </div>
 
         {secciones.length > 1 && (
-          <nav aria-label="Secciones" data-recorrido="menu" className="mx-auto max-w-6xl overflow-x-auto px-4 sm:px-8">
-            <ul className="flex gap-1">
+          <nav aria-label="Secciones" data-recorrido="menu" className="mx-auto max-w-6xl px-4 sm:px-8">
+            <button
+              type="button"
+              onClick={() => setAbiertoEn(menuAbierto ? null : pathname)}
+              aria-expanded={menuAbierto}
+              aria-controls={idMenu}
+              className="flex w-full items-center justify-between gap-3 border-t border-linea py-3 text-sm font-semibold text-verde-oscuro focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-naranja sm:hidden"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <Icono nombre={menuAbierto ? 'cerrar' : 'menu'} className="size-5 shrink-0 text-verde" />
+                Menú
+                {actual && <span className="truncate font-normal text-suave">· {actual.nombre}</span>}
+              </span>
+              <span className="shrink-0 text-suave">{secciones.length} secciones</span>
+            </button>
+            <ul
+              id={idMenu}
+              ref={refMenu}
+              style={estiloMenu}
+              className={`${menuAbierto ? 'flex' : 'hidden'} flex-col gap-1 pb-3 sm:flex sm:flex-row sm:overflow-x-auto sm:pb-0`}
+            >
               {secciones.map((s) => (
                 <li key={s.ruta}>
                   <NavLink
                     to={s.ruta}
                     className={({ isActive }) =>
-                      `group flex items-center gap-2 rounded-t-lg border-b-[3px] px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-crema focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-naranja motion-reduce:transition-none ${
+                      `group flex items-center gap-2 rounded-lg border-l-[3px] px-3 py-3 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-crema focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-naranja motion-reduce:transition-none sm:rounded-none sm:rounded-t-lg sm:border-b-[3px] sm:border-l-0 sm:py-2.5 ${
                         isActive
-                          ? 'border-verde text-verde-oscuro'
+                          ? 'border-verde bg-crema text-verde-oscuro sm:bg-transparent'
                           : 'border-transparent text-suave hover:border-linea hover:text-verde-oscuro'
                       }`
                     }
