@@ -53,5 +53,8 @@ Tiempo de 025: 5–8 ms.
    `GET /api/health`.
 4. Desplegar la API y la interfaz actualizadas.
 
-Pendiente: aplicar 025 en Supabase (necesita respaldo y acuerdo del equipo). La validación institucional de los
-campos sigue pendiente en FE-212.
+**Aplicada en Supabase el 2026-12-03** con ese procedimiento: respaldo `fundacion-public-20261203-2337-antes-025.dump`
+(fuera del repositorio), ensayo desde ese respaldo (1138 filas en 30 tablas, ninguna cambió), prueba en seco y
+aplicación en una transacción (109 ms). Después: mismo número de filas, RLS en las 32 tablas, `anon` sin filas, y el
+backend de `main` lee familia y diagnóstico de las carpetas sin errores. La validación institucional de los campos
+sigue pendiente en FE-212.

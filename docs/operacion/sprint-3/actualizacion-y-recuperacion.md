@@ -18,7 +18,8 @@ buscar un objeto que **ella crea** (no uno que solo modifica).
 | 020 registro de exportaciones (FE-158) | Supabase | función `ruta_archivo_exportacion` |
 | 021–023 | Supabase | función `consultar_gastos_mes` (022) |
 | 024 imágenes del portal | Supabase (2026-11-27) | tabla `imagenes_publicas` |
-| 025 campos complementarios de ficha (FE-218) | En `main` (#106); falta aplicarla en Supabase | columna `familiares.nivel_educativo` |
+| 025 campos complementarios de ficha (FE-218) | Supabase (2026-12-03) | columna `familiares.nivel_educativo` |
+| 026 sin permisos de anon/authenticated (FE-229) | Supabase (2026-12-03) | `has_table_privilege('anon', 'public.casos', 'select')` es falso |
 
 ## Antes de aplicar una migración en Supabase
 
@@ -44,9 +45,9 @@ buscar un objeto que **ella crea** (no uno que solo modifica).
    - Mismo número de filas en las tablas existentes.
    - `GET /api/health` responde.
 
-Supabase da `select` a `anon` y `authenticated` sobre toda tabla nueva de `public`. Lo que impide el acceso es RLS
-(sin políticas) y `security_invoker` en las vistas. 012, 017 y 018 agregan además un `revoke` explícito; 015 y 016 no,
-y eso es aceptable mientras RLS siga activo y sin políticas en sus tablas.
+Desde la 026, `anon` y `authenticated` no tienen permisos en `public`, tampoco sobre lo que `postgres` cree después.
+Aun así, toda tabla nueva lleva RLS (sin políticas) y toda vista `security_invoker`: los objetos creados desde el
+panel (`supabase_admin`) siguen recibiendo los permisos por defecto de Supabase.
 
 ## Restaurar un respaldo
 

@@ -83,7 +83,9 @@ archivo de la Fundación, se contrasta en FE-214 sin cambiar la base.
    cuyos archivos no están en esta máquina: cada integrante las generó con su propio backend y quedaron en su
    carpeta local. Un respaldo de Supabase no las recupera. Para la entrega: un único backend desplegado con
    `EXPORTACIONES_DIR` persistente, copiada junto con cada respaldo (paso 2 de la guía).
-2. **Aplicar 025 en Supabase** (ya está en `main`) con el procedimiento de la guía, antes de desplegar la API nueva.
+2. ~~Aplicar 025 en Supabase~~: aplicada el 2026-12-03 con el procedimiento de la guía, junto con la 026 (FE-229).
+   Respaldo previo: `fundacion-public-20261203-2337-antes-025.dump`. El ensayo desde ese respaldo con 025 y 026 dio
+   restauración y reversión idénticas.
 3. **Respaldos automáticos de Supabase.** No se comprobó qué ofrece el plan del proyecto (requiere acceso al
    panel). Mientras tanto: `pg_dump` manual antes de cada migración, guardado fuera del repositorio.
 4. **Cuentas.** `auth.users` no entra en el respaldo de `public`: sirve para el mismo proyecto, no para recrear
