@@ -2,30 +2,38 @@
 // 1. Base "antes": migraciones hasta --base (011 = Sprint 2) con datos ficticios.
 // 2. Respaldo de esa base (punto de reversión).
 // 3. Aplica cada migración restante, una por una: tiempo, conservación de filas previas, RLS y permisos de anon.
-// 4. Sube archivos de genograma, respalda, restaura en otra base y compara todo (filas, catálogo, sha256).
+// 4. Adjuntos y registros del Sprint 3 (familia, evaluación, genogramas, informe revisado, exportación PDF
+//    con su archivo, imagen del portal). Con --base 024 o mayor se cargan antes de migrar: así se comprueba
+//    que las migraciones nuevas los conservan. Luego respalda la base y la carpeta de exportaciones,
+//    restaura ambas y compara todo (filas, catálogo, sha256 de cada archivo).
 // 5. Reversión: restaura el respaldo del paso 2 y comprueba que es idéntico a la base "antes".
 //
 // Uso (PowerShell, Docker accesible):
 //   $env:FE_PG_ADMIN_URL = 'postgres://postgres:<clave>@localhost:<puerto>/postgres'
 //   $env:FE_PG_CONTENEDOR = '<contenedor postgres:17>'
 //   node scripts/ensayo-actualizacion.mjs [--base 011] [--extra ruta.sql ...] [--salida informe.json]
+//     [--exportaciones carpeta]
 // --extra agrega migraciones que aún no están en db/migrations (mismo nombre = reemplaza).
+// --exportaciones: carpeta de prueba para los archivos exportados (se vacía); por defecto, una temporal.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
 import pg from 'pg';
 
 const args = process.argv.slice(2);
 const valor = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const BASE = valor('--base', '011');
 const SALIDA = valor('--salida', null);
+const EXPORTACIONES = valor('--exportaciones', join(tmpdir(), 'fe-ensayo-exportaciones'));
 const EXTRAS = args.flatMap((a, i) => (a === '--extra' ? [args[i + 1]] : []));
 // Variante con datos reales: parte de un respaldo (pg_dump -Fc del esquema public) y aplica solo las migraciones indicadas.
 const DESDE_RESPALDO = valor('--desde-respaldo', null);
 const APLICAR = valor('--aplicar', '').split(',').filter(Boolean);
 assert.ok(!DESDE_RESPALDO || APLICAR.length, 'Con --desde-respaldo indique --aplicar 012,019,...');
+assert.ok(APLICAR.every((n) => /^\d{3}$/.test(n)), `--aplicar: números de tres cifras separados por comas (en PowerShell, entre comillas): ${APLICAR}`);
 const CONTENEDOR = process.env.FE_PG_CONTENEDOR;
 const ADMIN = new URL(process.env.FE_PG_ADMIN_URL ?? '');
 assert.ok(['localhost', '127.0.0.1'].includes(ADMIN.hostname), 'Solo PostgreSQL local (FE_PG_ADMIN_URL)');
@@ -38,7 +46,7 @@ const P = {
   t2: '00000000-0000-4000-8000-0000000001b2',
   marketing: '00000000-0000-4000-8000-0000000001c1',
 };
-const informe = { base: BASE, migraciones: [], genograma: {}, respaldo: {}, reversion: {} };
+const informe = { base: BASE, migraciones: [], adjuntos: {}, genograma: {}, respaldo: {}, reversion: {} };
 const ms = (t0) => Math.round(performance.now() - t0);
 
 const admin = new pg.Client({ connectionString: ADMIN.toString() });
@@ -152,6 +160,137 @@ async function sembrar(c) {
   return casos;
 }
 
+const existe = async (c, objeto) => Boolean((await c.query('select to_regclass($1) t', [objeto])).rows[0].t);
+const existeFuncion = async (c, nombre) => (await c.query(
+  `select exists (select 1 from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace) e`, [nombre])).rows[0].e;
+const tieneColumna = async (c, tabla, columna) => (await c.query(
+  `select exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = $1 and column_name = $2) e`,
+  [tabla, columna])).rows[0].e;
+const hex = (b) => createHash('sha256').update(b).digest('hex');
+
+// Registros y adjuntos del Sprint 3, cada uno solo si su migración ya está aplicada.
+async function sembrarAdjuntos(c, casos) {
+  const adj = { genograma: [], imagenes: [], exportaciones: [], fotografia: null, familiares: 0 };
+  const [a, b, , , e] = casos;
+
+  if (await existe(c, 'public.familiares')) {
+    for (const caso of [a, b]) {
+      await comoUsuario(c, caso.terapeuta, async () => {
+        await c.query(`insert into fichas_familiares (caso_id, creado_por, actualizado_por) values ($1, $2, $2)
+          on conflict (caso_id) do nothing`, [caso.id, caso.terapeuta]);
+        await c.query(`insert into familiares (caso_id, parentesco, nombre_completo, edad_referida, fecha_referencia, ocupacion,
+            convive_con_paciente, creado_por, actualizado_por)
+          values ($1, 'madre', 'Madre Ensayo', 44, '2026-10-01', 'Comerciante ficticia', true, $2, $2),
+                 ($1, 'hermano', 'Hermano Ensayo', 12, '2026-10-01', null, true, $2, $2)`, [caso.id, caso.terapeuta]);
+      });
+      adj.familiares += 2;
+    }
+  }
+
+  // Evaluación inicial (021) en una ficha nueva: caso sin ficha del Sprint 2.
+  if (await tieneColumna(c, 'v_fuente_clinica_vigente', 'evaluacion_inicial') && casos[8]) {
+    const k = casos[8];
+    await comoUsuario(c, k.terapeuta, () => c.query(
+      `insert into fichas_diagnostico (caso_id, fecha, contenido, creado_por, actualizado_por) values ($1, '2026-11-02', $2, $3, $3)`,
+      [k.id, { evaluacionInicial: 'Evaluación inicial ficticia', diagnosticoIngreso: 'Diagnóstico ficticio' }, k.terapeuta]));
+  }
+
+  if (await existe(c, 'public.genograma_archivos')) {
+    const subir = async (caso, tipo, bytes, activar, nombre) => {
+      const clave = `${caso.id}/${randomUUID()}`;
+      const contenido = randomBytes(bytes);
+      await c.query('insert into genograma_archivos (clave, caso_id, tipo, tamanio, contenido) values ($1, $2, $3, $4, $5)',
+        [clave, caso.id, tipo, bytes, contenido]);
+      if (activar) {
+        await comoUsuario(c, caso.terapeuta, async () => {
+          await c.query(`update genograma_archivos set nombre = $2, subido_por = $3, activado_en = now() where clave = $1`,
+            [clave, nombre, caso.terapeuta]);
+          await c.query(`insert into genogramas (caso_id, archivo_clave, actualizado_por) values ($1, $2, $3)
+            on conflict (caso_id) do update set archivo_clave = excluded.archivo_clave, actualizado_por = excluded.actualizado_por`,
+            [caso.id, clave, caso.terapeuta]);
+        });
+      }
+      adj.genograma.push({ clave, caso: caso.id, bytes, activado: activar, sha256: hex(contenido) });
+    };
+    await subir(a, 'application/pdf', 250_000, true, 'genograma-v1.pdf');
+    await subir(a, 'image/png', 1_500_000, true, 'genograma-v2.png');       // versión nueva del mismo caso
+    await subir(b, 'image/jpeg', 10_485_760, true, 'genograma-max.jpg');     // tamaño máximo permitido
+    await subir(e, 'image/png', 40_000, true, 'genograma.png');               // caso sin genograma previo
+    await subir(casos[2], 'application/pdf', 5_000, false, null);            // subido y nunca activado
+  }
+
+  // Informe revisado (016): su fotografía guardada no debe cambiar con migraciones posteriores.
+  if (await existe(c, 'public.informe_versiones')) {
+    const sesiones = (await c.query('select id from fichas_seguimiento where caso_id = $1 order by fecha', [a.id])).rows.map((x) => x.id);
+    const conGenograma = adj.genograma.length > 0;
+    const familia = adj.familiares > 0;
+    await comoUsuario(c, a.terapeuta, async () => {
+      const inf = (await c.query(`insert into informes (caso_id, tipo) values ($1, 'intervencion_sistemica') returning id`, [a.id])).rows[0].id;
+      const v = (await c.query(`insert into informe_versiones (informe_id, caso_id, version_plantilla, datos_origen, secciones)
+        values ($1, $2, 'ensayo-v1', fotografia_informe($2, $3::uuid[], $4, $5), $6) returning id`,
+        [inf, a.id, sesiones, familia, conGenograma, JSON.stringify([{ titulo: 'Motivo', contenido: 'Texto ficticio revisado' }])])).rows[0].id;
+      await c.query(`update informe_versiones set estado = 'revisado' where id = $1`, [v]);
+    });
+    const huella = (await c.query('select encode(huella_fotografia(fotografia_informe($1, $2::uuid[], $3, $4)), \'hex\') h',
+      [a.id, sesiones, familia, conGenograma])).rows[0].h;
+    adj.fotografia = { caso: a.id, sesiones, familia, conGenograma, huella };
+  }
+
+  // Exportación PDF (020): el registro va en la base y el archivo en la carpeta privada.
+  if (await existeFuncion(c, 'preparar_exportacion_documento')) {
+    const admin = (await c.query(`select id from perfiles where rol = 'administrador' order by id limit 1`)).rows[0].id;
+    for (const [caso, documento] of [[a, 'ficha'], [b, 'historial']]) {
+      await comoUsuario(c, admin, async () => {
+        const id = (await c.query('select preparar_exportacion_documento($1, $2) id',
+          [caso.id, { documento, formato: 'pdf' }])).rows[0].id;
+        const contenido = Buffer.concat([Buffer.from('%PDF-1.7\n% ensayo ficticio\n'), randomBytes(60_000)]);
+        const ruta = (await c.query('select ruta_archivo_exportacion($1, $2, $3) r', [caso.id, id, 'pdf'])).rows[0].r;
+        await mkdir(dirname(join(EXPORTACIONES, ruta)), { recursive: true });
+        await writeFile(join(EXPORTACIONES, ruta), contenido);
+        await c.query('select registrar_archivo_exportacion($1, $2, $3)', [id, hex(contenido), contenido.length]);
+        adj.exportaciones.push({ id, ruta, sha256: hex(contenido) });
+      });
+    }
+  }
+
+  // Imagen de portada del portal (024), en la base.
+  if (await existe(c, 'public.imagenes_publicas')) {
+    const admin = (await c.query(`select id from perfiles where rol = 'administrador' order by id limit 1`)).rows[0].id;
+    await comoUsuario(c, admin, async () => {
+      const contenido = randomBytes(180_000);
+      const img = (await c.query(`insert into imagenes_publicas (tipo_mime, tamano_bytes, ancho, alto, contenido)
+        values ('image/webp', $1, 1200, 800, $2) returning id`, [contenido.length, contenido])).rows[0].id;
+      const pub = (await c.query(`insert into publicaciones_difusion (tipo, titulo, resumen, creado_por, actualizado_por)
+        values ('actividad', 'Actividad ficticia de ensayo', 'Resumen ficticio', $1, $1) returning id`, [admin])).rows[0].id;
+      await c.query(`insert into recursos_difusion (publicacion_id, imagen_id, texto_alternativo, creado_por)
+        values ($1, $2, 'Imagen ficticia', $3)`, [pub, img, admin]);
+      adj.imagenes.push({ id: img, sha256: hex(contenido) });
+    });
+  }
+  return adj;
+}
+
+// Archivos exportados recuperados: existen en la carpeta y coinciden con lo registrado en la base.
+// Con --desde-respaldo, las exportaciones previas tienen su archivo en otra máquina: se cuentan aparte.
+async function comprobarExportaciones(c, delEnsayo) {
+  const { rows } = await c.query(`select id, archivo_path, encode(archivo_sha256, 'hex') sha, archivo_bytes
+    from exportaciones where estado = 'generada'`);
+  const ok = new Set();
+  for (const r of rows) {
+    try {
+      const b = await readFile(join(EXPORTACIONES, r.archivo_path));
+      if (hex(b) === r.sha && b.length === Number(r.archivo_bytes)) ok.add(r.id);
+    } catch { /* falta el archivo */ }
+  }
+  const ids = new Set(delEnsayo.map((e) => e.id));
+  return {
+    delEnsayo: delEnsayo.length,
+    delEnsayoOk: delEnsayo.filter((e) => ok.has(e.id)).length,
+    previasRegistradas: rows.filter((r) => !ids.has(r.id)).length,
+    previasConArchivo: rows.filter((r) => !ids.has(r.id) && ok.has(r.id)).length,
+  };
+}
+
 const tablasDe = async (c) => (await c.query(
   `select c.relname t, c.relrowsecurity rls, array_agg(a.attname order by a.attnum) cols
      from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -243,6 +382,8 @@ try {
   const lista = await migraciones();
   const enBase = DESDE_RESPALDO ? [] : lista.filter(([a]) => a.slice(0, 3) <= BASE);
   const resto = DESDE_RESPALDO ? lista.filter(([a]) => APLICAR.includes(a.slice(0, 3))) : lista.filter(([a]) => a.slice(0, 3) > BASE);
+  const faltan = APLICAR.filter((n) => !resto.some(([a]) => a.startsWith(n)));
+  assert.ok(!faltan.length, `--aplicar: no existe la migración ${faltan.join(', ')}`);
   let antes;
   let casos;
   if (DESDE_RESPALDO) {
@@ -260,6 +401,10 @@ try {
     for (const [, ruta] of enBase) await antes.query((await readFile(ruta, 'utf8')).replace(/^﻿/, ''));
     casos = await sembrar(antes);
   }
+  // Con base 024 o mayor, los registros y adjuntos del Sprint 3 existen antes de migrar.
+  await rm(EXPORTACIONES, { recursive: true, force: true });
+  const adjuntosAntes = !DESDE_RESPALDO && BASE >= '024';
+  let adj = adjuntosAntes ? await sembrarAdjuntos(antes, casos) : null;
   const columnasBase = Object.fromEntries((await tablasDe(antes)).map((x) => [x.t, x.cols]));
   const huellaBase = await huellas(antes);
   const catalogoBase = await catalogo(antes);
@@ -286,32 +431,20 @@ try {
   }
   informe.despues = { catalogo: await catalogo(actual) };
 
-  // 4. Archivos de genograma (requiere 012) y recuperación.
-  const tiene012 = (await actual.query(`select to_regclass('public.genograma_archivos') t`)).rows[0].t;
-  const archivos = [];
-  if (tiene012) {
-    const subir = async (caso, tipo, bytes, activar, nombre) => {
-      const clave = `${caso.id}/${randomUUID()}`;
-      const contenido = randomBytes(bytes);
-      await actual.query('insert into genograma_archivos (clave, caso_id, tipo, tamanio, contenido) values ($1, $2, $3, $4, $5)',
-        [clave, caso.id, tipo, bytes, contenido]);
-      if (activar) {
-        await comoUsuario(actual, caso.terapeuta, async () => {
-          await actual.query(`update genograma_archivos set nombre = $2, subido_por = $3, activado_en = now() where clave = $1`,
-            [clave, nombre, caso.terapeuta]);
-          await actual.query(`insert into genogramas (caso_id, archivo_clave, actualizado_por) values ($1, $2, $3)
-            on conflict (caso_id) do update set archivo_clave = excluded.archivo_clave, actualizado_por = excluded.actualizado_por`,
-            [caso.id, clave, caso.terapeuta]);
-        });
-      }
-      archivos.push({ clave, caso: caso.id, bytes, activado: activar, sha256: createHash('sha256').update(contenido).digest('hex') });
-    };
-    await subir(casos[0], 'application/pdf', 250_000, true, 'genograma-v1.pdf');
-    await subir(casos[0], 'image/png', 1_500_000, true, 'genograma-v2.png');       // versión nueva del mismo caso
-    await subir(casos[1], 'image/jpeg', 10_485_760, true, 'genograma-max.jpg');     // tamaño máximo permitido
-    await subir(casos[4], 'image/png', 40_000, true, 'genograma.png');               // caso sin genograma previo
-    await subir(casos[2], 'application/pdf', 5_000, false, null);                    // subido y nunca activado
+  // 4. Registros y adjuntos (si no se cargaron antes) y fotografía del informe tras migrar.
+  if (!adj) adj = await sembrarAdjuntos(actual, casos);
+  else if (adj.fotografia) {
+    const f = adj.fotografia;
+    const h = (await actual.query(`select encode(huella_fotografia(fotografia_informe($1, $2::uuid[], $3, $4)), 'hex') h`,
+      [f.caso, f.sesiones, f.familia, f.conGenograma])).rows[0].h;
+    informe.adjuntos.fotografiaSinCambiosTrasMigrar = h === f.huella;
   }
+  const archivos = adj.genograma;
+  const tiene012 = archivos.length > 0;
+  informe.adjuntos.cargadosAntesDeMigrar = adjuntosAntes;
+  informe.adjuntos.familiares = adj.familiares;
+  informe.adjuntos.imagenes = adj.imagenes.length;
+  informe.adjuntos.exportaciones = adj.exportaciones.length;
   informe.genograma.archivos = archivos.length;
   const huellaActual = await huellas(actual);
   const catalogoActual = await catalogo(actual);
@@ -329,9 +462,10 @@ try {
     const porClave = Object.fromEntries(rows.map((x) => [x.clave, x]));
     informe.genograma.recuperados = archivos.filter((a) => porClave[a.clave]?.calculado === a.sha256
       && porClave[a.clave].guardado === a.sha256 && porClave[a.clave].tamanio_ok).length;
-    const vigentes = (await r.c.query(`select g.caso_id, g.archivo_clave from genogramas g
-      join genograma_archivos a on a.clave = g.archivo_clave and a.caso_id = g.caso_id`)).rows;
     const esperados = Object.fromEntries(archivos.filter((a) => a.activado).map((a) => [a.caso, a.clave]));
+    const vigentes = (await r.c.query(`select g.caso_id, g.archivo_clave from genogramas g
+      join genograma_archivos a on a.clave = g.archivo_clave and a.caso_id = g.caso_id
+      where g.caso_id = any($1::uuid[])`, [Object.keys(esperados)])).rows;
     informe.genograma.vigentesOk = Object.keys(esperados).length === vigentes.length
       && vigentes.every((v) => esperados[v.caso_id] === v.archivo_clave);
     informe.genograma.datosPreviosConservados = (await r.c.query(
@@ -340,6 +474,26 @@ try {
     let inmutable = false;
     try { await r.c.query(`update genograma_archivos set nombre = 'x' where clave = $1`, [archivos[0].clave]); } catch (e) { inmutable = e.code === '23514'; }
     informe.genograma.reglasRestauradas = inmutable;
+  }
+  if (adj.imagenes.length) {
+    const { rows } = await r.c.query(`select i.id, encode(i.sha256, 'hex') guardado, encode(sha256(i.contenido), 'hex') calculado,
+      exists (select 1 from recursos_difusion d where d.imagen_id = i.id) enlazada from imagenes_publicas i`);
+    const porId = Object.fromEntries(rows.map((x) => [x.id, x]));
+    informe.adjuntos.imagenesRecuperadas = adj.imagenes.filter((i) => porId[i.id]?.calculado === i.sha256
+      && porId[i.id].guardado === i.sha256 && porId[i.id].enlazada).length;
+  }
+  // Los archivos exportados no están en pg_dump: se respaldan aparte (copia de la carpeta).
+  if (adj.exportaciones.length) {
+    const copia = `${EXPORTACIONES}-respaldo`;
+    await rm(copia, { recursive: true, force: true });
+    const t0 = performance.now();
+    await cp(EXPORTACIONES, copia, { recursive: true });
+    informe.adjuntos.carpetaRespaldada = { ms: ms(t0) };
+    await rm(EXPORTACIONES, { recursive: true, force: true });
+    informe.adjuntos.sinCopiaDeCarpeta = await comprobarExportaciones(r.c, adj.exportaciones);
+    await cp(copia, EXPORTACIONES, { recursive: true });
+    informe.adjuntos.exportacionesRecuperadas = await comprobarExportaciones(r.c, adj.exportaciones);
+    await rm(copia, { recursive: true, force: true });
   }
   await r.c.end();
 
@@ -353,5 +507,6 @@ try {
   if (SALIDA) await writeFile(SALIDA, JSON.stringify(informe, null, 2));
   console.log(JSON.stringify(informe, null, 2));
   for (const bd of Object.values(BD)) await admin.query(`drop database if exists "${bd}" with (force)`);
+  await rm(EXPORTACIONES, { recursive: true, force: true });
   await admin.end();
 }
