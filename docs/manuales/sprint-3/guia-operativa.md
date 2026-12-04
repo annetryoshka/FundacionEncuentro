@@ -1,5 +1,7 @@
 # FE-203 — Guía operativa (borrador)
 
+> Documento histórico del 23/11. Para la entrega actual usar la [guía del Sprint 4](../sprint-4/guia-operativa.md). Los pendientes descritos abajo corresponden a aquel corte.
+
 Tarea padre: FE-119 · Responsable: Gemina Ponce · Estimación: 4 h-persona
 
 Estado: **borrador al 2026-11-23**. Incluye lo que ya existe en `main` (`37ed16b`) y deja marcado lo del Sprint 3, que todavía no está construido. FE-203 pide registrar comentarios reales de la Fundación y cómo operará y mantendrá el personal el producto: esas partes están **pendientes** porque no constan en el repositorio. Todas las pruebas usan datos ficticios.
