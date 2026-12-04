@@ -49,3 +49,9 @@ local indicados en los helpers; `npm run build`, `npm test` y `npm run lint` en
 
 Esta aceptación técnica describe el incremento comprobado; no declara el cierre
 global del sprint ni una revisión nueva por parte de otros integrantes.
+
+## Actualización de cierre · 04/12/2026
+
+El PR #106 se integró en main como `85f74ee` y #107 como `fa0dc8a`. La evidencia de FE-234 registra que 025 y 026 se aplicaron en Supabase el 03/12, por Alejandro. Esto sustituye esos dos pendientes históricos de integración/migración de este documento; no convierte la revisión local anterior en una prueba nueva de producción.
+
+La evidencia FE-222 añade API 5/5 e interfaz 2/2 sobre `0e7e9be`, sin defectos. Revisada la versión `13a83a1`, se consolida la aceptación técnica/documental de FE-232 en [FE-217](FE-217-consolidacion-entrega.md). Las validaciones externas, investigación y condiciones operativas conservan sus estados explícitos. No se registran horas reales ni conformidad institucional.
