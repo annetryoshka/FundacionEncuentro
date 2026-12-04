@@ -1,0 +1,41 @@
+{
+  "subtarea": "FE-231",
+  "fecha": "2026-12-04T10:43:30.488Z",
+  "commit": "c19aed0",
+  "rama": "feature/FE-224-FE-230-front",
+  "node": "v22.20.0",
+  "postgres": "17.5",
+  "supabaseReal": "no incluido en esta corrida",
+  "unitarias": {
+    "pruebas": 373,
+    "aprobadas": 373,
+    "fallidas": 0,
+    "omitidas": 0,
+    "segundos": 31
+  },
+  "integracion": {
+    "suites": 57,
+    "pruebas": 578,
+    "aprobadas": 565,
+    "fallidas": 0,
+    "omitidas": 13,
+    "todo": 0,
+    "nombresFallidas": [],
+    "nombresOmitidas": [
+      "genograma: sin la migración 012 se informa en lugar de omitirlo (la base tiene la 012: ver la prueba siguiente)",
+      "R0 · login real de dos sesiones de la misma cuenta y del rol marketing (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R1 · Supabase 500 al cerrar → 503, sin auditoría y la sesión sigue viva (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R2 · Supabase 400 al cerrar → 502 y sin auditoría (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R3 · conexión detenida en el logout → 504 dentro del plazo y sin auditoría (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R4 · logout real → 204 y exactamente una auditoría LOGOUT (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R5 · reintento de logout con el access anterior (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R6 · refresh token anterior tras el cierre → 401 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R7 · access token anterior tras el cierre (se registra la conducta real) (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R8 · la otra sesión (scope=local) no se ve afectada (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R9 · sin token o con token inventado → 401 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R10 · permisos: marketing no entra a /casos (403) y su logout es 204 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))",
+      "R11 · cierre de la sesión B (limpieza) → 204 (Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md))"
+    ],
+    "segundos": 686
+  }
+}

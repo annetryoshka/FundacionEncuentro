@@ -1,5 +1,5 @@
 import {
-  Body, Controller, Get, Param, ParseUUIDPipe, Post,
+  Body, Controller, Get, Header, Param, ParseUUIDPipe, Post,
 } from '@nestjs/common';
 import {
   ApiBearerAuth, ApiOperation, ApiResponse, ApiTags,
@@ -33,6 +33,7 @@ export class SesionesController {
   }
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Listar sesiones por fecha y número ascendentes' })
   @ApiResponse({ status: 200, description: 'Lista de sesiones; vacía cuando no hay registros.' })
   @ApiResponse({ status: 401, description: 'No autenticado.' })
@@ -46,6 +47,7 @@ export class SesionesController {
   }
 
   @Get(':sesionId')
+  @Header('Cache-Control', 'private, no-store')
   @ApiOperation({ summary: 'Consultar una sesión del caso autorizado' })
   @ApiResponse({ status: 200, description: 'Detalle de la sesión.' })
   @ApiResponse({ status: 401, description: 'No autenticado.' })

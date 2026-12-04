@@ -1,0 +1,3524 @@
+TAP version 13
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: alta válida: 201, paciente/caso vinculados y lectura posterior (doble)
+ok 1 - alta válida: 201, paciente/caso vinculados y lectura posterior (doble)
+  ---
+  duration_ms: 743.1124
+  type: 'test'
+  ...
+# Subtest: alta derivada incluye contexto judicial en la misma transacción
+ok 2 - alta derivada incluye contexto judicial en la misma transacción
+  ---
+  duration_ms: 14.7888
+  type: 'test'
+  ...
+# Subtest: nombre vacío: 400 sin registros
+ok 3 - nombre vacío: 400 sin registros
+  ---
+  duration_ms: 17.6731
+  type: 'test'
+  ...
+# Subtest: nombre solo espacios: 400 sin registros
+ok 4 - nombre solo espacios: 400 sin registros
+  ---
+  duration_ms: 9.5058
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura no-fecha: 400 sin registros
+ok 5 - fecha inválida o futura no-fecha: 400 sin registros
+  ---
+  duration_ms: 8.2978
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura 2025-02-29: 400 sin registros
+ok 6 - fecha inválida o futura 2025-02-29: 400 sin registros
+  ---
+  duration_ms: 12.1983
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura 2026-02-31: 400 sin registros
+ok 7 - fecha inválida o futura 2026-02-31: 400 sin registros
+  ---
+  duration_ms: 21.1381
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura 01/01/2020: 400 sin registros
+ok 8 - fecha inválida o futura 01/01/2020: 400 sin registros
+  ---
+  duration_ms: 13.0263
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura 2020-01-01T00:00:00Z: 400 sin registros
+ok 9 - fecha inválida o futura 2020-01-01T00:00:00Z: 400 sin registros
+  ---
+  duration_ms: 10.821
+  type: 'test'
+  ...
+# Subtest: fecha inválida o futura 2999-01-01: 400 sin registros
+ok 10 - fecha inválida o futura 2999-01-01: 400 sin registros
+  ---
+  duration_ms: 15.1243
+  type: 'test'
+  ...
+# Subtest: fecha omitida toma current_date de la DB simulada
+ok 11 - fecha omitida toma current_date de la DB simulada
+  ---
+  duration_ms: 9.9786
+  type: 'test'
+  ...
+# Subtest: fecha de nacimiento posterior al ingreso: 400
+ok 12 - fecha de nacimiento posterior al ingreso: 400
+  ---
+  duration_ms: 11.8851
+  type: 'test'
+  ...
+# Subtest: caso voluntario con contexto judicial: 400
+ok 13 - caso voluntario con contexto judicial: 400
+  ---
+  duration_ms: 10.5909
+  type: 'test'
+  ...
+# Subtest: FE-33 permite número manual y rechaza duplicidad con 409 sin registros parciales
+ok 14 - FE-33 permite número manual y rechaza duplicidad con 409 sin registros parciales
+  ---
+  duration_ms: 26.7316
+  type: 'test'
+  ...
+# Subtest: fallo de paciente: 500 y ROLLBACK solicitado, sin parciales en el doble
+ok 15 - fallo de paciente: 500 y ROLLBACK solicitado, sin parciales en el doble
+  ---
+  duration_ms: 13.9343
+  type: 'test'
+  ...
+# Subtest: fallo de caso: 500 y ROLLBACK solicitado, sin parciales en el doble
+ok 16 - fallo de caso: 500 y ROLLBACK solicitado, sin parciales en el doble
+  ---
+  duration_ms: 7.5263
+  type: 'test'
+  ...
+# Subtest: fallo de judicial: 500 y ROLLBACK solicitado, sin parciales en el doble
+ok 17 - fallo de judicial: 500 y ROLLBACK solicitado, sin parciales en el doble
+  ---
+  duration_ms: 7.2098
+  type: 'test'
+  ...
+# Subtest: posible duplicado es advertencia, no bloqueo: crea otro paciente y carpeta
+ok 18 - posible duplicado es advertencia, no bloqueo: crea otro paciente y carpeta
+  ---
+  duration_ms: 12.1532
+  type: 'test'
+  ...
+# Subtest: fallo de respuesta en lectura revierte el alta antes de confirmar
+ok 19 - fallo de respuesta en lectura revierte el alta antes de confirmar
+  ---
+  duration_ms: 7.2491
+  type: 'test'
+  ...
+# Subtest: fallo de respuesta en duplicados revierte el alta antes de confirmar
+ok 20 - fallo de respuesta en duplicados revierte el alta antes de confirmar
+  ---
+  duration_ms: 7.1732
+  type: 'test'
+  ...
+# Subtest: FE-33 abre otra carpeta para un paciente existente sin volver a crearlo
+ok 21 - FE-33 abre otra carpeta para un paciente existente sin volver a crearlo
+  ---
+  duration_ms: 12.3774
+  type: 'test'
+  ...
+# Subtest: pacienteId inexistente: 404; ambos identificadores o ninguno: 400
+ok 22 - pacienteId inexistente: 404; ambos identificadores o ninguno: 400
+  ---
+  duration_ms: 14.3816
+  type: 'test'
+  ...
+# Subtest: sin autenticación o token inválido: 401 sin escrituras
+ok 23 - sin autenticación o token inválido: 401 sin escrituras
+  ---
+  duration_ms: 8.7694
+  type: 'test'
+  ...
+# Subtest: terapeuta: alta rechazada con 403 sin escrituras
+ok 24 - terapeuta: alta rechazada con 403 sin escrituras
+  ---
+  duration_ms: 5.203
+  type: 'test'
+  ...
+# Subtest: marketing: alta rechazada con 403 sin escrituras
+ok 25 - marketing: alta rechazada con 403 sin escrituras
+  ---
+  duration_ms: 5.1231
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: A1 · preparar I1, I2 e I3 de FE-185: marketing crea borradores con su autoría
+ok 26 - A1 · preparar I1, I2 e I3 de FE-185: marketing crea borradores con su autoría
+  ---
+  duration_ms: 3233.8203
+  type: 'test'
+  ...
+# Subtest: A2 · (FE-185 \#6) I1 publicado se ve en el listado y en el detalle con el contenido aprobado
+ok 27 - A2 · (FE-185 \#6) I1 publicado se ve en el listado y en el detalle con el contenido aprobado
+  ---
+  duration_ms: 27.1546
+  type: 'test'
+  ...
+# Subtest: A3 · (FE-185 \#4 y \#5) I2 en borrador e I3 retirado no aparecen ni por listado ni por URL
+ok 28 - A3 · (FE-185 \#4 y \#5) I2 en borrador e I3 retirado no aparecen ni por listado ni por URL
+  ---
+  duration_ms: 28.7873
+  type: 'test'
+  ...
+# Subtest: A4 · (FE-185 \#9) la lectura pública solo expone los campos permitidos
+ok 29 - A4 · (FE-185 \#9) la lectura pública solo expone los campos permitidos
+  ---
+  duration_ms: 21.0123
+  type: 'test'
+  ...
+# Subtest: A5 · (FE-185 \#3) no hay comentarios: ninguna ruta pública ni de gestión los recibe
+ok 30 - A5 · (FE-185 \#3) no hay comentarios: ninguna ruta pública ni de gestión los recibe
+  ---
+  duration_ms: 33.5807
+  type: 'test'
+  ...
+# Subtest: A6 · (FE-185 \#7) terapeuta y visitante no crean, editan, publican, retiran ni eliminan
+ok 31 - A6 · (FE-185 \#7) terapeuta y visitante no crean, editan, publican, retiran ni eliminan
+  ---
+  duration_ms: 75.1924
+  type: 'test'
+  ...
+# Subtest: A7 · (FE-185 \#8) texto inválido o excesivo se rechaza sin publicarse
+ok 32 - A7 · (FE-185 \#8) texto inválido o excesivo se rechaza sin publicarse
+  ---
+  duration_ms: 55.6419
+  type: 'test'
+  ...
+# Subtest: A8 · publicar sin resumen da 422 y conserva el borrador; un publicado no puede quedarse sin resumen
+ok 33 - A8 · publicar sin resumen da 422 y conserva el borrador; un publicado no puede quedarse sin resumen
+  ---
+  duration_ms: 48.9886
+  type: 'test'
+  ...
+# Subtest: A9 · ciclo completo y transiciones no permitidas (409)
+ok 34 - A9 · ciclo completo y transiciones no permitidas (409)
+  ---
+  duration_ms: 83.2901
+  type: 'test'
+  ...
+# Subtest: A10 · editar un publicado actualiza lo público y conserva la autoría
+ok 35 - A10 · editar un publicado actualiza lo público y conserva la autoría
+  ---
+  duration_ms: 17.3524
+  type: 'test'
+  ...
+# Subtest: A11 · eliminar: solo lo que nunca se publicó
+ok 36 - A11 · eliminar: solo lo que nunca se publicó
+  ---
+  duration_ms: 40.3992
+  type: 'test'
+  ...
+# Subtest: A12 · listados: gestión filtra por estado; el portal pagina con total coherente y vacío sin error
+ok 37 - A12 · listados: gestión filtra por estado; el portal pagina con total coherente y vacío sin error
+  ---
+  duration_ms: 50.7581
+  type: 'test'
+  ...
+# Subtest: A13 · cada cambio queda en auditoría con su autor
+ok 38 - A13 · cada cambio queda en auditoría con su autor
+  ---
+  duration_ms: 2.7599
+  type: 'test'
+  ...
+# Subtest: A14 · imagen de portada: se sube, se ve al publicar, editar la conserva, se reemplaza y se quita
+ok 39 - A14 · imagen de portada: se sube, se ve al publicar, editar la conserva, se reemplaza y se quita
+  ---
+  duration_ms: 860.361
+  type: 'test'
+  ...
+# Subtest: A15 · eliminar un borrador con imagen borra también el archivo
+ok 40 - A15 · eliminar un borrador con imagen borra también el archivo
+  ---
+  duration_ms: 79.8676
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: cuenta activa administrador: login 200 y perfil/rol recuperados desde DB
+ok 41 - cuenta activa administrador: login 200 y perfil/rol recuperados desde DB
+  ---
+  duration_ms: 1565.6696
+  type: 'test'
+  ...
+# Subtest: cuenta activa terapeuta: login 200 y perfil/rol recuperados desde DB
+ok 42 - cuenta activa terapeuta: login 200 y perfil/rol recuperados desde DB
+  ---
+  duration_ms: 26.5167
+  type: 'test'
+  ...
+# Subtest: cuenta activa marketing: login 200 y perfil/rol recuperados desde DB
+ok 43 - cuenta activa marketing: login 200 y perfil/rol recuperados desde DB
+  ---
+  duration_ms: 20.1072
+  type: 'test'
+  ...
+# Subtest: credenciales rechazadas por proveedor (400): 401 con mensaje propio
+ok 44 - credenciales rechazadas por proveedor (400): 401 con mensaje propio
+  ---
+  duration_ms: 11.433
+  type: 'test'
+  ...
+# Subtest: credenciales rechazadas por proveedor (401): 401 con mensaje propio
+ok 45 - credenciales rechazadas por proveedor (401): 401 con mensaje propio
+  ---
+  duration_ms: 10.6083
+  type: 'test'
+  ...
+# Subtest: inactiva: login, identidad y refresh se rechazan con 403
+ok 46 - inactiva: login, identidad y refresh se rechazan con 403
+  ---
+  duration_ms: 34.3123
+  type: 'test'
+  ...
+# Subtest: sin perfil: login, identidad y refresh se rechazan con 403
+ok 47 - sin perfil: login, identidad y refresh se rechazan con 403
+  ---
+  duration_ms: 23.3463
+  type: 'test'
+  ...
+# Subtest: token ausente: 401 antes de consultar el perfil
+ok 48 - token ausente: 401 antes de consultar el perfil
+  ---
+  duration_ms: 6.5253
+  type: 'test'
+  ...
+# Subtest: esquema de autenticación incorrecto: 401
+ok 49 - esquema de autenticación incorrecto: 401
+  ---
+  duration_ms: 9.3076
+  type: 'test'
+  ...
+# Subtest: token inválido: 401 sin exponer detalles externos
+ok 50 - token inválido: 401 sin exponer detalles externos
+  ---
+  duration_ms: 7.0599
+  type: 'test'
+  ...
+# Subtest: token expirado según el proveedor simulado: 401 y sin consulta de perfil
+ok 51 - token expirado según el proveedor simulado: 401 y sin consulta de perfil
+  ---
+  duration_ms: 4.4649
+  type: 'test'
+  ...
+# Subtest: admin accede a operación protegida y no recibe secretos
+ok 52 - admin accede a operación protegida y no recibe secretos
+  ---
+  duration_ms: 5.5077
+  type: 'test'
+  ...
+# Subtest: terapeuta: operación administrativa devuelve 403 aunque envíe rol en cabecera
+ok 53 - terapeuta: operación administrativa devuelve 403 aunque envíe rol en cabecera
+  ---
+  duration_ms: 5.2916
+  type: 'test'
+  ...
+# Subtest: marketing: operación administrativa devuelve 403 aunque envíe rol en cabecera
+ok 54 - marketing: operación administrativa devuelve 403 aunque envíe rol en cabecera
+  ---
+  duration_ms: 5.0308
+  type: 'test'
+  ...
+# Subtest: operación administrativa sin autenticación: 401
+ok 55 - operación administrativa sin autenticación: 401
+  ---
+  duration_ms: 4.3753
+  type: 'test'
+  ...
+# Subtest: desactivar el perfil bloquea el token ya emitido en la siguiente petición
+ok 56 - desactivar el perfil bloquea el token ya emitido en la siguiente petición
+  ---
+  duration_ms: 8.4209
+  type: 'test'
+  ...
+# Subtest: cambiar el rol persistido limita el token anterior sin confiar en metadata externa
+ok 57 - cambiar el rol persistido limita el token anterior sin confiar en metadata externa
+  ---
+  duration_ms: 7.4434
+  type: 'test'
+  ...
+# Subtest: refresh válido recupera el perfil actual, no un rol anterior
+ok 58 - refresh válido recupera el perfil actual, no un rol anterior
+  ---
+  duration_ms: 5.795
+  type: 'test'
+  ...
+# Subtest: access token expirado no impide renovar con refresh válido
+ok 59 - access token expirado no impide renovar con refresh válido
+  ---
+  duration_ms: 8.7213
+  type: 'test'
+  ...
+# Subtest: refresh inválido: 401, sin sesión ni consulta de perfil
+ok 60 - refresh inválido: 401, sin sesión ni consulta de perfil
+  ---
+  duration_ms: 6.1236
+  type: 'test'
+  ...
+# Subtest: login con rol inyectado: DTO devuelve 400 antes de autenticar
+ok 61 - login con rol inyectado: DTO devuelve 400 antes de autenticar
+  ---
+  duration_ms: 6.1992
+  type: 'test'
+  ...
+# Subtest: fallo externo red: login y recurso protegido devuelven 503 saneado
+ok 62 - fallo externo red: login y recurso protegido devuelven 503 saneado
+  ---
+  duration_ms: 7.4784
+  type: 'test'
+  ...
+# Subtest: fallo externo 500: login y recurso protegido devuelven 503 saneado
+ok 63 - fallo externo 500: login y recurso protegido devuelven 503 saneado
+  ---
+  duration_ms: 7.2572
+  type: 'test'
+  ...
+# Subtest: rate limit de login: 429 sin consultar perfil ni exponer el cuerpo externo
+ok 64 - rate limit de login: 429 sin consultar perfil ni exponer el cuerpo externo
+  ---
+  duration_ms: 5.3565
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: 025 conserva la ficha y la fotografía anteriores sin rellenar datos
+ok 65 - 025 conserva la ficha y la fotografía anteriores sin rellenar datos
+  ---
+  duration_ms: 2898.6239
+  type: 'test'
+  ...
+# Subtest: psicóloga guarda textos, directora edita, omitir conserva y null limpia
+ok 66 - psicóloga guarda textos, directora edita, omitir conserva y null limpia
+  ---
+  duration_ms: 228.2142
+  type: 'test'
+  ...
+# Subtest: familiar y contacto guardan educación propia, con control de versión y borrado explícito
+ok 67 - familiar y contacto guardan educación propia, con control de versión y borrado explícito
+  ---
+  duration_ms: 151.5221
+  type: 'test'
+  ...
+# Subtest: fuente vigente, historial y fotografía para documentos incluyen los campos nuevos
+ok 68 - fuente vigente, historial y fotografía para documentos incluyen los campos nuevos
+  ---
+  duration_ms: 77.4981
+  type: 'test'
+  ...
+# Subtest: los campos nuevos no amplían permisos a visitantes, marketing o psicóloga ajena
+ok 69 - los campos nuevos no amplían permisos a visitantes, marketing o psicóloga ajena
+  ---
+  duration_ms: 107.5954
+  type: 'test'
+  ...
+# Subtest: PDF y Word contienen complemento, eventos y educación del contacto seleccionado
+ok 70 - PDF y Word contienen complemento, eventos y educación del contacto seleccionado
+  ---
+  duration_ms: 801.1228
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-49 PG: administración busca 101 sin filtros y obtiene A y B, cada uno con su origen
+ok 71 - FE-49 PG: administración busca 101 sin filtros y obtiene A y B, cada uno con su origen
+  ---
+  duration_ms: 4044.8399
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: T1 busca 101 y solo ve A; el total excluye B
+ok 72 - FE-49 PG: T1 busca 101 y solo ve A; el total excluye B
+  ---
+  duration_ms: 896.7646
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: Social + Iniciado con tamaño 1 devuelve D en página 1 y A en página 2, total 2
+ok 73 - FE-49 PG: Social + Iniciado con tamaño 1 devuelve D en página 1 y A en página 2, total 2
+  ---
+  duration_ms: 821.3144
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: T1 filtra Privado + En proceso y obtiene lista vacía con total 0; T2 sí ve B
+ok 74 - FE-49 PG: T1 filtra Privado + En proceso y obtiene lista vacía con total 0; T2 sí ve B
+  ---
+  duration_ms: 887.1098
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: «Todos» (sin parámetro) incluye carpetas sin clasificar; un filtro de clasificación las excluye
+ok 75 - FE-49 PG: «Todos» (sin parámetro) incluye carpetas sin clasificar; un filtro de clasificación las excluye
+  ---
+  duration_ms: 751.2544
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: búsqueda y filtros se aplican juntos sobre los casos autorizados
+ok 76 - FE-49 PG: búsqueda y filtros se aplican juntos sobre los casos autorizados
+  ---
+  duration_ms: 792.2636
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: filtros con valores fuera del catálogo responden 400
+ok 77 - FE-49 PG: filtros con valores fuera del catálogo responden 400
+  ---
+  duration_ms: 658.2272
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: administración cambia solo la clasificación de A y al recargar se conserva el resto
+ok 78 - FE-49 PG: administración cambia solo la clasificación de A y al recargar se conserva el resto
+  ---
+  duration_ms: 749.7442
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: clasificar una carpeta sin clasificación y re-filtrar la incluye
+ok 79 - FE-49 PG: clasificar una carpeta sin clasificación y re-filtrar la incluye
+  ---
+  duration_ms: 845.8604
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: la terapeuta asignada cambia estado; los guardados de estado y clasificación son independientes
+ok 80 - FE-49 PG: la terapeuta asignada cambia estado; los guardados de estado y clasificación son independientes
+  ---
+  duration_ms: 924.7592
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: valores inválidos responden 400 y conservan los datos previos
+ok 81 - FE-49 PG: valores inválidos responden 400 y conservan los datos previos
+  ---
+  duration_ms: 916.6328
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: T1 no puede actualizar B (404) y marketing no puede clasificar A (403), sin escrituras
+ok 82 - FE-49 PG: T1 no puede actualizar B (404) y marketing no puede clasificar A (403), sin escrituras
+  ---
+  duration_ms: 745.4573
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: carpetas inexistentes o eliminadas responden 404 en ambas escrituras
+ok 83 - FE-49 PG: carpetas inexistentes o eliminadas responden 404 en ambas escrituras
+  ---
+  duration_ms: 903.4596
+  type: 'test'
+  ...
+# Subtest: FE-49 PG: reasignar retira a la terapeuta anterior el permiso de escritura
+ok 84 - FE-49 PG: reasignar retira a la terapeuta anterior el permiso de escritura
+  ---
+  duration_ms: 986.9666
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: PG real: alta integral persiste y se recupera desde otra conexión
+ok 85 - PG real: alta integral persiste y se recupera desde otra conexión
+  ---
+  duration_ms: 4016.2613
+  type: 'test'
+  ...
+# Subtest: PG real: dos altas HTTP esperan un bloqueo observado y reciben correlativos únicos
+ok 86 - PG real: dos altas HTTP esperan un bloqueo observado y reciben correlativos únicos
+  ---
+  duration_ms: 684.0986
+  type: 'test'
+  ...
+# Conexiones PostgreSQL esperando Lock en INSERT de casos: 2
+# Subtest: PG real: cuatro altas simultáneas conservan dos series independientes
+ok 87 - PG real: cuatro altas simultáneas conservan dos series independientes
+  ---
+  duration_ms: 843.2828
+  type: 'test'
+  ...
+# Subtest: PG real: fallo tardío concurrente revierte todos sus cambios y conserva el alta exitosa
+ok 88 - PG real: fallo tardío concurrente revierte todos sus cambios y conserva el alta exitosa
+  ---
+  duration_ms: 636.7242
+  type: 'test'
+  ...
+# Subtest: PG real: índice único rechaza número duplicado y el contador se revierte
+ok 89 - PG real: índice único rechaza número duplicado y el contador se revierte
+  ---
+  duration_ms: 761.4622
+  type: 'test'
+  ...
+# Subtest: PG real: posible duplicado se registra y devuelve advertencia por similarity
+ok 90 - PG real: posible duplicado se registra y devuelve advertencia por similarity
+  ---
+  duration_ms: 673.142
+  type: 'test'
+  ...
+# Subtest: PG real FE-33: número manual concurrente genera un 201 y un 409, sin paciente huérfano
+ok 91 - PG real FE-33: número manual concurrente genera un 201 y un 409, sin paciente huérfano
+  ---
+  duration_ms: 741.0117
+  type: 'test'
+  ...
+# Subtest: PG real FE-33: paciente existente conserva su vínculo en una carpeta nueva
+ok 92 - PG real FE-33: paciente existente conserva su vínculo en una carpeta nueva
+  ---
+  duration_ms: 627.0613
+  type: 'test'
+  ...
+# Subtest: PG real: error SQL al preparar la respuesta revierte también el alta y su auditoría
+ok 93 - PG real: error SQL al preparar la respuesta revierte también el alta y su auditoría
+  ---
+  duration_ms: 640.7819
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: C1 · regla ratificada: con el consentimiento pendiente se atiende (se registran sesiones)
+ok 94 - C1 · regla ratificada: con el consentimiento pendiente se atiende (se registran sesiones)
+  ---
+  duration_ms: 3548.0577
+  type: 'test'
+  ...
+# Subtest: C2 · constancia: combinaciones inválidas dan 400 y no alteran la anterior
+ok 95 - C2 · constancia: combinaciones inválidas dan 400 y no alteran la anterior
+  ---
+  duration_ms: 118.0142
+  type: 'test'
+  ...
+# Subtest: C3 · constancia: no aplica y judicial válidos se guardan y recargan; terapeuta ajena no la ve
+ok 96 - C3 · constancia: no aplica y judicial válidos se guardan y recargan; terapeuta ajena no la ve
+  ---
+  duration_ms: 62.9047
+  type: 'test'
+  ...
+# Subtest: P1 · regla ratificada: un pago por sesión; reintento idéntico devuelve el mismo sin duplicar
+ok 97 - P1 · regla ratificada: un pago por sesión; reintento idéntico devuelve el mismo sin duplicar
+  ---
+  duration_ms: 48.5439
+  type: 'test'
+  ...
+# Subtest: P2 · misma sesión con otros datos: 409, sin reemplazar ni duplicar
+ok 98 - P2 · misma sesión con otros datos: 409, sin reemplazar ni duplicar
+  ---
+  duration_ms: 74.5815
+  type: 'test'
+  ...
+# Subtest: P3 · regla ratificada: solo QR o transferencia (efectivo no se habilita)
+ok 99 - P3 · regla ratificada: solo QR o transferencia (efectivo no se habilita)
+  ---
+  duration_ms: 47.9404
+  type: 'test'
+  ...
+# Subtest: P4 · montos, fechas y sesiones inválidas: rechazo sin escritura parcial
+ok 100 - P4 · montos, fechas y sesiones inválidas: rechazo sin escritura parcial
+  ---
+  duration_ms: 82.1438
+  type: 'test'
+  ...
+# Subtest: P5 · permisos: terapeuta y marketing no registran ni ven montos; el historial clínico no los muestra
+ok 101 - P5 · permisos: terapeuta y marketing no registran ni ven montos; el historial clínico no los muestra
+  ---
+  duration_ms: 59.4724
+  type: 'test'
+  ...
+# Subtest: K1 · conciliación: los indicadores suman exactamente los pagos registrados, una vez cada uno
+ok 102 - K1 · conciliación: los indicadores suman exactamente los pagos registrados, una vez cada uno
+  ---
+  duration_ms: 55.0873
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-65: un caso sin constancia responde constancia null
+ok 103 - FE-65: un caso sin constancia responde constancia null
+  ---
+  duration_ms: 4014.6306
+  type: 'test'
+  ...
+# Subtest: FE-65: campos exigidos por estado responden 400 y la constancia sigue Pendiente
+ok 104 - FE-65: campos exigidos por estado responden 400 y la constancia sigue Pendiente
+  ---
+  duration_ms: 937.6264
+  type: 'test'
+  ...
+# Subtest: FE-65: recorre Pendiente → Registrada → No aplica → Pendiente y limpia los campos que no aplican
+ok 105 - FE-65: recorre Pendiente → Registrada → No aplica → Pendiente y limpia los campos que no aplican
+  ---
+  duration_ms: 945.2938
+  type: 'test'
+  ...
+# Subtest: FE-65: al recargar, la consulta devuelve lo mismo que respondió el guardado (FE-65-D1 corregido en 8c77aa3)
+ok 106 - FE-65: al recargar, la consulta devuelve lo mismo que respondió el guardado (FE-65-D1 corregido en 8c77aa3)
+  ---
+  duration_ms: 757.4182
+  type: 'test'
+  ...
+# Subtest: FE-65: guardar la constancia no cambia número, origen, estado, clasificación ni paciente
+ok 107 - FE-65: guardar la constancia no cambia número, origen, estado, clasificación ni paciente
+  ---
+  duration_ms: 921.8359
+  type: 'test'
+  ...
+# Subtest: FE-65: el servidor registra quién creó y quién actualizó, aparte de la fecha de evidencia
+ok 108 - FE-65: el servidor registra quién creó y quién actualizó, aparte de la fecha de evidencia
+  ---
+  duration_ms: 945.1474
+  type: 'test'
+  ...
+# Subtest: FE-65: acceso directo a un caso ajeno se rechaza sin leer ni escribir
+ok 109 - FE-65: acceso directo a un caso ajeno se rechaza sin leer ni escribir
+  ---
+  duration_ms: 886.6453
+  type: 'test'
+  ...
+# Subtest: FE-65: un caso eliminado responde 404 aunque tenga constancia
+ok 110 - FE-65: un caso eliminado responde 404 aunque tenga constancia
+  ---
+  duration_ms: 776.7456
+  type: 'test'
+  ...
+# Subtest: FE-65: al reasignar el caso, la terapeuta anterior pierde el acceso
+ok 111 - FE-65: al reasignar el caso, la terapeuta anterior pierde el acceso
+  ---
+  duration_ms: 843.8465
+  type: 'test'
+  ...
+# Subtest: FE-64: procedencia judicial y constancia no cambian el número ni crean filas nuevas
+ok 112 - FE-64: procedencia judicial y constancia no cambian el número ni crean filas nuevas
+  ---
+  duration_ms: 2612.7061
+  type: 'test'
+  ...
+# Subtest: FE-64: ejemplos de los tres estados de la constancia
+ok 113 - FE-64: ejemplos de los tres estados de la constancia
+  ---
+  duration_ms: 29.7994
+  type: 'test'
+  ...
+# Subtest: FE-64: combinaciones inválidas se rechazan y la constancia queda Pendiente
+ok 114 - FE-64: combinaciones inválidas se rechazan y la constancia queda Pendiente
+  ---
+  duration_ms: 36.5658
+  type: 'test'
+  ...
+# Subtest: FE-64: pasar a Registrado guarda fecha de evidencia y autoría por separado
+ok 115 - FE-64: pasar a Registrado guarda fecha de evidencia y autoría por separado
+  ---
+  duration_ms: 17.0671
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: los roles del DTO coinciden exactamente con los tres roles inspeccionados
+ok 116 - los roles del DTO coinciden exactamente con los tres roles inspeccionados
+  ---
+  duration_ms: 622.7996
+  type: 'test'
+  ...
+# Subtest: creación y login de cuenta administrador: rol de perfil y respuesta sin contraseña
+ok 117 - creación y login de cuenta administrador: rol de perfil y respuesta sin contraseña
+  ---
+  duration_ms: 236.8267
+  type: 'test'
+  ...
+# Subtest: creación y login de cuenta terapeuta: rol de perfil y respuesta sin contraseña
+ok 118 - creación y login de cuenta terapeuta: rol de perfil y respuesta sin contraseña
+  ---
+  duration_ms: 39.6192
+  type: 'test'
+  ...
+# Subtest: creación y login de cuenta marketing: rol de perfil y respuesta sin contraseña
+ok 119 - creación y login de cuenta marketing: rol de perfil y respuesta sin contraseña
+  ---
+  duration_ms: 38.8793
+  type: 'test'
+  ...
+# Subtest: duplicidad de correo, variante exacta: 409 con proveedor simulado
+ok 120 - duplicidad de correo, variante exacta: 409 con proveedor simulado
+  ---
+  duration_ms: 17.7466
+  type: 'test'
+  ...
+# Subtest: duplicidad de correo, variante mayúsculas: 409 con proveedor simulado
+ok 121 - duplicidad de correo, variante mayúsculas: 409 con proveedor simulado
+  ---
+  duration_ms: 9.0883
+  type: 'test'
+  ...
+# Subtest: duplicidad de correo, variante mixta: 409 con proveedor simulado
+ok 122 - duplicidad de correo, variante mixta: 409 con proveedor simulado
+  ---
+  duration_ms: 15.0644
+  type: 'test'
+  ...
+# Subtest: duplicidad del proveedor 409/email_exists se traduce a 409
+ok 123 - duplicidad del proveedor 409/email_exists se traduce a 409
+  ---
+  duration_ms: 9.3262
+  type: 'test'
+  ...
+# Subtest: duplicidad del proveedor 409/user_already_exists se traduce a 409
+ok 124 - duplicidad del proveedor 409/user_already_exists se traduce a 409
+  ---
+  duration_ms: 8.1231
+  type: 'test'
+  ...
+# Subtest: duplicidad del proveedor 422/email_exists se traduce a 409
+ok 125 - duplicidad del proveedor 422/email_exists se traduce a 409
+  ---
+  duration_ms: 6.8948
+  type: 'test'
+  ...
+# Subtest: duplicidad del proveedor 422/user_already_exists se traduce a 409
+ok 126 - duplicidad del proveedor 422/user_already_exists se traduce a 409
+  ---
+  duration_ms: 5.6392
+  type: 'test'
+  ...
+# Subtest: terapeuta: GET /usuarios devuelve 403 sin escrituras
+ok 127 - terapeuta: GET /usuarios devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.1844
+  type: 'test'
+  ...
+# Subtest: marketing: GET /usuarios devuelve 403 sin escrituras
+ok 128 - marketing: GET /usuarios devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.5553
+  type: 'test'
+  ...
+# Subtest: sin autenticación: GET /usuarios devuelve 401
+ok 129 - sin autenticación: GET /usuarios devuelve 401
+  ---
+  duration_ms: 3.8251
+  type: 'test'
+  ...
+# Subtest: terapeuta: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+ok 130 - terapeuta: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.7764
+  type: 'test'
+  ...
+# Subtest: marketing: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+ok 131 - marketing: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+  ---
+  duration_ms: 5.7592
+  type: 'test'
+  ...
+# Subtest: sin autenticación: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 401
+ok 132 - sin autenticación: GET /usuarios/00000000-0000-4000-8000-000000000002 devuelve 401
+  ---
+  duration_ms: 3.1393
+  type: 'test'
+  ...
+# Subtest: terapeuta: POST /usuarios devuelve 403 sin escrituras
+ok 133 - terapeuta: POST /usuarios devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.4921
+  type: 'test'
+  ...
+# Subtest: marketing: POST /usuarios devuelve 403 sin escrituras
+ok 134 - marketing: POST /usuarios devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.2774
+  type: 'test'
+  ...
+# Subtest: sin autenticación: POST /usuarios devuelve 401
+ok 135 - sin autenticación: POST /usuarios devuelve 401
+  ---
+  duration_ms: 5.1462
+  type: 'test'
+  ...
+# Subtest: terapeuta: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+ok 136 - terapeuta: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.8719
+  type: 'test'
+  ...
+# Subtest: marketing: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+ok 137 - marketing: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.7658
+  type: 'test'
+  ...
+# Subtest: sin autenticación: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 401
+ok 138 - sin autenticación: PATCH /usuarios/00000000-0000-4000-8000-000000000002 devuelve 401
+  ---
+  duration_ms: 4.2656
+  type: 'test'
+  ...
+# Subtest: marketing: GET /casos devuelve 403 sin escrituras
+ok 139 - marketing: GET /casos devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.2142
+  type: 'test'
+  ...
+# Subtest: sin autenticación: GET /casos devuelve 401
+ok 140 - sin autenticación: GET /casos devuelve 401
+  ---
+  duration_ms: 3.5809
+  type: 'test'
+  ...
+# Subtest: terapeuta: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 403 sin escrituras
+ok 141 - terapeuta: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.1333
+  type: 'test'
+  ...
+# Subtest: marketing: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 403 sin escrituras
+ok 142 - marketing: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 403 sin escrituras
+  ---
+  duration_ms: 3.8766
+  type: 'test'
+  ...
+# Subtest: sin autenticación: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 401
+ok 143 - sin autenticación: GET /casos/00000000-0000-4000-8000-000000000009 devuelve 401
+  ---
+  duration_ms: 2.9938
+  type: 'test'
+  ...
+# Subtest: terapeuta: POST /casos devuelve 403 sin escrituras
+ok 144 - terapeuta: POST /casos devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.9893
+  type: 'test'
+  ...
+# Subtest: marketing: POST /casos devuelve 403 sin escrituras
+ok 145 - marketing: POST /casos devuelve 403 sin escrituras
+  ---
+  duration_ms: 4.3891
+  type: 'test'
+  ...
+# Subtest: sin autenticación: POST /casos devuelve 401
+ok 146 - sin autenticación: POST /casos devuelve 401
+  ---
+  duration_ms: 3.5063
+  type: 'test'
+  ...
+# Subtest: FE-48: terapeuta puede listar casos sin realizar escrituras
+ok 147 - FE-48: terapeuta puede listar casos sin realizar escrituras
+  ---
+  duration_ms: 5.7053
+  type: 'test'
+  ...
+# Subtest: admin puede listar, consultar, editar y desactivar otra cuenta
+ok 148 - admin puede listar, consultar, editar y desactivar otra cuenta
+  ---
+  duration_ms: 18.2554
+  type: 'test'
+  ...
+# Subtest: admin no puede desactivarse ni quitarse su rol
+ok 149 - admin no puede desactivarse ni quitarse su rol
+  ---
+  duration_ms: 11.0709
+  type: 'test'
+  ...
+# Subtest: token alterado no permite elevar privilegios
+ok 150 - token alterado no permite elevar privilegios
+  ---
+  duration_ms: 3.7796
+  type: 'test'
+  ...
+# Subtest: edición administrativa rechaza rol desconocido y campos fuera del DTO
+ok 151 - edición administrativa rechaza rol desconocido y campos fuera del DTO
+  ---
+  duration_ms: 19.5657
+  type: 'test'
+  ...
+# Subtest: inyectar rol o usuario en login no crea sesión: DTO rechaza campos adicionales
+ok 152 - inyectar rol o usuario en login no crea sesión: DTO rechaza campos adicionales
+  ---
+  duration_ms: 4.4475
+  type: 'test'
+  ...
+# Subtest: cuenta inactiva: login, refresh y peticiones con token anterior reciben 403
+ok 153 - cuenta inactiva: login, refresh y peticiones con token anterior reciben 403
+  ---
+  duration_ms: 11.3967
+  type: 'test'
+  ...
+# Subtest: perfil inexistente no permite login ni utilizar el token
+ok 154 - perfil inexistente no permite login ni utilizar el token
+  ---
+  duration_ms: 9.614
+  type: 'test'
+  ...
+# Subtest: credenciales incorrectas reciben 401
+ok 155 - credenciales incorrectas reciben 401
+  ---
+  duration_ms: 6.9836
+  type: 'test'
+  ...
+# Subtest: DTO creación rechaza rol desconocido
+ok 156 - DTO creación rechaza rol desconocido
+  ---
+  duration_ms: 14.8714
+  type: 'test'
+  ...
+# Subtest: DTO creación rechaza campos adicionales
+ok 157 - DTO creación rechaza campos adicionales
+  ---
+  duration_ms: 12.8103
+  type: 'test'
+  ...
+# Subtest: DTO creación rechaza contraseña de 8 caracteres aceptada por frontend
+ok 158 - DTO creación rechaza contraseña de 8 caracteres aceptada por frontend
+  ---
+  duration_ms: 6.2778
+  type: 'test'
+  ...
+# Subtest: fallo al crear perfil deshace la cuenta Auth simulada
+ok 159 - fallo al crear perfil deshace la cuenta Auth simulada
+  ---
+  duration_ms: 8.0999
+  type: 'test'
+  ...
+# Subtest: listado backend devuelve { usuarios } como espera el frontend
+ok 160 - listado backend devuelve { usuarios } como espera el frontend
+  ---
+  duration_ms: 4.7
+  type: 'test'
+  ...
+# Subtest: FE-48: marketing no puede actualizar estado
+ok 161 - FE-48: marketing no puede actualizar estado
+  ---
+  duration_ms: 7.9338
+  type: 'test'
+  ...
+# Subtest: FE-48: actualizar estado requiere autenticación
+ok 162 - FE-48: actualizar estado requiere autenticación
+  ---
+  duration_ms: 6.3186
+  type: 'test'
+  ...
+# Subtest: FE-48: rechaza cuerpo inválido {}
+ok 163 - FE-48: rechaza cuerpo inválido {}
+  ---
+  duration_ms: 6.314
+  type: 'test'
+  ...
+# Subtest: FE-48: rechaza cuerpo inválido {"estado":null}
+ok 164 - FE-48: rechaza cuerpo inválido {"estado":null}
+  ---
+  duration_ms: 7.6281
+  type: 'test'
+  ...
+# Subtest: FE-48: rechaza cuerpo inválido {"estado":"inventado"}
+ok 165 - FE-48: rechaza cuerpo inválido {"estado":"inventado"}
+  ---
+  duration_ms: 5.1048
+  type: 'test'
+  ...
+# Subtest: FE-48: rechaza cuerpo inválido {"estado":"en_proceso","pacienteId":"00000000-0000-4000-8000-000000000009"}
+ok 166 - FE-48: rechaza cuerpo inválido {"estado":"en_proceso","pacienteId":"00000000-0000-4000-8000-000000000009"}
+  ---
+  duration_ms: 7.0053
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-143: la consulta pública solo devuelve publicaciones publicadas
+ok 167 - FE-143: la consulta pública solo devuelve publicaciones publicadas
+  ---
+  duration_ms: 4707.4311
+  type: 'test'
+  ...
+# Subtest: FE-142: sin publicaciones la vista pública está vacía, no falla
+ok 168 - FE-142: sin publicaciones la vista pública está vacía, no falla
+  ---
+  duration_ms: 2681.4421
+  type: 'test'
+  ...
+# Subtest: FE-142: crear deja un borrador de quien lo crea, fuera de la vista pública
+ok 169 - FE-142: crear deja un borrador de quien lo crea, fuera de la vista pública
+  ---
+  duration_ms: 28.0539
+  type: 'test'
+  ...
+# Subtest: FE-142: campos inválidos se rechazan
+ok 170 - FE-142: campos inválidos se rechazan
+  ---
+  duration_ms: 70.0752
+  type: 'test'
+  ...
+# Subtest: FE-142: publicar incompleto falla y conserva el borrador
+ok 171 - FE-142: publicar incompleto falla y conserva el borrador
+  ---
+  duration_ms: 12.0807
+  type: 'test'
+  ...
+# Subtest: FE-142: publicar, editar publicado, retirar y volver a borrador
+ok 172 - FE-142: publicar, editar publicado, retirar y volver a borrador
+  ---
+  duration_ms: 31.0389
+  type: 'test'
+  ...
+# Subtest: FE-142: transiciones no previstas se rechazan
+ok 173 - FE-142: transiciones no previstas se rechazan
+  ---
+  duration_ms: 52.8975
+  type: 'test'
+  ...
+# Subtest: 024: archivo de imagen con tipo, tamaño y medidas válidos; no se modifica
+ok 174 - 024: archivo de imagen con tipo, tamaño y medidas válidos; no se modifica
+  ---
+  duration_ms: 152.3249
+  type: 'test'
+  ...
+# Subtest: 024: una imagen por publicación, con texto alternativo; reemplazar o borrar elimina el archivo
+ok 175 - 024: una imagen por publicación, con texto alternativo; reemplazar o borrar elimina el archivo
+  ---
+  duration_ms: 69.5179
+  type: 'test'
+  ...
+# Subtest: FE-142: la vista pública solo expone lo publicado y campos permitidos
+ok 176 - FE-142: la vista pública solo expone lo publicado y campos permitidos
+  ---
+  duration_ms: 37.149
+  type: 'test'
+  ...
+# Subtest: FE-142: difusión separada de lo clínico; RLS activo
+ok 177 - FE-142: difusión separada de lo clínico; RLS activo
+  ---
+  duration_ms: 129.0909
+  type: 'test'
+  ...
+# Subtest: FE-142: los cambios quedan en auditoría con su autor
+ok 178 - FE-142: los cambios quedan en auditoría con su autor
+  ---
+  duration_ms: 14.6098
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: P1 · un borrador creado por marketing no aparece en el portal
+ok 179 - P1 · un borrador creado por marketing no aparece en el portal
+  ---
+  duration_ms: 3364.2042
+  type: 'test'
+  ...
+# Subtest: P2 · publicar sin resumen da 422 con el campo faltante y conserva el borrador
+ok 180 - P2 · publicar sin resumen da 422 con el campo faltante y conserva el borrador
+  ---
+  duration_ms: 50.6995
+  type: 'test'
+  ...
+# Subtest: P3 · publicar muestra exactamente el contenido y solo los campos públicos
+ok 181 - P3 · publicar muestra exactamente el contenido y solo los campos públicos
+  ---
+  duration_ms: 50.4071
+  type: 'test'
+  ...
+# Subtest: P4 · ciclo borrador → publicado → retirado → borrador → publicado; transiciones no permitidas dan 409
+ok 182 - P4 · ciclo borrador → publicado → retirado → borrador → publicado; transiciones no permitidas dan 409
+  ---
+  duration_ms: 151.9185
+  type: 'test'
+  ...
+# Subtest: P5 · editar una publicada conserva la autoría y valida los datos
+ok 183 - P5 · editar una publicada conserva la autoría y valida los datos
+  ---
+  duration_ms: 108.154
+  type: 'test'
+  ...
+# Subtest: P6 · una publicada no puede quedar sin resumen al editarla
+ok 184 - P6 · una publicada no puede quedar sin resumen al editarla
+  ---
+  duration_ms: 57.5378
+  type: 'test'
+  ...
+# Subtest: P7 · HTML o script en el contenido se guarda como texto, sin alterar, para que la interfaz lo muestre como texto
+ok 185 - P7 · HTML o script en el contenido se guarda como texto, sin alterar, para que la interfaz lo muestre como texto
+  ---
+  duration_ms: 35.9456
+  type: 'test'
+  ...
+# Subtest: P8 · el portal no admite filtros internos ni escrituras
+ok 186 - P8 · el portal no admite filtros internos ni escrituras
+  ---
+  duration_ms: 78.1207
+  type: 'test'
+  ...
+# Subtest: P9 · el portal no expone carpetas ni datos clínicos por ID
+ok 187 - P9 · el portal no expone carpetas ni datos clínicos por ID
+  ---
+  duration_ms: 21.2727
+  type: 'test'
+  ...
+# Subtest: P10 · marketing no accede a nada clínico ni financiero
+ok 188 - P10 · marketing no accede a nada clínico ni financiero
+  ---
+  duration_ms: 86.5404
+  type: 'test'
+  ...
+# Subtest: P11 · la terapeuta no gestiona difusión; sin sesión tampoco
+ok 189 - P11 · la terapeuta no gestiona difusión; sin sesión tampoco
+  ---
+  duration_ms: 73.4933
+  type: 'test'
+  ...
+# Subtest: P12 · imagen: archivos peligrosos o no admitidos se rechazan con mensajes claros
+ok 190 - P12 · imagen: archivos peligrosos o no admitidos se rechazan con mensajes claros
+  ---
+  duration_ms: 469.4807
+  type: 'test'
+  ...
+# Subtest: P13 · listado público: filtro por tipo, paginación y lista vacía sin error
+ok 191 - P13 · listado público: filtro por tipo, paginación y lista vacía sin error
+  ---
+  duration_ms: 19.5274
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: la 021 conserva JSON, fotografía e informe revisado anteriores sin inventar una evaluación
+ok 192 - la 021 conserva JSON, fotografía e informe revisado anteriores sin inventar una evaluación
+  ---
+  duration_ms: 3362.2402
+  type: 'test'
+  ...
+# Subtest: la edición exige evaluación aunque el registro antiguo tenga diagnóstico; un error conserva todo
+ok 193 - la edición exige evaluación aunque el registro antiguo tenga diagnóstico; un error conserva todo
+  ---
+  duration_ms: 88.508
+  type: 'test'
+  ...
+# Subtest: guarda evaluación sin diagnóstico, conserva identidad, autoría, claves adicionales y contexto familiar
+ok 194 - guarda evaluación sin diagnóstico, conserva identidad, autoría, claves adicionales y contexto familiar
+  ---
+  duration_ms: 37.2269
+  type: 'test'
+  ...
+# Subtest: fuente vigente e historial incluyen la evaluación y no rellenan diagnóstico null desde el alta
+ok 195 - fuente vigente e historial incluyen la evaluación y no rellenan diagnóstico null desde el alta
+  ---
+  duration_ms: 36.6466
+  type: 'test'
+  ...
+# Subtest: genera un informe con la evaluación y conserva intacto el informe revisado anterior
+ok 196 - genera un informe con la evaluación y conserva intacto el informe revisado anterior
+  ---
+  duration_ms: 56.7613
+  type: 'test'
+  ...
+# Subtest: exporta la evaluación a Word editable y genera PDF desde la ficha sin exigir diagnóstico
+ok 197 - exporta la evaluación a Word editable y genera PDF desde la ficha sin exigir diagnóstico
+  ---
+  duration_ms: 380.754
+  type: 'test'
+  ...
+# Subtest: la evaluación mantiene permisos clínicos y rechaza escrituras ajenas sin filtrar texto
+ok 198 - la evaluación mantiene permisos clínicos y rechaza escrituras ajenas sin filtrar texto
+  ---
+  duration_ms: 83.4535
+  type: 'test'
+  ...
+# Subtest: investigación muestra la evaluación antes de revisar y bloquea la descarga si cambia después
+ok 199 - investigación muestra la evaluación antes de revisar y bloquea la descarga si cambia después
+  ---
+  duration_ms: 222.934
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-159: genera PDF y DOCX, registra la autoría y permite la descarga
+ok 200 - FE-159: genera PDF y DOCX, registra la autoría y permite la descarga
+  ---
+  duration_ms: 3738.5973
+  type: 'test'
+  ...
+# Subtest: FE-159: rechaza pagos solicitados por una terapeuta y casos ajenos
+ok 201 - FE-159: rechaza pagos solicitados por una terapeuta y casos ajenos
+  ---
+  duration_ms: 23.2617
+  type: 'test'
+  ...
+# Subtest: FE-159: un fallo de escritura registra la exportación como fallida
+ok 202 - FE-159: un fallo de escritura registra la exportación como fallida
+  ---
+  duration_ms: 96.2885
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-156: incrusta image/png completo en PDF y DOCX reales
+ok 203 - FE-156: incrusta image/png completo en PDF y DOCX reales
+  ---
+  duration_ms: 4895.8815
+  type: 'test'
+  ...
+# Subtest: FE-156: incrusta image/jpeg completo en PDF y DOCX reales
+ok 204 - FE-156: incrusta image/jpeg completo en PDF y DOCX reales
+  ---
+  duration_ms: 810.3264
+  type: 'test'
+  ...
+# Subtest: FE-156: incrusta application/pdf completo en PDF y DOCX reales
+ok 205 - FE-156: incrusta application/pdf completo en PDF y DOCX reales
+  ---
+  duration_ms: 2894.4931
+  type: 'test'
+  ...
+# Subtest: FE-156: informe revisado conserva la imagen anterior tras reemplazar el vigente
+ok 206 - FE-156: informe revisado conserva la imagen anterior tras reemplazar el vigente
+  ---
+  duration_ms: 720.4754
+  type: 'test'
+  ...
+# Subtest: FE-156: selección omitida o genograma ausente no agrega imágenes
+ok 207 - FE-156: selección omitida o genograma ausente no agrega imágenes
+  ---
+  duration_ms: 133.632
+  type: 'test'
+  ...
+# Warning: Invalid PDF header version: invalid
+# Warning: Invalid PDF header version: invalid
+# Warning: Indexing all PDF objects
+# Subtest: FE-156: archivo corrupto o PDF de más de 20 páginas registra fallo, sin descarga vacía
+ok 208 - FE-156: archivo corrupto o PDF de más de 20 páginas registra fallo, sin descarga vacía
+  ---
+  duration_ms: 3907.6645
+  type: 'test'
+  ...
+# Subtest: FE-156: no permite exportar genogramas de casos ajenos ni a marketing
+ok 209 - FE-156: no permite exportar genogramas de casos ajenos ni a marketing
+  ---
+  duration_ms: 31.7332
+  type: 'test'
+  ...
+# Subtest: FE-156: historial extenso conserva tablas, texto y anexo sin ocultar datos
+ok 210 - FE-156: historial extenso conserva tablas, texto y anexo sin ocultar datos
+  ---
+  duration_ms: 2844.0096
+  type: 'test'
+  ...
+# Subtest: FE-161: los PDF/DOCX separan casos y excluyen pagos del archivo clínico de la terapeuta
+ok 211 - FE-161: los PDF/DOCX separan casos y excluyen pagos del archivo clínico de la terapeuta
+  ---
+  duration_ms: 680.7393
+  type: 'test'
+  ...
+# Subtest: la 020 se aplica sobre datos existentes y no cambia el paquete atlas_ti
+ok 212 - la 020 se aplica sobre datos existentes y no cambia el paquete atlas_ti
+  ---
+  duration_ms: 2861.2384
+  type: 'test'
+  ...
+# Subtest: historial de A (administración): secciones completas, sesiones en orden, pagos con dos decimales, nada de B
+ok 213 - historial de A (administración): secciones completas, sesiones en orden, pagos con dos decimales, nada de B
+  ---
+  duration_ms: 46.2298
+  type: 'test'
+  ...
+# Subtest: ficha por defecto (terapeuta asignada): identificación y diagnóstico, sin sesiones, familia ni pagos
+ok 214 - ficha por defecto (terapeuta asignada): identificación y diagnóstico, sin sesiones, familia ni pagos
+  ---
+  duration_ms: 25.4128
+  type: 'test'
+  ...
+# Subtest: informe: solo una versión revisada del mismo caso, exportada tal como se revisó
+ok 215 - informe: solo una versión revisada del mismo caso, exportada tal como se revisó
+  ---
+  duration_ms: 82.1395
+  type: 'test'
+  ...
+# Subtest: permisos: caso ajeno 404, marketing o sin usuario 42501, pagos solo administración
+ok 216 - permisos: caso ajeno 404, marketing o sin usuario 42501, pagos solo administración
+  ---
+  duration_ms: 59.1073
+  type: 'test'
+  ...
+# Subtest: parámetros inválidos → 22023
+ok 217 - parámetros inválidos → 22023
+  ---
+  duration_ms: 38.7276
+  type: 'test'
+  ...
+# Subtest: vista previa: lo mostrado es lo registrado; una vista previa vieja, alterada o de otro caso se rechaza
+ok 218 - vista previa: lo mostrado es lo registrado; una vista previa vieja, alterada o de otro caso se rechaza
+  ---
+  duration_ms: 41.0817
+  type: 'test'
+  ...
+# Subtest: registro directo: no se cruzan casos ni se registra un archivo al preparar
+ok 219 - registro directo: no se cruzan casos ni se registra un archivo al preparar
+  ---
+  duration_ms: 36.3459
+  type: 'test'
+  ...
+# Subtest: archivo: ruta fija del caso, se registra una vez, sin cambios ni borrado; un fallo queda registrado
+ok 220 - archivo: ruta fija del caso, se registra una vez, sin cambios ni borrado; un fallo queda registrado
+  ---
+  duration_ms: 150.6106
+  type: 'test'
+  ...
+# Subtest: lectura, descarga y trazabilidad: quien preparó o administración, mientras el caso siga autorizado
+ok 221 - lectura, descarga y trazabilidad: quien preparó o administración, mientras el caso siga autorizado
+  ---
+  duration_ms: 91.5976
+  type: 'test'
+  ...
+# Subtest: genograma: requiere la migración 012
+ok 222 - genograma: requiere la migración 012
+  ---
+  duration_ms: 15.0858
+  type: 'test'
+  ...
+# Subtest: anon y authenticated no acceden (si existen)
+ok 223 - anon y authenticated no acceden (si existen)
+  ---
+  duration_ms: 5.4532
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: GET familia distingue ausencia, ficha vacía y ficha con integrantes
+ok 224 - GET familia distingue ausencia, ficha vacía y ficha con integrantes
+  ---
+  duration_ms: 3734.1601
+  type: 'test'
+  ...
+# Subtest: FE-125: la migración 015 se aplica sobre datos existentes sin cambiar ninguna tabla
+ok 225 - FE-125: la migración 015 se aplica sobre datos existentes sin cambiar ninguna tabla
+  ---
+  duration_ms: 2701.6773
+  type: 'test'
+  ...
+# Subtest: FE-125: fuente clínica vigente; ficha primero, alta como antecedente, sin rellenar NULL
+ok 226 - FE-125: fuente clínica vigente; ficha primero, alta como antecedente, sin rellenar NULL
+  ---
+  duration_ms: 3.7658
+  type: 'test'
+  ...
+# Subtest: FE-125: ficha A, cuatro familiares con edad referida y parentesco respecto del paciente
+ok 227 - FE-125: ficha A, cuatro familiares con edad referida y parentesco respecto del paciente
+  ---
+  duration_ms: 42.9028
+  type: 'test'
+  ...
+# Subtest: FE-125: ficha B, parentescos repetidos, datos desconocidos y "otro" con detalle
+ok 228 - FE-125: ficha B, parentescos repetidos, datos desconocidos y "otro" con detalle
+  ---
+  duration_ms: 18.2104
+  type: 'test'
+  ...
+# Subtest: FE-125: sin registrar se distingue de registrada sin integrantes
+ok 229 - FE-125: sin registrar se distingue de registrada sin integrantes
+  ---
+  duration_ms: 7.2091
+  type: 'test'
+  ...
+# Subtest: FE-125: datos inválidos se rechazan y no dejan escrituras parciales
+ok 230 - FE-125: datos inválidos se rechazan y no dejan escrituras parciales
+  ---
+  duration_ms: 130.2287
+  type: 'test'
+  ...
+# Subtest: FE-125: sin relaciones cruzadas ni familiares huérfanos
+ok 231 - FE-125: sin relaciones cruzadas ni familiares huérfanos
+  ---
+  duration_ms: 19.2963
+  type: 'test'
+  ...
+# Subtest: FE-125: editar un familiar conserva los demás; la versión sube una vez por transacción
+ok 232 - FE-125: editar un familiar conserva los demás; la versión sube una vez por transacción
+  ---
+  duration_ms: 16.8142
+  type: 'test'
+  ...
+# Subtest: FE-125: una edición concurrente no sobrescribe en silencio
+ok 233 - FE-125: una edición concurrente no sobrescribe en silencio
+  ---
+  duration_ms: 166.0857
+  type: 'test'
+  ...
+# Subtest: FE-125: eliminar es lógico; el familiar eliminado queda guardado y no se edita
+ok 234 - FE-125: eliminar es lógico; el familiar eliminado queda guardado y no se edita
+  ---
+  duration_ms: 24.4454
+  type: 'test'
+  ...
+# Subtest: FE-125: guardar el diagnóstico no toca familiares y editar familiares no toca diagnóstico ni genograma
+ok 235 - FE-125: guardar el diagnóstico no toca familiares y editar familiares no toca diagnóstico ni genograma
+  ---
+  duration_ms: 39.0262
+  type: 'test'
+  ...
+# Subtest: FE-125: permisos; solo administración y la terapeuta asignada ven la familia
+ok 236 - FE-125: permisos; solo administración y la terapeuta asignada ven la familia
+  ---
+  duration_ms: 23.1094
+  type: 'test'
+  ...
+# Subtest: FE-125: edad_en calcula años cumplidos a una fecha
+ok 237 - FE-125: edad_en calcula años cumplidos a una fecha
+  ---
+  duration_ms: 9.5916
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: V1 · ficha y familiar anteriores se leen sin pérdida y con los campos nuevos vacíos
+ok 238 - V1 · ficha y familiar anteriores se leen sin pérdida y con los campos nuevos vacíos
+  ---
+  duration_ms: 3316.3529
+  type: 'test'
+  ...
+# Subtest: V2 · la evaluación inicial sigue obligatoria y un rechazo no modifica la ficha
+ok 239 - V2 · la evaluación inicial sigue obligatoria y un rechazo no modifica la ficha
+  ---
+  duration_ms: 131.4938
+  type: 'test'
+  ...
+# Subtest: V3 · textos vacíos quedan sin registro, se limpian espacios y se aceptan los límites exactos
+ok 240 - V3 · textos vacíos quedan sin registro, se limpian espacios y se aceptan los límites exactos
+  ---
+  duration_ms: 93.2919
+  type: 'test'
+  ...
+# Subtest: V4 · guardar, editar y reabrir: cada persona conserva su propio nivel educativo
+ok 241 - V4 · guardar, editar y reabrir: cada persona conserva su propio nivel educativo
+  ---
+  duration_ms: 70.1164
+  type: 'test'
+  ...
+# Subtest: V5 · guardar ficha y familia no toca las demás secciones del caso
+ok 242 - V5 · guardar ficha y familia no toca las demás secciones del caso
+  ---
+  duration_ms: 231.2228
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-70: una carpeta sin ficha responde 200 con diagnostico null (ausente, no error)
+ok 243 - FE-70: una carpeta sin ficha responde 200 con diagnostico null (ausente, no error)
+  ---
+  duration_ms: 3697.4723
+  type: 'test'
+  ...
+# Subtest: FE-70: la terapeuta asignada crea la ficha con opcionales vacíos y al recargar obtiene la misma
+ok 244 - FE-70: la terapeuta asignada crea la ficha con opcionales vacíos y al recargar obtiene la misma
+  ---
+  duration_ms: 842.7474
+  type: 'test'
+  ...
+# Subtest: FE-70: editar conserva id y autoría de creación, registra quién actualizó y no duplica la ficha
+ok 245 - FE-70: editar conserva id y autoría de creación, registra quién actualizó y no duplica la ficha
+  ---
+  duration_ms: 718.6467
+  type: 'test'
+  ...
+# Subtest: FE-70: los textos se guardan sin espacios sobrantes y un opcional de solo espacios queda vacío
+ok 246 - FE-70: los textos se guardan sin espacios sobrantes y un opcional de solo espacios queda vacío
+  ---
+  duration_ms: 699.989
+  type: 'test'
+  ...
+# Subtest: FE-70: datos inválidos responden 400 y la ficha anterior queda igual
+ok 247 - FE-70: datos inválidos responden 400 y la ficha anterior queda igual
+  ---
+  duration_ms: 787.3901
+  type: 'test'
+  ...
+# Subtest: FE-70: una cuenta ajena no puede leer ni escribir la ficha
+ok 248 - FE-70: una cuenta ajena no puede leer ni escribir la ficha
+  ---
+  duration_ms: 926.8637
+  type: 'test'
+  ...
+# Subtest: FE-70: carpetas inexistentes o eliminadas responden 404
+ok 249 - FE-70: carpetas inexistentes o eliminadas responden 404
+  ---
+  duration_ms: 798.2239
+  type: 'test'
+  ...
+# Subtest: FE-70: al reasignar el caso, la terapeuta anterior pierde el acceso a la ficha
+ok 250 - FE-70: al reasignar el caso, la terapeuta anterior pierde el acceso a la ficha
+  ---
+  duration_ms: 886.4564
+  type: 'test'
+  ...
+# Subtest: FE-126: dos ediciones conservan un campo adicional del diagnóstico
+ok 251 - FE-126: dos ediciones conservan un campo adicional del diagnóstico
+  ---
+  duration_ms: 755.9533
+  type: 'test'
+  ...
+# Subtest: FE-126: la ficha vigente conserva sus nulos y distingue el alta
+ok 252 - FE-126: la ficha vigente conserva sus nulos y distingue el alta
+  ---
+  duration_ms: 727.869
+  type: 'test'
+  ...
+# Subtest: FE-69: crear con opcionales vacíos y editar conserva id y autoría de creación
+ok 253 - FE-69: crear con opcionales vacíos y editar conserva id y autoría de creación
+  ---
+  duration_ms: 2599.1596
+  type: 'test'
+  ...
+# Subtest: FE-69: una segunda ficha del mismo caso se rechaza; otro caso tiene la suya
+ok 254 - FE-69: una segunda ficha del mismo caso se rechaza; otro caso tiene la suya
+  ---
+  duration_ms: 25.918
+  type: 'test'
+  ...
+# Subtest: FE-69: fecha imposible o caso inexistente se rechazan sin crear ficha
+ok 255 - FE-69: fecha imposible o caso inexistente se rechazan sin crear ficha
+  ---
+  duration_ms: 15.5327
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: Q1 · ficha A: crear la familia, recargar y ver los parentescos respecto del paciente
+ok 256 - Q1 · ficha A: crear la familia, recargar y ver los parentescos respecto del paciente
+  ---
+  duration_ms: 3329.9375
+  type: 'test'
+  ...
+# Subtest: Q2 · ficha B: datos desconocidos quedan en null y los parentescos se pueden repetir
+ok 257 - Q2 · ficha B: datos desconocidos quedan en null y los parentescos se pueden repetir
+  ---
+  duration_ms: 90.961
+  type: 'test'
+  ...
+# Subtest: Q3 · dos ediciones parciales conservan los demás campos; null explícito limpia
+ok 258 - Q3 · dos ediciones parciales conservan los demás campos; null explícito limpia
+  ---
+  duration_ms: 85.93
+  type: 'test'
+  ...
+# Subtest: Q4 · regresión: editar la familia no cambia el diagnóstico y viceversa
+ok 259 - Q4 · regresión: editar la familia no cambia el diagnóstico y viceversa
+  ---
+  duration_ms: 204.3821
+  type: 'test'
+  ...
+# Subtest: Q5 · fuente vigente: sin datos → alta → ficha, sin borrar el alta
+ok 260 - Q5 · fuente vigente: sin datos → alta → ficha, sin borrar el alta
+  ---
+  duration_ms: 104.8188
+  type: 'test'
+  ...
+# Subtest: Q6 · validaciones: 400 sin escrituras parciales
+ok 261 - Q6 · validaciones: 400 sin escrituras parciales
+  ---
+  duration_ms: 461.5328
+  type: 'test'
+  ...
+# Subtest: Q7 · aislamiento: no se editan ni eliminan familiares de otro caso
+ok 262 - Q7 · aislamiento: no se editan ni eliminan familiares de otro caso
+  ---
+  duration_ms: 84.8694
+  type: 'test'
+  ...
+# Subtest: Q8 · ediciones concurrentes: versión vieja o null sobre ficha registrada → 409
+ok 263 - Q8 · ediciones concurrentes: versión vieja o null sobre ficha registrada → 409
+  ---
+  duration_ms: 61.2492
+  type: 'test'
+  ...
+# Subtest: Q9 · eliminación lógica: el integrante desaparece y no se puede volver a editar
+ok 264 - Q9 · eliminación lógica: el integrante desaparece y no se puede volver a editar
+  ---
+  duration_ms: 58.4211
+  type: 'test'
+  ...
+# Subtest: Q10 · permisos de familia y diagnóstico vigente
+ok 265 - Q10 · permisos de familia y diagnóstico vigente
+  ---
+  duration_ms: 107.1958
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: G1 · registrar el ejemplo de FE-172 y consultar noviembre: total 1700.00
+ok 266 - G1 · registrar el ejemplo de FE-172 y consultar noviembre: total 1700.00
+  ---
+  duration_ms: 3321.0974
+  type: 'test'
+  ...
+# Subtest: G2 · corregir electricidad a 85.00 deja el total en 1705.00
+ok 267 - G2 · corregir electricidad a 85.00 deja el total en 1705.00
+  ---
+  duration_ms: 35.2881
+  type: 'test'
+  ...
+# Subtest: G3 · anular internet deja 1585.00; repetir la anulación no vuelve a restar
+ok 268 - G3 · anular internet deja 1585.00; repetir la anulación no vuelve a restar
+  ---
+  duration_ms: 45.4808
+  type: 'test'
+  ...
+# Subtest: G4 · un gasto anulado no se corrige (409) y el total no cambia
+ok 269 - G4 · un gasto anulado no se corrige (409) y el total no cambia
+  ---
+  duration_ms: 29.4086
+  type: 'test'
+  ...
+# Subtest: G5 · cambiar la fecha a octubre mueve el gasto entre meses
+ok 270 - G5 · cambiar la fecha a octubre mueve el gasto entre meses
+  ---
+  duration_ms: 63.9717
+  type: 'test'
+  ...
+# Subtest: G6 · un mes sin gastos devuelve lista vacía y 0.00 en todo
+ok 271 - G6 · un mes sin gastos devuelve lista vacía y 0.00 en todo
+  ---
+  duration_ms: 9.6506
+  type: 'test'
+  ...
+# Subtest: G7 · sin mes se consulta el mes actual de Bolivia
+ok 272 - G7 · sin mes se consulta el mes actual de Bolivia
+  ---
+  duration_ms: 14.2354
+  type: 'test'
+  ...
+# Subtest: G8 · varios «otros» del mismo mes se suman con su descripción
+ok 273 - G8 · varios «otros» del mismo mes se suman con su descripción
+  ---
+  duration_ms: 57.1336
+  type: 'test'
+  ...
+# Subtest: G9 · datos inválidos: 400 sin escrituras parciales
+ok 274 - G9 · datos inválidos: 400 sin escrituras parciales
+  ---
+  duration_ms: 157.4864
+  type: 'test'
+  ...
+# Subtest: G10 · inexistente o un ingreso: 404; un id que no es UUID: 400
+ok 275 - G10 · inexistente o un ingreso: 404; un id que no es UUID: 400
+  ---
+  duration_ms: 112.3239
+  type: 'test'
+  ...
+# Subtest: G11 · solo administración: terapeuta, marketing y sin sesión no registran, corrigen, anulan ni consultan
+ok 276 - G11 · solo administración: terapeuta, marketing y sin sesión no registran, corrigen, anulan ni consultan
+  ---
+  duration_ms: 78.9167
+  type: 'test'
+  ...
+# Subtest: G12 · cada alta, corrección y anulación queda en auditoría con su autor
+ok 277 - G12 · cada alta, corrección y anulación queda en auditoría con su autor
+  ---
+  duration_ms: 2.0022
+  type: 'test'
+  ...
+# Subtest: FE-173: la 022 conserva los movimientos existentes y no exige datos de gasto a los ingresos
+ok 278 - FE-173: la 022 conserva los movimientos existentes y no exige datos de gasto a los ingresos
+  ---
+  duration_ms: 3005.8748
+  type: 'test'
+  ...
+# Subtest: FE-173: mes sin gastos devuelve lista vacía, total 0.00 y las cuatro categorías
+ok 279 - FE-173: mes sin gastos devuelve lista vacía, total 0.00 y las cuatro categorías
+  ---
+  duration_ms: 14.3042
+  type: 'test'
+  ...
+# Subtest: FE-173: ejemplo de FE-172, noviembre suma 1700.00 con totales por categoría
+ok 280 - FE-173: ejemplo de FE-172, noviembre suma 1700.00 con totales por categoría
+  ---
+  duration_ms: 24.2774
+  type: 'test'
+  ...
+# Subtest: FE-173: corregir a 85.00 da 1705.00; anular internet deja 1585.00 y repetirlo no resta otra vez
+ok 281 - FE-173: corregir a 85.00 da 1705.00; anular internet deja 1585.00 y repetirlo no resta otra vez
+  ---
+  duration_ms: 31.6018
+  type: 'test'
+  ...
+# Subtest: FE-173: un gasto anulado no se corrige ni se borra; ningún gasto se borra
+ok 282 - FE-173: un gasto anulado no se corrige ni se borra; ningún gasto se borra
+  ---
+  duration_ms: 37.4872
+  type: 'test'
+  ...
+# Subtest: FE-173: cambiar la fecha a otro mes saca el gasto de uno y lo suma en el otro
+ok 283 - FE-173: cambiar la fecha a otro mes saca el gasto de uno y lo suma en el otro
+  ---
+  duration_ms: 25.2118
+  type: 'test'
+  ...
+# Subtest: FE-173: varios gastos de una categoría en el mes y suma exacta de centavos
+ok 284 - FE-173: varios gastos de una categoría en el mes y suma exacta de centavos
+  ---
+  duration_ms: 21.6266
+  type: 'test'
+  ...
+# Subtest: FE-173: datos inválidos se rechazan sin escrituras parciales
+ok 285 - FE-173: datos inválidos se rechazan sin escrituras parciales
+  ---
+  duration_ms: 159.7623
+  type: 'test'
+  ...
+# Subtest: FE-173: la base pone autoría y anulación; el cliente no las falsifica
+ok 286 - FE-173: la base pone autoría y anulación; el cliente no las falsifica
+  ---
+  duration_ms: 22.8825
+  type: 'test'
+  ...
+# Subtest: FE-173: solo administración activa registra, corrige, anula y consulta
+ok 287 - FE-173: solo administración activa registra, corrige, anula y consulta
+  ---
+  duration_ms: 54.8955
+  type: 'test'
+  ...
+# Subtest: FE-173: mes inválido → 22023; sin mes, el mes actual de Bolivia
+ok 288 - FE-173: mes inválido → 22023; sin mes, el mes actual de Bolivia
+  ---
+  duration_ms: 29.4698
+  type: 'test'
+  ...
+# Subtest: FE-173: anular inexistente o un ingreso → P0002
+ok 289 - FE-173: anular inexistente o un ingreso → P0002
+  ---
+  duration_ms: 12.1529
+  type: 'test'
+  ...
+# Subtest: FE-173: registro, corrección y anulación quedan en auditoría con su autor
+ok 290 - FE-173: registro, corrección y anulación quedan en auditoría con su autor
+  ---
+  duration_ms: 1.9704
+  type: 'test'
+  ...
+# Subtest: FE-173: RLS activo y sin acceso directo para anon/authenticated
+ok 291 - FE-173: RLS activo y sin acceso directo para anon/authenticated
+  ---
+  duration_ms: 2.8978
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: carga, consulta y descarga por HTTP con almacenamiento en memoria
+ok 292 - carga, consulta y descarga por HTTP con almacenamiento en memoria
+  ---
+  duration_ms: 648.5811
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: la migración conserva genogramas existentes sin archivo
+ok 293 - la migración conserva genogramas existentes sin archivo
+  ---
+  duration_ms: 3069.1795
+  type: 'test'
+  ...
+# Subtest: API: carga, consulta y descarga con base real
+ok 294 - API: carga, consulta y descarga con base real
+  ---
+  duration_ms: 178.3006
+  type: 'test'
+  ...
+# Subtest: API: el reemplazo conserva la versión anterior y registra la autoría
+ok 295 - API: el reemplazo conserva la versión anterior y registra la autoría
+  ---
+  duration_ms: 63.0501
+  type: 'test'
+  ...
+# Subtest: API: archivo inválido devuelve 415 y no guarda nada
+ok 296 - API: archivo inválido devuelve 415 y no guarda nada
+  ---
+  duration_ms: 23.5005
+  type: 'test'
+  ...
+# Subtest: API: terapeuta no asignada y marketing no ven ni cargan
+ok 297 - API: terapeuta no asignada y marketing no ven ni cargan
+  ---
+  duration_ms: 52.7793
+  type: 'test'
+  ...
+# Subtest: API: caso sin genograma o inexistente devuelve 404
+ok 298 - API: caso sin genograma o inexistente devuelve 404
+  ---
+  duration_ms: 21.9955
+  type: 'test'
+  ...
+# Subtest: fallo al activar: el vigente anterior no cambia
+ok 299 - fallo al activar: el vigente anterior no cambia
+  ---
+  duration_ms: 20.6771
+  type: 'test'
+  ...
+# Subtest: SQL: un archivo no puede pertenecer ni apuntar a otro caso
+ok 300 - SQL: un archivo no puede pertenecer ni apuntar a otro caso
+  ---
+  duration_ms: 7.8218
+  type: 'test'
+  ...
+# Subtest: SQL: tamaño, tipo y activación coherentes
+ok 301 - SQL: tamaño, tipo y activación coherentes
+  ---
+  duration_ms: 7.0074
+  type: 'test'
+  ...
+# Subtest: SQL: el contenido no cambia, no se reactiva y el vigente no se borra
+ok 302 - SQL: el contenido no cambia, no se reactiva y el vigente no se borra
+  ---
+  duration_ms: 6.9105
+  type: 'test'
+  ...
+# Subtest: SQL: huella sha256 y auditoría del cambio de vigente
+ok 303 - SQL: huella sha256 y auditoría del cambio de vigente
+  ---
+  duration_ms: 5.6781
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: G1 · integridad: PNG, JPEG y PDF se descargan idénticos y la huella sha256 coincide
+ok 304 - G1 · integridad: PNG, JPEG y PDF se descargan idénticos y la huella sha256 coincide
+  ---
+  duration_ms: 3469.2235
+  type: 'test'
+  ...
+# Subtest: G2 · confidencialidad de la respuesta: sin caché, nosniff, descarga como adjunto y sin bytes en metadatos
+ok 305 - G2 · confidencialidad de la respuesta: sin caché, nosniff, descarga como adjunto y sin bytes en metadatos
+  ---
+  duration_ms: 33.5744
+  type: 'test'
+  ...
+# Subtest: G3 · el nombre del archivo no permite inyectar cabeceras
+ok 306 - G3 · el nombre del archivo no permite inyectar cabeceras
+  ---
+  duration_ms: 37.8572
+  type: 'test'
+  ...
+# Subtest: G4 · límite de 5 MB: exactamente 5 MB se acepta; un byte más da 413 sin guardar
+ok 307 - G4 · límite de 5 MB: exactamente 5 MB se acepta; un byte más da 413 sin guardar
+  ---
+  duration_ms: 598.7335
+  type: 'test'
+  ...
+# Subtest: G5 · archivos disfrazados, vacíos o mal enviados se rechazan sin guardar
+ok 308 - G5 · archivos disfrazados, vacíos o mal enviados se rechazan sin guardar
+  ---
+  duration_ms: 141.3513
+  type: 'test'
+  ...
+# Subtest: G6 · aislamiento: cada caso descarga solo su genograma
+ok 309 - G6 · aislamiento: cada caso descarga solo su genograma
+  ---
+  duration_ms: 224.0399
+  type: 'test'
+  ...
+# Subtest: G7 · reasignar el caso retira el acceso a la terapeuta anterior
+ok 310 - G7 · reasignar el caso retira el acceso a la terapeuta anterior
+  ---
+  duration_ms: 253.444
+  type: 'test'
+  ...
+# Subtest: G8 · un caso eliminado no expone su genograma ni a administración
+ok 311 - G8 · un caso eliminado no expone su genograma ni a administración
+  ---
+  duration_ms: 45.4495
+  type: 'test'
+  ...
+# Subtest: G9 · permisos completos y sin token
+ok 312 - G9 · permisos completos y sin token
+  ---
+  duration_ms: 55.3339
+  type: 'test'
+  ...
+# Subtest: G10 · regresión: cargar el genograma no cambia el diagnóstico del caso
+ok 313 - G10 · regresión: cargar el genograma no cambia el diagnóstico del caso
+  ---
+  duration_ms: 171.7794
+  type: 'test'
+  ...
+# Subtest: G11 · dos cargas simultáneas terminan bien y dejan un vigente coherente
+ok 314 - G11 · dos cargas simultáneas terminan bien y dejan un vigente coherente
+  ---
+  duration_ms: 229.8757
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-85: un caso sin registros devuelve el encabezado y las secciones vacías («Sin registro»)
+ok 315 - FE-85: un caso sin registros devuelve el encabezado y las secciones vacías («Sin registro»)
+  ---
+  duration_ms: 3869.8014
+  type: 'test'
+  ...
+# Subtest: FE-85: T1 ve el historial completo de A en orden y cada tarea dentro de su sesión
+ok 316 - FE-85: T1 ve el historial completo de A en orden y cada tarea dentro de su sesión
+  ---
+  duration_ms: 781.3362
+  type: 'test'
+  ...
+# Subtest: FE-85: con un pago registrado, la respuesta clínica no incluye montos ni datos financieros
+ok 317 - FE-85: con un pago registrado, la respuesta clínica no incluye montos ni datos financieros
+  ---
+  duration_ms: 793.8995
+  type: 'test'
+  ...
+# Subtest: FE-85: A sin ficha muestra diagnóstico vacío y conserva las demás secciones
+ok 318 - FE-85: A sin ficha muestra diagnóstico vacío y conserva las demás secciones
+  ---
+  duration_ms: 744.3881
+  type: 'test'
+  ...
+# Subtest: FE-85: T2, marketing o un pedido sin sesión no obtienen datos de A
+ok 319 - FE-85: T2, marketing o un pedido sin sesión no obtienen datos de A
+  ---
+  duration_ms: 867.967
+  type: 'test'
+  ...
+# Subtest: FE-85: administración ve únicamente los datos del caso que consulta
+ok 320 - FE-85: administración ve únicamente los datos del caso que consulta
+  ---
+  duration_ms: 1069.8097
+  type: 'test'
+  ...
+# Subtest: FE-85: un caso eliminado o con paciente eliminado responde 404
+ok 321 - FE-85: un caso eliminado o con paciente eliminado responde 404
+  ---
+  duration_ms: 958.7414
+  type: 'test'
+  ...
+# Subtest: FE-85: al reasignar, la consulta nueva se autoriza con la asignación vigente
+ok 322 - FE-85: al reasignar, la consulta nueva se autoriza con la asignación vigente
+  ---
+  duration_ms: 771.0119
+  type: 'test'
+  ...
+# Subtest: FE-84: cada carpeta ve solo sus registros, sin duplicados
+ok 323 - FE-84: cada carpeta ve solo sus registros, sin duplicados
+  ---
+  duration_ms: 2600.2379
+  type: 'test'
+  ...
+# Subtest: FE-84: las tareas quedan dentro de la sesión correcta
+ok 324 - FE-84: las tareas quedan dentro de la sesión correcta
+  ---
+  duration_ms: 9.3203
+  type: 'test'
+  ...
+# Subtest: FE-84: el orden es estable entre consultas repetidas
+ok 325 - FE-84: el orden es estable entre consultas repetidas
+  ---
+  duration_ms: 13.0679
+  type: 'test'
+  ...
+# Subtest: FE-84: unir sesiones, tareas y pagos en una consulta duplica filas (por eso se separan)
+ok 326 - FE-84: unir sesiones, tareas y pagos en una consulta duplica filas (por eso se separan)
+  ---
+  duration_ms: 2.5575
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-164: cargar el CSV devuelve una vista previa sin importar pacientes
+ok 327 - FE-164: cargar el CSV devuelve una vista previa sin importar pacientes
+  ---
+  duration_ms: 4178.6185
+  type: 'test'
+  ...
+# Subtest: FE-164: acepta el formato de FE-162, punto y coma y números de Excel
+ok 328 - FE-164: acepta el formato de FE-162, punto y coma y números de Excel
+  ---
+  duration_ms: 3043.4253
+  type: 'test'
+  ...
+# Subtest: la plantilla y las muestras usan las columnas de importacion_columnas()
+ok 329 - la plantilla y las muestras usan las columnas de importacion_columnas()
+  ---
+  duration_ms: 2458.746
+  type: 'test'
+  ...
+# Subtest: lote válido: crea pacientes y casos con número, residencia, contexto judicial y procedencia
+ok 330 - lote válido: crea pacientes y casos con número, residencia, contexto judicial y procedencia
+  ---
+  duration_ms: 108.358
+  type: 'test'
+  ...
+# Subtest: confirmar otra vez el mismo lote devuelve su resultado sin escribir nada
+ok 331 - confirmar otra vez el mismo lote devuelve su resultado sin escribir nada
+  ---
+  duration_ms: 12.936
+  type: 'test'
+  ...
+# Subtest: volver a subir el mismo archivo: cada fila aparece como ya importada y no se puede crear de nuevo
+ok 332 - volver a subir el mismo archivo: cada fila aparece como ya importada y no se puede crear de nuevo
+  ---
+  duration_ms: 70.4086
+  type: 'test'
+  ...
+# Subtest: filas inválidas: cada error se informa por columna y ninguna se importa
+ok 333 - filas inválidas: cada error se informa por columna y ninguna se importa
+  ---
+  duration_ms: 118.8234
+  type: 'test'
+  ...
+# Subtest: validar_fila_importacion rechaza columnas desconocidas y valores que no son texto
+ok 334 - validar_fila_importacion rechaza columnas desconocidas y valores que no son texto
+  ---
+  duration_ms: 1.8903
+  type: 'test'
+  ...
+# Subtest: corregir una fila con error la vuelve válida y sube la versión
+ok 335 - corregir una fila con error la vuelve válida y sube la versión
+  ---
+  duration_ms: 27.139
+  type: 'test'
+  ...
+# Subtest: coincidencias con registros existentes y dentro del lote: decidir sin fusionar ni modificar
+ok 336 - coincidencias con registros existentes y dentro del lote: decidir sin fusionar ni modificar
+  ---
+  duration_ms: 123.8076
+  type: 'test'
+  ...
+# Subtest: un fallo a mitad de la confirmación revierte el lote completo y el reintento no pierde ni duplica
+ok 337 - un fallo a mitad de la confirmación revierte el lote completo y el reintento no pierde ni duplica
+  ---
+  duration_ms: 66.7978
+  type: 'test'
+  ...
+# Subtest: si otra alta ocupa el número después de la vista previa, la confirmación pide revisar
+ok 338 - si otra alta ocupa el número después de la vista previa, la confirmación pide revisar
+  ---
+  duration_ms: 29.5171
+  type: 'test'
+  ...
+# Subtest: dos confirmaciones simultáneas: una aplica el lote y la otra devuelve el mismo resultado
+ok 339 - dos confirmaciones simultáneas: una aplica el lote y la otra devuelve el mismo resultado
+  ---
+  duration_ms: 404.3148
+  type: 'test'
+  ...
+# Subtest: un lote confirmado o descartado no cambia; confirmar exige usuario
+ok 340 - un lote confirmado o descartado no cambia; confirmar exige usuario
+  ---
+  duration_ms: 33.9603
+  type: 'test'
+  ...
+# Subtest: números consecutivos al contador o por debajo de él no requieren aceptar un salto
+ok 341 - números consecutivos al contador o por debajo de él no requieren aceptar un salto
+  ---
+  duration_ms: 34.6341
+  type: 'test'
+  ...
+# Subtest: ejemplo de FE-162: estados esperados de las siete filas de Andrea
+ok 342 - ejemplo de FE-162: estados esperados de las siete filas de Andrea
+  ---
+  duration_ms: 89.4137
+  type: 'test'
+  ...
+# Subtest: permisos: RLS activa y sin acceso directo a tablas ni funciones
+ok 343 - permisos: RLS activa y sin acceso directo a tablas ni funciones
+  ---
+  duration_ms: 9.2908
+  type: 'test'
+  ...
+# Subtest: migración 017 sobre datos existentes: no altera registros y deja la tabla de 001 utilizable
+ok 344 - migración 017 sobre datos existentes: no altera registros y deja la tabla de 001 utilizable
+  ---
+  duration_ms: 3966.244
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: M1 · solo administración importa; terapeuta, marketing y sin sesión no
+ok 345 - M1 · solo administración importa; terapeuta, marketing y sin sesión no
+  ---
+  duration_ms: 3315.63
+  type: 'test'
+  ...
+# Subtest: M2 · archivos inválidos se rechazan sin crear lotes
+ok 346 - M2 · archivos inválidos se rechazan sin crear lotes
+  ---
+  duration_ms: 200.3858
+  type: 'test'
+  ...
+# Subtest: M3 · la vista previa clasifica las filas y no toca nada existente
+ok 347 - M3 · la vista previa clasifica las filas y no toca nada existente
+  ---
+  duration_ms: 96.2945
+  type: 'test'
+  ...
+# Subtest: M4 · no se confirma con filas pendientes ni con una versión vieja
+ok 348 - M4 · no se confirma con filas pendientes ni con una versión vieja
+  ---
+  duration_ms: 51.8406
+  type: 'test'
+  ...
+# Subtest: M5 · vincular a una carpeta existente y confirmar no modifica ningún registro antiguo
+ok 349 - M5 · vincular a una carpeta existente y confirmar no modifica ningún registro antiguo
+  ---
+  duration_ms: 81.0095
+  type: 'test'
+  ...
+# Subtest: M6 · confirmar otra vez y volver a subir el mismo archivo no duplica nada
+ok 350 - M6 · confirmar otra vez y volver a subir el mismo archivo no duplica nada
+  ---
+  duration_ms: 28.6636
+  type: 'test'
+  ...
+# Subtest: M7 · otro lote que intenta vincular, corregir o crear sobre la carpeta antigua tampoco la altera
+ok 351 - M7 · otro lote que intenta vincular, corregir o crear sobre la carpeta antigua tampoco la altera
+  ---
+  duration_ms: 75.3063
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-95: el período 12–19 de octubre coincide con la conciliación manual de FE-91
+ok 352 - FE-95: el período 12–19 de octubre coincide con la conciliación manual de FE-91
+  ---
+  duration_ms: 4762.4263
+  type: 'test'
+  ...
+# Subtest: FE-95: el período 1–5 de octubre no tiene movimientos y conserva los casos actuales
+ok 353 - FE-95: el período 1–5 de octubre no tiene movimientos y conserva los casos actuales
+  ---
+  duration_ms: 762.9975
+  type: 'test'
+  ...
+# Subtest: FE-95: el total sin pagos se informa como 0.00, con el mismo formato que los demás montos
+ok 354 - FE-95: el total sin pagos se informa como 0.00, con el mismo formato que los demás montos
+  ---
+  duration_ms: 708.1289
+  type: 'test'
+  ...
+# Subtest: FE-95: los extremos del período se incluyen y el día anterior o posterior no
+ok 355 - FE-95: los extremos del período se incluyen y el día anterior o posterior no
+  ---
+  duration_ms: 945.6038
+  type: 'test'
+  ...
+# Subtest: FE-95: sesiones y pagos se cuentan por su propia fecha al cruzar de mes
+ok 356 - FE-95: sesiones y pagos se cuentan por su propia fecha al cruzar de mes
+  ---
+  duration_ms: 877.5319
+  type: 'test'
+  ...
+# Subtest: FE-95: agregar dos tareas a S-A1 no multiplica sesiones ni pagos
+ok 357 - FE-95: agregar dos tareas a S-A1 no multiplica sesiones ni pagos
+  ---
+  duration_ms: 910.1138
+  type: 'test'
+  ...
+# Subtest: FE-95: casos o pacientes eliminados dejan de contar en casos, sesiones y pagos
+ok 358 - FE-95: casos o pacientes eliminados dejan de contar en casos, sesiones y pagos
+  ---
+  duration_ms: 848.7714
+  type: 'test'
+  ...
+# Subtest: FE-95: el total coincide con la suma manual de pagos en BOB y no mezcla otra moneda
+ok 359 - FE-95: el total coincide con la suma manual de pagos en BOB y no mezcla otra moneda
+  ---
+  duration_ms: 785.4259
+  type: 'test'
+  ...
+# Subtest: FE-95: fechas inválidas, faltantes o invertidas responden 400
+ok 360 - FE-95: fechas inválidas, faltantes o invertidas responden 400
+  ---
+  duration_ms: 906.0687
+  type: 'test'
+  ...
+# Subtest: FE-95: solo administración consulta los indicadores
+ok 361 - FE-95: solo administración consulta los indicadores
+  ---
+  duration_ms: 1019.2888
+  type: 'test'
+  ...
+# Subtest: FE-95: si la consulta falla se informa un error y la siguiente consulta funciona
+ok 362 - FE-95: si la consulta falla se informa un error y la siguiente consulta funciona
+  ---
+  duration_ms: 1069.0218
+  type: 'test'
+  ...
+# Subtest: FE-136: desglosa indicadores por residencia solo para administración
+ok 363 - FE-136: desglosa indicadores por residencia solo para administración
+  ---
+  duration_ms: 798.3813
+  type: 'test'
+  ...
+# Subtest: FE-94: período 12–19 de octubre coincide con la conciliación manual
+ok 364 - FE-94: período 12–19 de octubre coincide con la conciliación manual
+  ---
+  duration_ms: 2730.4035
+  type: 'test'
+  ...
+# Subtest: FE-94: período sin movimientos devuelve 0 sesiones y 0,00
+ok 365 - FE-94: período sin movimientos devuelve 0 sesiones y 0,00
+  ---
+  duration_ms: 4.2594
+  type: 'test'
+  ...
+# Subtest: FE-94: los extremos del período se incluyen
+ok 366 - FE-94: los extremos del período se incluyen
+  ---
+  duration_ms: 4.2855
+  type: 'test'
+  ...
+# Subtest: FE-94: agregar dos tareas a S-A1 no cambia el resultado
+ok 367 - FE-94: agregar dos tareas a S-A1 no cambia el resultado
+  ---
+  duration_ms: 17.2822
+  type: 'test'
+  ...
+# Subtest: FE-94: un caso eliminado deja de contar en casos, sesiones y pagos
+ok 368 - FE-94: un caso eliminado deja de contar en casos, sesiones y pagos
+  ---
+  duration_ms: 11.292
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: guarda el primer borrador con su autora y los datos de origen
+ok 369 - guarda el primer borrador con su autora y los datos de origen
+  ---
+  duration_ms: 3016.9277
+  type: 'test'
+  ...
+# Subtest: revierte la cabecera si PostgreSQL rechaza la versión
+ok 370 - revierte la cabecera si PostgreSQL rechaza la versión
+  ---
+  duration_ms: 47.9468
+  type: 'test'
+  ...
+# Subtest: el borrador sistémico incluye solo la sesión seleccionada
+ok 371 - el borrador sistémico incluye solo la sesión seleccionada
+  ---
+  duration_ms: 88.5689
+  type: 'test'
+  ...
+# Subtest: guarda el informe judicial con el juzgado del caso y el objeto indicado
+ok 372 - guarda el informe judicial con el juzgado del caso y el objeto indicado
+  ---
+  duration_ms: 61.6554
+  type: 'test'
+  ...
+# Subtest: rechaza el informe judicial sin objeto y no guarda la cabecera
+ok 373 - rechaza el informe judicial sin objeto y no guarda la cabecera
+  ---
+  duration_ms: 32.1652
+  type: 'test'
+  ...
+# Subtest: POST informes: valida el acceso y guarda para la terapeuta asignada
+ok 374 - POST informes: valida el acceso y guarda para la terapeuta asignada
+  ---
+  duration_ms: 350.2028
+  type: 'test'
+  ...
+# Subtest: guarda la revisión con autoría y conserva los datos de origen
+ok 375 - guarda la revisión con autoría y conserva los datos de origen
+  ---
+  duration_ms: 52.6286
+  type: 'test'
+  ...
+# Subtest: PATCH revisión: valida permisos, guarda y rechaza una segunda revisión
+ok 376 - PATCH revisión: valida permisos, guarda y rechaza una segunda revisión
+  ---
+  duration_ms: 175.0562
+  type: 'test'
+  ...
+# Subtest: GET informes: lista las versiones del caso para la terapeuta asignada
+ok 377 - GET informes: lista las versiones del caso para la terapeuta asignada
+  ---
+  duration_ms: 134.819
+  type: 'test'
+  ...
+# Subtest: caso A: solo las sesiones elegidas, sin repetir, en orden de fecha y con sus tareas
+ok 378 - caso A: solo las sesiones elegidas, sin repetir, en orden de fecha y con sus tareas
+  ---
+  duration_ms: 2711.7563
+  type: 'test'
+  ...
+# Subtest: caso B: sin ficha usa el alta como antecedente y no toma nada del caso A
+ok 379 - caso B: sin ficha usa el alta como antecedente y no toma nada del caso A
+  ---
+  duration_ms: 6.8194
+  type: 'test'
+  ...
+# Subtest: una sesión de otro caso o inexistente se rechaza; un caso inexistente también
+ok 380 - una sesión de otro caso o inexistente se rechaza; un caso inexistente también
+  ---
+  duration_ms: 12.171
+  type: 'test'
+  ...
+# Subtest: familia incluida: versión de la ficha familiar e integrantes en orden de registro
+ok 381 - familia incluida: versión de la ficha familiar e integrantes en orden de registro
+  ---
+  duration_ms: 5.3553
+  type: 'test'
+  ...
+# Subtest: guardar una versión: borrador nº 1, autoría, sesiones citadas y huella
+ok 382 - guardar una versión: borrador nº 1, autoría, sesiones citadas y huella
+  ---
+  duration_ms: 44.5798
+  type: 'test'
+  ...
+# Subtest: no se guarda una fotografía alterada, de otro caso o desactualizada
+ok 383 - no se guarda una fotografía alterada, de otro caso o desactualizada
+  ---
+  duration_ms: 56.9274
+  type: 'test'
+  ...
+# Subtest: borrador editable con autoría; un solo borrador abierto; no se crea ya revisado
+ok 384 - borrador editable con autoría; un solo borrador abierto; no se crea ya revisado
+  ---
+  duration_ms: 44.4365
+  type: 'test'
+  ...
+# Subtest: revisar es definitivo y un cambio posterior del expediente genera otra versión
+ok 385 - revisar es definitivo y un cambio posterior del expediente genera otra versión
+  ---
+  duration_ms: 77.0315
+  type: 'test'
+  ...
+# Subtest: un borrador se puede descartar y se lleva sus sesiones citadas
+ok 386 - un borrador se puede descartar y se lleva sus sesiones citadas
+  ---
+  duration_ms: 41.6315
+  type: 'test'
+  ...
+# Subtest: una sesión citada no se puede borrar y el informe no cambia de caso ni de tipo
+ok 387 - una sesión citada no se puede borrar y el informe no cambia de caso ni de tipo
+  ---
+  duration_ms: 41.0567
+  type: 'test'
+  ...
+# Subtest: la comprobación no depende de la zona horaria de la conexión
+ok 388 - la comprobación no depende de la zona horaria de la conexión
+  ---
+  duration_ms: 272.4588
+  type: 'test'
+  ...
+# Subtest: genograma: sin la migración 012 se informa en lugar de omitirlo
+ok 389 - genograma: sin la migración 012 se informa en lugar de omitirlo # SKIP la base tiene la 012: ver la prueba siguiente
+  ---
+  duration_ms: 1.2832
+  type: 'test'
+  ...
+# Subtest: genograma (con 012): archivo vigente del mismo caso, sin contenido
+ok 390 - genograma (con 012): archivo vigente del mismo caso, sin contenido
+  ---
+  duration_ms: 29.443
+  type: 'test'
+  ...
+# Subtest: RLS activa en las tablas nuevas y funciones sin SECURITY DEFINER
+ok 391 - RLS activa en las tablas nuevas y funciones sin SECURITY DEFINER
+  ---
+  duration_ms: 5.3055
+  type: 'test'
+  ...
+# Subtest: la migración 016 no cambia datos existentes
+ok 392 - la migración 016 no cambia datos existentes
+  ---
+  duration_ms: 4206.5322
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: I1 · sistémico del caso A: identificación, evaluación vigente y solo las sesiones elegidas, en orden de fecha
+ok 393 - I1 · sistémico del caso A: identificación, evaluación vigente y solo las sesiones elegidas, en orden de fecha
+  ---
+  duration_ms: 3766.1845
+  type: 'test'
+  ...
+# Subtest: I2 · el informe no mezcla datos de otro caso ni incluye pagos
+ok 394 - I2 · el informe no mezcla datos de otro caso ni incluye pagos
+  ---
+  duration_ms: 60.1648
+  type: 'test'
+  ...
+# Subtest: I3 · caso sin diagnóstico ni sesiones: declara las ausencias, no las rellena
+ok 395 - I3 · caso sin diagnóstico ni sesiones: declara las ausencias, no las rellena
+  ---
+  duration_ms: 112.4919
+  type: 'test'
+  ...
+# Subtest: I4 · una sesión de otro caso, inexistente o repetida no entra al informe y no se guarda nada
+ok 396 - I4 · una sesión de otro caso, inexistente o repetida no entra al informe y no se guarda nada
+  ---
+  duration_ms: 147.7472
+  type: 'test'
+  ...
+# Subtest: I5 · judicial: destinatario y referencia del caso, objeto indicado y mínimos exigidos
+ok 397 - I5 · judicial: destinatario y referencia del caso, objeto indicado y mínimos exigidos
+  ---
+  duration_ms: 132.0613
+  type: 'test'
+  ...
+# Subtest: I6 · revisar conserva el texto revisado; un cambio posterior del diagnóstico no lo altera
+ok 398 - I6 · revisar conserva el texto revisado; un cambio posterior del diagnóstico no lo altera
+  ---
+  duration_ms: 151.0116
+  type: 'test'
+  ...
+# Subtest: I7 · permisos: solo la terapeuta asignada genera y consulta; una versión no se lee desde otro caso
+ok 399 - I7 · permisos: solo la terapeuta asignada genera y consulta; una versión no se lee desde otro caso
+  ---
+  duration_ms: 132.65
+  type: 'test'
+  ...
+# Subtest: I8 · tipo o datos de la solicitud inválidos dan 400
+ok 400 - I8 · tipo o datos de la solicitud inválidos dan 400
+  ---
+  duration_ms: 47.6677
+  type: 'test'
+  ...
+# Subtest: I9 · FE155-01: la composición familiar seleccionada aparece en el informe (FE-151, plantilla A, punto 4)
+ok 401 - I9 · FE155-01: la composición familiar seleccionada aparece en el informe (FE-151, plantilla A, punto 4)
+  ---
+  duration_ms: 121.5283
+  type: 'test'
+  ...
+# Subtest: I10 · las tareas corresponden solo a las sesiones seleccionadas
+ok 402 - I10 · las tareas corresponden solo a las sesiones seleccionadas
+  ---
+  duration_ms: 36.2808
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-169: selección y conteos respetan el alcance del perfil
+ok 403 - FE-169: selección y conteos respetan el alcance del perfil
+  ---
+  duration_ms: 4444.1287
+  type: 'test'
+  ...
+# Subtest: la 018 conserva la categoría y la etiqueta previas y les da código
+ok 404 - la 018 conserva la categoría y la etiqueta previas y les da código
+  ---
+  duration_ms: 2931.3419
+  type: 'test'
+  ...
+# Subtest: catálogo: normaliza, no repite nombre en el nivel y valida código, nombre y color
+ok 405 - catálogo: normaliza, no repite nombre en el nivel y valida código, nombre y color
+  ---
+  duration_ms: 22.8364
+  type: 'test'
+  ...
+# Subtest: catálogo: sin ciclos, código fijo y una categoría usada o con subcategorías no se borra
+ok 406 - catálogo: sin ciclos, código fijo y una categoría usada o con subcategorías no se borra
+  ---
+  duration_ms: 30.6985
+  type: 'test'
+  ...
+# Subtest: etiquetas: la ficha debe ser del mismo caso; sin duplicados ni cambios de destino
+ok 407 - etiquetas: la ficha debe ser del mismo caso; sin duplicados ni cambios de destino
+  ---
+  duration_ms: 39.6036
+  type: 'test'
+  ...
+# Subtest: selección: cada rol ve solo su alcance; un caso ajeno nunca aparece
+ok 408 - selección: cada rol ve solo su alcance; un caso ajeno nunca aparece
+  ---
+  duration_ms: 39.1539
+  type: 'test'
+  ...
+# Subtest: selección: categorías (con subcategorías, cualquiera), período y residencia
+ok 409 - selección: categorías (con subcategorías, cualquiera), período y residencia
+  ---
+  duration_ms: 27.2371
+  type: 'test'
+  ...
+# Subtest: conteos por categoría dentro del alcance autorizado y del período
+ok 410 - conteos por categoría dentro del alcance autorizado y del período
+  ---
+  duration_ms: 16.9441
+  type: 'test'
+  ...
+# Subtest: paquete: dos casos → dos documentos y dos entradas de manifiesto, sin mezcla
+ok 411 - paquete: dos casos → dos documentos y dos entradas de manifiesto, sin mezcla
+  ---
+  duration_ms: 68.8333
+  type: 'test'
+  ...
+# Subtest: paquete: secciones, período y formato definen contenido y categorías
+ok 412 - paquete: secciones, período y formato definen contenido y categorías
+  ---
+  duration_ms: 55.7354
+  type: 'test'
+  ...
+# Subtest: paquete: caso ajeno, dado de baja o inexistente anula todo; marketing no exporta
+ok 413 - paquete: caso ajeno, dado de baja o inexistente anula todo; marketing no exporta
+  ---
+  duration_ms: 40.591
+  type: 'test'
+  ...
+# Subtest: paquete: solo lo lee quien lo preparó o administración, y solo con el caso aún autorizado
+ok 414 - paquete: solo lo lee quien lo preparó o administración, y solo con el caso aún autorizado
+  ---
+  duration_ms: 55.723
+  type: 'test'
+  ...
+# Subtest: correspondencia: si cambian las categorías el paquete se rechaza; revisado no cambia
+ok 415 - correspondencia: si cambian las categorías el paquete se rechaza; revisado no cambia
+  ---
+  duration_ms: 61.6459
+  type: 'test'
+  ...
+# Subtest: privacidad: manifiesto y documentos sin identificadores directos ni ids internos
+ok 416 - privacidad: manifiesto y documentos sin identificadores directos ni ids internos
+  ---
+  duration_ms: 32.3461
+  type: 'test'
+  ...
+# Subtest: sin permisos para anon/authenticated en tablas y funciones nuevas
+ok 417 - sin permisos para anon/authenticated en tablas y funciones nuevas
+  ---
+  duration_ms: 4.4143
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: X1 · paquete DOCX: solo el manifiesto y un documento por caso, con nombres de código
+ok 418 - X1 · paquete DOCX: solo el manifiesto y un documento por caso, con nombres de código
+  ---
+  duration_ms: 3779.8952
+  type: 'test'
+  ...
+# Subtest: X2 · cada DOCX es un documento Word válido (estructura OOXML) con el texto y los acentos intactos
+ok 419 - X2 · cada DOCX es un documento Word válido (estructura OOXML) con el texto y los acentos intactos
+  ---
+  duration_ms: 240.8925
+  type: 'test'
+  ...
+# Subtest: X3 · paquete TXT: UTF-8 legible, mismo contenido y una línea de código por documento
+ok 420 - X3 · paquete TXT: UTF-8 legible, mismo contenido y una línea de código por documento
+  ---
+  duration_ms: 124.3745
+  type: 'test'
+  ...
+# Subtest: X4 · el manifiesto describe exactamente los archivos del paquete
+ok 421 - X4 · el manifiesto describe exactamente los archivos del paquete
+  ---
+  duration_ms: 154.2038
+  type: 'test'
+  ...
+# Subtest: X5 · privacidad: ningún archivo trae nombres, teléfono, nacimiento, IDs internos, número de carpeta ni pagos
+ok 422 - X5 · privacidad: ningún archivo trae nombres, teléfono, nacimiento, IDs internos, número de carpeta ni pagos
+  ---
+  duration_ms: 252.8564
+  type: 'test'
+  ...
+# Subtest: X6 · sin mezcla: cada documento tiene solo los datos de su caso
+ok 423 - X6 · sin mezcla: cada documento tiene solo los datos de su caso
+  ---
+  duration_ms: 83.5553
+  type: 'test'
+  ...
+# Subtest: X7 · la descarga exige la revisión vigente
+ok 424 - X7 · la descarga exige la revisión vigente
+  ---
+  duration_ms: 157.8323
+  type: 'test'
+  ...
+# Subtest: X8 · permisos: un caso ajeno anula el paquete; marketing no exporta; otra terapeuta no descarga
+ok 425 - X8 · permisos: un caso ajeno anula el paquete; marketing no exporta; otra terapeuta no descarga
+  ---
+  duration_ms: 146.8502
+  type: 'test'
+  ...
+# Subtest: X9 · solicitudes inválidas: 400
+ok 426 - X9 · solicitudes inválidas: 400
+  ---
+  duration_ms: 47.6068
+  type: 'test'
+  ...
+# Subtest: FE-183: la 023 deja los artículos existentes en borrador, fuera de la vista pública
+ok 427 - FE-183: la 023 deja los artículos existentes en borrador, fuera de la vista pública
+  ---
+  duration_ms: 2576.409
+  type: 'test'
+  ...
+# Subtest: FE-183: crear deja un borrador de quien lo crea; el cliente no fija autoría, estado ni fechas
+ok 428 - FE-183: crear deja un borrador de quien lo crea; el cliente no fija autoría, estado ni fechas
+  ---
+  duration_ms: 15.094
+  type: 'test'
+  ...
+# Subtest: FE-183: campos inválidos se rechazan
+ok 429 - FE-183: campos inválidos se rechazan
+  ---
+  duration_ms: 100.4484
+  type: 'test'
+  ...
+# Subtest: 024: quitar o reemplazar la imagen, o borrar el artículo, elimina el archivo
+ok 430 - 024: quitar o reemplazar la imagen, o borrar el artículo, elimina el archivo
+  ---
+  duration_ms: 63.5182
+  type: 'test'
+  ...
+# Subtest: FE-183: publicar incompleto falla y conserva el borrador
+ok 431 - FE-183: publicar incompleto falla y conserva el borrador
+  ---
+  duration_ms: 14.9316
+  type: 'test'
+  ...
+# Subtest: FE-183: publicar, editar publicado, retirar y volver a borrador
+ok 432 - FE-183: publicar, editar publicado, retirar y volver a borrador
+  ---
+  duration_ms: 95.144
+  type: 'test'
+  ...
+# Subtest: FE-183: transiciones no previstas se rechazan
+ok 433 - FE-183: transiciones no previstas se rechazan
+  ---
+  duration_ms: 25.4542
+  type: 'test'
+  ...
+# Subtest: FE-183: solo administración o marketing activos escriben
+ok 434 - FE-183: solo administración o marketing activos escriben
+  ---
+  duration_ms: 51.1381
+  type: 'test'
+  ...
+# Subtest: FE-183: solo se elimina lo que nunca se publicó
+ok 435 - FE-183: solo se elimina lo que nunca se publicó
+  ---
+  duration_ms: 41.6375
+  type: 'test'
+  ...
+# Subtest: FE-183: la vista pública solo expone lo publicado y campos permitidos
+ok 436 - FE-183: la vista pública solo expone lo publicado y campos permitidos
+  ---
+  duration_ms: 27.9152
+  type: 'test'
+  ...
+# Subtest: FE-183: sin comentarios expuestos; separado de lo clínico; RLS activo
+ok 437 - FE-183: sin comentarios expuestos; separado de lo clínico; RLS activo
+  ---
+  duration_ms: 229.1401
+  type: 'test'
+  ...
+# Subtest: FE-183: los cambios quedan en auditoría con su autor
+ok 438 - FE-183: los cambios quedan en auditoría con su autor
+  ---
+  duration_ms: 14.6563
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-40 PG: admin ve vigentes, sin responsable y solo campos de resumen
+ok 439 - FE-40 PG: admin ve vigentes, sin responsable y solo campos de resumen
+  ---
+  duration_ms: 4333.0379
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: dos terapeutas filtran antes de paginar y total no revela carpetas ajenas
+ok 440 - FE-40 PG: dos terapeutas filtran antes de paginar y total no revela carpetas ajenas
+  ---
+  duration_ms: 954.7243
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: reasignar retira acceso al responsable anterior inmediatamente
+ok 441 - FE-40 PG: reasignar retira acceso al responsable anterior inmediatamente
+  ---
+  duration_ms: 865.0563
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: nombre sin tildes, mayúsculas y palabras en diferente orden
+ok 442 - FE-40 PG: nombre sin tildes, mayúsculas y palabras en diferente orden
+  ---
+  duration_ms: 816.6131
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: número exacto devuelve ambos tipos y nunca coincidencias parciales
+ok 443 - FE-40 PG: número exacto devuelve ambos tipos y nunca coincidencias parciales
+  ---
+  duration_ms: 934.4438
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: búsqueda vacía y espacios listan solo autorizadas; sin coincidencias es vacío
+ok 444 - FE-40 PG: búsqueda vacía y espacios listan solo autorizadas; sin coincidencias es vacío
+  ---
+  duration_ms: 991.4436
+  type: 'test'
+  ...
+# Subtest: FE-41 PG: combinar búsqueda y paginación nunca expone filas o totales ajenos
+ok 445 - FE-41 PG: combinar búsqueda y paginación nunca expone filas o totales ajenos
+  ---
+  duration_ms: 838.2411
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: orden determinista y paginación sin repetidos incluso con empates
+ok 446 - FE-40 PG: orden determinista y paginación sin repetidos incluso con empates
+  ---
+  duration_ms: 917.9474
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: sin asignaciones devuelve total cero para terapeuta
+ok 447 - FE-40 PG: sin asignaciones devuelve total cero para terapeuta
+  ---
+  duration_ms: 878.3149
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: SQL parametrizado trata comodines e intentos de inyección como texto
+ok 448 - FE-40 PG: SQL parametrizado trata comodines e intentos de inyección como texto
+  ---
+  duration_ms: 892.8612
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: guard rechaza marketing con 403 y falta de sesión o token inválido con 401
+ok 449 - FE-40 PG: guard rechaza marketing con 403 y falta de sesión o token inválido con 401
+  ---
+  duration_ms: 769.1373
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: no se permite elegir rol o perfil mediante parámetros
+ok 450 - FE-40 PG: no se permite elegir rol o perfil mediante parámetros
+  ---
+  duration_ms: 687.7347
+  type: 'test'
+  ...
+# Subtest: FE-40 PG: paginación y búsqueda inválidas producen 400 sin llegar a errores SQL
+ok 451 - FE-40 PG: paginación y búsqueda inválidas producen 400 sin llegar a errores SQL
+  ---
+  duration_ms: 1029.9197
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: alta y transferencia HTTP actualizan detalle, listado y auditoría
+ok 452 - FE-38 PG: alta y transferencia HTTP actualizan detalle, listado y auditoría
+  ---
+  duration_ms: 1021.4188
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: peticiones directas de terapeutas/marketing y sin sesión no alteran responsable
+ok 453 - FE-38 PG: peticiones directas de terapeutas/marketing y sin sesión no alteran responsable
+  ---
+  duration_ms: 869.2386
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: UUID/cuerpos inválidos se rechazan sin cambios persistidos
+ok 454 - FE-38 PG: UUID/cuerpos inválidos se rechazan sin cambios persistidos
+  ---
+  duration_ms: 889.6433
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: inexistente, inactiva y otros roles conservan la asignación anterior
+ok 455 - FE-38 PG: inexistente, inactiva y otros roles conservan la asignación anterior
+  ---
+  duration_ms: 826.6827
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: repetir asignación devuelve 409 y no duplica responsable ni auditoría
+ok 456 - FE-38 PG: repetir asignación devuelve 409 y no duplica responsable ni auditoría
+  ---
+  duration_ms: 798.2613
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: fallo real de INSERT revierte DELETE y auditoría de la sustitución
+ok 457 - FE-38 PG: fallo real de INSERT revierte DELETE y auditoría de la sustitución
+  ---
+  duration_ms: 798.5796
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: rutas relacionadas permiten a admin listar, asignar y quitar
+ok 458 - FE-38 PG: rutas relacionadas permiten a admin listar, asignar y quitar
+  ---
+  duration_ms: 963.9756
+  type: 'test'
+  ...
+# Subtest: FE-38 PG: dos asignaciones HTTP bloqueadas conservan una sola responsable
+ok 459 - FE-38 PG: dos asignaciones HTTP bloqueadas conservan una sola responsable
+  ---
+  duration_ms: 1272.1695
+  type: 'test'
+  ...
+# Conexiones PostgreSQL esperando Lock para asignación: 2
+# Subtest: FE-136: la residencia se combina con filtros y permisos antes de paginar
+ok 460 - FE-136: la residencia se combina con filtros y permisos antes de paginar
+  ---
+  duration_ms: 741.4032
+  type: 'test'
+  ...
+# Subtest: FE-136: editar residencia conserva el dato al omitirlo y permite limpiarlo
+ok 461 - FE-136: editar residencia conserva el dato al omitirlo y permite limpiarlo
+  ---
+  duration_ms: 952.8048
+  type: 'test'
+  ...
+# Subtest: FE-136: el alta guarda la residencia y rechaza ciudades inválidas
+ok 462 - FE-136: el alta guarda la residencia y rechaza ciudades inválidas
+  ---
+  duration_ms: 893.815
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: R0 · login real de dos sesiones de la misma cuenta y del rol marketing
+ok 463 - R0 · login real de dos sesiones de la misma cuenta y del rol marketing # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 273.9631
+  type: 'test'
+  ...
+# Subtest: R1 · Supabase 500 al cerrar → 503, sin auditoría y la sesión sigue viva
+ok 464 - R1 · Supabase 500 al cerrar → 503, sin auditoría y la sesión sigue viva # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.7588
+  type: 'test'
+  ...
+# Subtest: R2 · Supabase 400 al cerrar → 502 y sin auditoría
+ok 465 - R2 · Supabase 400 al cerrar → 502 y sin auditoría # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.7661
+  type: 'test'
+  ...
+# Subtest: R3 · conexión detenida en el logout → 504 dentro del plazo y sin auditoría
+ok 466 - R3 · conexión detenida en el logout → 504 dentro del plazo y sin auditoría # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 3.8171
+  type: 'test'
+  ...
+# Subtest: R4 · logout real → 204 y exactamente una auditoría LOGOUT
+ok 467 - R4 · logout real → 204 y exactamente una auditoría LOGOUT # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 56.0595
+  type: 'test'
+  ...
+# Subtest: R5 · reintento de logout con el access anterior
+ok 468 - R5 · reintento de logout con el access anterior # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 7.6156
+  type: 'test'
+  ...
+# Subtest: R6 · refresh token anterior tras el cierre → 401
+ok 469 - R6 · refresh token anterior tras el cierre → 401 # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.4373
+  type: 'test'
+  ...
+# Subtest: R7 · access token anterior tras el cierre (se registra la conducta real)
+ok 470 - R7 · access token anterior tras el cierre (se registra la conducta real) # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 1.0904
+  type: 'test'
+  ...
+# Subtest: R8 · la otra sesión (scope=local) no se ve afectada
+ok 471 - R8 · la otra sesión (scope=local) no se ve afectada # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.8594
+  type: 'test'
+  ...
+# Subtest: R9 · sin token o con token inventado → 401
+ok 472 - R9 · sin token o con token inventado → 401 # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.5851
+  type: 'test'
+  ...
+# Subtest: R10 · permisos: marketing no entra a /casos (403) y su logout es 204
+ok 473 - R10 · permisos: marketing no entra a /casos (403) y su logout es 204 # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.2915
+  type: 'test'
+  ...
+# Subtest: R11 · cierre de la sesión B (limpieza) → 204
+ok 474 - R11 · cierre de la sesión B (limpieza) → 204 # SKIP Requiere FE_SUPABASE_QA=1 y FE_QA_PASSWORD (ver docs/pruebas/sprint-3/logout-supabase.md)
+  ---
+  duration_ms: 0.1382
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: logout 204 utiliza scope local y registra una auditoría asociada al usuario
+ok 475 - logout 204 utiliza scope local y registra una auditoría asociada al usuario
+  ---
+  duration_ms: 683.4221
+  type: 'test'
+  ...
+# Subtest: logout remoto 200: responde 502 y no registra LOGOUT
+ok 476 - logout remoto 200: responde 502 y no registra LOGOUT
+  ---
+  duration_ms: 14.0818
+  type: 'test'
+  ...
+# Subtest: logout remoto 400: responde 502 y no registra LOGOUT
+ok 477 - logout remoto 400: responde 502 y no registra LOGOUT
+  ---
+  duration_ms: 6.6528
+  type: 'test'
+  ...
+# Subtest: logout remoto 401: responde 502 y no registra LOGOUT
+ok 478 - logout remoto 401: responde 502 y no registra LOGOUT
+  ---
+  duration_ms: 6.7064
+  type: 'test'
+  ...
+# Subtest: logout remoto 403: responde 502 y no registra LOGOUT
+ok 479 - logout remoto 403: responde 502 y no registra LOGOUT
+  ---
+  duration_ms: 7.3246
+  type: 'test'
+  ...
+# Subtest: logout remoto 429: responde 502 y no registra LOGOUT
+ok 480 - logout remoto 429: responde 502 y no registra LOGOUT
+  ---
+  duration_ms: 6.2839
+  type: 'test'
+  ...
+# Subtest: Supabase 500: responde 503 y no registra LOGOUT
+ok 481 - Supabase 500: responde 503 y no registra LOGOUT
+  ---
+  duration_ms: 7.488
+  type: 'test'
+  ...
+# Subtest: Supabase red: responde 503 y no registra LOGOUT
+ok 482 - Supabase red: responde 503 y no registra LOGOUT
+  ---
+  duration_ms: 5.3839
+  type: 'test'
+  ...
+# Subtest: logout detenido: cancela la solicitud y devuelve 504 sin auditar
+ok 483 - logout detenido: cancela la solicitud y devuelve 504 sin auditar
+  ---
+  duration_ms: 48.3418
+  type: 'test'
+  ...
+# Subtest: POST /auth/logout: rechaza ausencia de token
+ok 484 - POST /auth/logout: rechaza ausencia de token
+  ---
+  duration_ms: 8.9741
+  type: 'test'
+  ...
+# Subtest: POST /auth/logout: rechaza token inválido
+ok 485 - POST /auth/logout: rechaza token inválido
+  ---
+  duration_ms: 5.7036
+  type: 'test'
+  ...
+# Subtest: GET /auth/me: rechaza ausencia de token
+ok 486 - GET /auth/me: rechaza ausencia de token
+  ---
+  duration_ms: 3.6659
+  type: 'test'
+  ...
+# Subtest: GET /auth/me: rechaza token inválido
+ok 487 - GET /auth/me: rechaza token inválido
+  ---
+  duration_ms: 3.6098
+  type: 'test'
+  ...
+# Subtest: GET /casos: rechaza ausencia de token
+ok 488 - GET /casos: rechaza ausencia de token
+  ---
+  duration_ms: 4.1354
+  type: 'test'
+  ...
+# Subtest: GET /casos: rechaza token inválido
+ok 489 - GET /casos: rechaza token inválido
+  ---
+  duration_ms: 4.2925
+  type: 'test'
+  ...
+# Subtest: GET /casos/00000000-0000-4000-8000-000000000001: rechaza ausencia de token
+ok 490 - GET /casos/00000000-0000-4000-8000-000000000001: rechaza ausencia de token
+  ---
+  duration_ms: 4.7966
+  type: 'test'
+  ...
+# Subtest: GET /casos/00000000-0000-4000-8000-000000000001: rechaza token inválido
+ok 491 - GET /casos/00000000-0000-4000-8000-000000000001: rechaza token inválido
+  ---
+  duration_ms: 5.0646
+  type: 'test'
+  ...
+# Subtest: POST /casos: rechaza ausencia de token
+ok 492 - POST /casos: rechaza ausencia de token
+  ---
+  duration_ms: 4.5876
+  type: 'test'
+  ...
+# Subtest: POST /casos: rechaza token inválido
+ok 493 - POST /casos: rechaza token inválido
+  ---
+  duration_ms: 5.2556
+  type: 'test'
+  ...
+# Subtest: casos permite admin autenticado y rechaza marketing con 403
+ok 494 - casos permite admin autenticado y rechaza marketing con 403
+  ---
+  duration_ms: 13.6083
+  type: 'test'
+  ...
+# Subtest: si /user sigue aceptando el access token tras logout, el guard permite su reutilización (mock)
+ok 495 - si /user sigue aceptando el access token tras logout, el guard permite su reutilización (mock)
+  ---
+  duration_ms: 13.5309
+  type: 'test'
+  ...
+# Subtest: refresh rechazado por Supabase se propaga como 401 sin auditoría LOGOUT (mock)
+ok 496 - refresh rechazado por Supabase se propaga como 401 sin auditoría LOGOUT (mock)
+  ---
+  duration_ms: 88.9559
+  type: 'test'
+  ...
+# Subtest: fallo de auditoría después de revocación responde 500 sin revertir la llamada remota
+ok 497 - fallo de auditoría después de revocación responde 500 sin revertir la llamada remota
+  ---
+  duration_ms: 15.9265
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-90: un caso sin pagos responde 200 con lista vacía
+ok 498 - FE-90: un caso sin pagos responde 200 con lista vacía
+  ---
+  duration_ms: 4124.3464
+  type: 'test'
+  ...
+# Subtest: FE-90: administración guarda Bs 75,50 para S-A1 por QR y al recargar ve el mismo pago
+ok 499 - FE-90: administración guarda Bs 75,50 para S-A1 por QR y al recargar ve el mismo pago
+  ---
+  duration_ms: 659.9259
+  type: 'test'
+  ...
+# Subtest: FE-90: repetir la misma solicitud no duplica el cobro y el total sigue en Bs 75,50
+ok 500 - FE-90: repetir la misma solicitud no duplica el cobro y el total sigue en Bs 75,50
+  ---
+  duration_ms: 934.8446
+  type: 'test'
+  ...
+# Subtest: FE-90: una doble solicitud simultánea guarda un único pago
+ok 501 - FE-90: una doble solicitud simultánea guarda un único pago
+  ---
+  duration_ms: 1193.8519
+  type: 'test'
+  ...
+# Subtest: FE-90: la misma sesión con otros datos responde 409 y conserva el pago original
+ok 502 - FE-90: la misma sesión con otros datos responde 409 y conserva el pago original
+  ---
+  duration_ms: 993.0528
+  type: 'test'
+  ...
+# Subtest: FE-90: montos y datos inválidos responden 400 y no guardan nada
+ok 503 - FE-90: montos y datos inválidos responden 400 y no guardan nada
+  ---
+  duration_ms: 973.23
+  type: 'test'
+  ...
+# Subtest: FE-90: los límites válidos del importe se guardan exactos
+ok 504 - FE-90: los límites válidos del importe se guardan exactos
+  ---
+  duration_ms: 698.2835
+  type: 'test'
+  ...
+# Subtest: FE-90: no se puede pagar desde A una sesión del caso B ni una sesión inexistente
+ok 505 - FE-90: no se puede pagar desde A una sesión del caso B ni una sesión inexistente
+  ---
+  duration_ms: 1031.9005
+  type: 'test'
+  ...
+# Subtest: FE-90: solo administración registra y consulta pagos
+ok 506 - FE-90: solo administración registra y consulta pagos
+  ---
+  duration_ms: 865.877
+  type: 'test'
+  ...
+# Subtest: FE-90: caso inexistente o eliminado responde 404
+ok 507 - FE-90: caso inexistente o eliminado responde 404
+  ---
+  duration_ms: 733.0227
+  type: 'test'
+  ...
+# Subtest: FE-90: cada caso lista solo sus pagos y los totales concilian con la base y la vista mensual
+ok 508 - FE-90: cada caso lista solo sus pagos y los totales concilian con la base y la vista mensual
+  ---
+  duration_ms: 941.9271
+  type: 'test'
+  ...
+# Subtest: FE-90: si el guardado falla no queda el pago ni su auditoría
+ok 509 - FE-90: si el guardado falla no queda el pago ni su auditoría
+  ---
+  duration_ms: 1025.923
+  type: 'test'
+  ...
+# Subtest: FE-89: pagos ficticios se guardan exactos y suman al centavo
+ok 510 - FE-89: pagos ficticios se guardan exactos y suman al centavo
+  ---
+  duration_ms: 2726.7362
+  type: 'test'
+  ...
+# Subtest: FE-89: repetir el pago de la misma sesión no duplica el total
+ok 511 - FE-89: repetir el pago de la misma sesión no duplica el total
+  ---
+  duration_ms: 17.5784
+  type: 'test'
+  ...
+# Subtest: FE-89: cero, negativo, tres decimales y sesión de otro caso se rechazan
+ok 512 - FE-89: cero, negativo, tres decimales y sesión de otro caso se rechazan
+  ---
+  duration_ms: 58.6305
+  type: 'test'
+  ...
+# Subtest: FE-88: concurrencia y rollback con PostgreSQL real
+    # Subtest: dos solicitudes iguales guardan un único pago
+    ok 1 - dos solicitudes iguales guardan un único pago
+      ---
+      duration_ms: 234.9844
+      type: 'test'
+      ...
+    # Subtest: montos diferentes: uno guarda y otro recibe 409
+    ok 2 - montos diferentes: uno guarda y otro recibe 409
+      ---
+      duration_ms: 97.6752
+      type: 'test'
+      ...
+    # Subtest: fallo posterior al INSERT revierte pago y auditoría
+    ok 3 - fallo posterior al INSERT revierte pago y auditoría
+      ---
+      duration_ms: 36.1737
+      type: 'test'
+      ...
+    1..3
+ok 513 - FE-88: concurrencia y rollback con PostgreSQL real
+  ---
+  duration_ms: 795.8429
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: P1 · lecturas clínicas: cada rol obtiene el estado esperado y los rechazos no devuelven datos
+ok 514 - P1 · lecturas clínicas: cada rol obtiene el estado esperado y los rechazos no devuelven datos
+  ---
+  duration_ms: 4185.0793
+  type: 'test'
+  ...
+# (node:16364) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: P2 · listados: la terapeuta ajena y marketing no ven el caso ni sus datos
+ok 515 - P2 · listados: la terapeuta ajena y marketing no ven el caso ni sus datos
+  ---
+  duration_ms: 31.405
+  type: 'test'
+  ...
+# Subtest: P3 · escrituras denegadas no dejan rastro en la base
+ok 516 - P3 · escrituras denegadas no dejan rastro en la base
+  ---
+  duration_ms: 162.4143
+  type: 'test'
+  ...
+# Subtest: P4 · áreas de dirección y de difusión respetan el rol
+ok 517 - P4 · áreas de dirección y de difusión respetan el rol
+  ---
+  duration_ms: 185.4912
+  type: 'test'
+  ...
+# Subtest: P5 · el portal público funciona sin sesión y no expone información clínica
+ok 518 - P5 · el portal público funciona sin sesión y no expone información clínica
+  ---
+  duration_ms: 25.8496
+  type: 'test'
+  ...
+# Subtest: P6 · las respuestas clínicas autorizadas piden no guardarse en caché
+ok 519 - P6 · las respuestas clínicas autorizadas piden no guardarse en caché
+  ---
+  duration_ms: 206.8474
+  type: 'test'
+  ...
+# Subtest: P7 · flujos autorizados siguen funcionando
+ok 520 - P7 · flujos autorizados siguen funcionando
+  ---
+  duration_ms: 123.2638
+  type: 'test'
+  ...
+# Subtest: FE-135: catálogo de residencia; NULL es sin registrar
+ok 521 - FE-135: catálogo de residencia; NULL es sin registrar
+  ---
+  duration_ms: 2661.1366
+  type: 'test'
+  ...
+# Subtest: FE-135: el cambio de residencia guarda fecha y autor; otros cambios no
+ok 522 - FE-135: el cambio de residencia guarda fecha y autor; otros cambios no
+  ---
+  duration_ms: 23.2586
+  type: 'test'
+  ...
+# Subtest: FE-135: indicadores por residencia del 20 al 21/11 (tabla de FE-134)
+ok 523 - FE-135: indicadores por residencia del 20 al 21/11 (tabla de FE-134)
+  ---
+  duration_ms: 9.0887
+  type: 'test'
+  ...
+# Subtest: FE-135: la suma por residencia es igual a indicadores_operativos
+ok 524 - FE-135: la suma por residencia es igual a indicadores_operativos
+  ---
+  duration_ms: 35.602
+  type: 'test'
+  ...
+# Subtest: FE-135: período sin movimientos da 0 sesiones e importe 0
+ok 525 - FE-135: período sin movimientos da 0 sesiones e importe 0
+  ---
+  duration_ms: 6.9489
+  type: 'test'
+  ...
+# Subtest: FE-135: listado por perfil y filtros combinados (tabla de FE-134)
+ok 526 - FE-135: listado por perfil y filtros combinados (tabla de FE-134)
+  ---
+  duration_ms: 38.9005
+  type: 'test'
+  ...
+# Subtest: FE-135: mudar A de La Paz a El Alto conserva el caso y mueve sus conteos
+ok 527 - FE-135: mudar A de La Paz a El Alto conserva el caso y mueve sus conteos
+  ---
+  duration_ms: 15.1022
+  type: 'test'
+  ...
+# Subtest: FE-135: tareas y una segunda carpeta no duplican conteos
+ok 528 - FE-135: tareas y una segunda carpeta no duplican conteos
+  ---
+  duration_ms: 26.0918
+  type: 'test'
+  ...
+# Subtest: FE-135: paciente eliminado deja de contar en su residencia
+ok 529 - FE-135: paciente eliminado deja de contar en su residencia
+  ---
+  duration_ms: 10.7297
+  type: 'test'
+  ...
+# Subtest: FE-135: el cambio de residencia queda en auditoría
+ok 530 - FE-135: el cambio de residencia queda en auditoría
+  ---
+  duration_ms: 2.5587
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: R1 · tabla de FE-134 por la API: administración y cada residencia
+ok 531 - R1 · tabla de FE-134 por la API: administración y cada residencia
+  ---
+  duration_ms: 3595.8153
+  type: 'test'
+  ...
+# Subtest: R2 · El Alto atendido en La Paz se clasifica por donde vive, y la carpeta expone su residencia
+ok 532 - R2 · El Alto atendido en La Paz se clasifica por donde vive, y la carpeta expone su residencia
+  ---
+  duration_ms: 39.488
+  type: 'test'
+  ...
+# Subtest: R3 · terapeuta: solo sus carpetas, combinaciones y sin ver ajenas
+ok 533 - R3 · terapeuta: solo sus carpetas, combinaciones y sin ver ajenas
+  ---
+  duration_ms: 53.7022
+  type: 'test'
+  ...
+# Subtest: R4 · combinaciones con estado, clasificación y búsqueda (AND en servidor)
+ok 534 - R4 · combinaciones con estado, clasificación y búsqueda (AND en servidor)
+  ---
+  duration_ms: 71.7887
+  type: 'test'
+  ...
+# Subtest: R5 · paginación: el total no depende de la página y no se repiten carpetas
+ok 535 - R5 · paginación: el total no depende de la página y no se repiten carpetas
+  ---
+  duration_ms: 36.4905
+  type: 'test'
+  ...
+# Subtest: R6 · valores inválidos se rechazan con 400
+ok 536 - R6 · valores inválidos se rechazan con 400
+  ---
+  duration_ms: 66.2752
+  type: 'test'
+  ...
+# Subtest: R7 · indicadores por residencia coinciden con la tabla de FE-134 y suman el total
+ok 537 - R7 · indicadores por residencia coinciden con la tabla de FE-134 y suman el total
+  ---
+  duration_ms: 38.0657
+  type: 'test'
+  ...
+# Subtest: R8 · permisos: indicadores solo administración; marketing no lista carpetas
+ok 538 - R8 · permisos: indicadores solo administración; marketing no lista carpetas
+  ---
+  duration_ms: 25.5442
+  type: 'test'
+  ...
+# Subtest: R9 · cambiar residencia por la API: reglas de "otra" y solo administración
+ok 539 - R9 · cambiar residencia por la API: reglas de "otra" y solo administración
+  ---
+  duration_ms: 188.2964
+  type: 'test'
+  ...
+# Subtest: R10 · mudar A de La Paz a El Alto conserva número, origen, asignación e historial y mueve los conteos
+ok 540 - R10 · mudar A de La Paz a El Alto conserva número, origen, asignación e historial y mueve los conteos
+  ---
+  duration_ms: 97.7568
+  type: 'test'
+  ...
+# Subtest: R11 · borrar la residencia la deja "Sin registrar" y vuelve a contar ahí
+ok 541 - R11 · borrar la residencia la deja "Sin registrar" y vuelve a contar ahí
+  ---
+  duration_ms: 33.5905
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-75: un caso sin sesiones responde 200 con lista vacía (no es un error)
+ok 542 - FE-75: un caso sin sesiones responde 200 con lista vacía (no es un error)
+  ---
+  duration_ms: 4430.2936
+  type: 'test'
+  ...
+# Subtest: FE-75: la terapeuta registra una sesión, se guarda recortada y al recargar el detalle es el mismo
+ok 543 - FE-75: la terapeuta registra una sesión, se guarda recortada y al recargar el detalle es el mismo
+  ---
+  duration_ms: 1057.7242
+  type: 'test'
+  ...
+# Subtest: FE-75: el listado ordena por fecha y número ascendentes y cada detalle muestra su propia evolución
+ok 544 - FE-75: el listado ordena por fecha y número ascendentes y cada detalle muestra su propia evolución
+  ---
+  duration_ms: 812.0232
+  type: 'test'
+  ...
+# Subtest: FE-75: datos inválidos responden 400 y no se crea ningún registro parcial
+ok 545 - FE-75: datos inválidos responden 400 y no se crea ningún registro parcial
+  ---
+  duration_ms: 982.6957
+  type: 'test'
+  ...
+# Subtest: FE-75: una sesión de otro caso no se puede abrir desde el caso incorrecto
+ok 546 - FE-75: una sesión de otro caso no se puede abrir desde el caso incorrecto
+  ---
+  duration_ms: 773.5189
+  type: 'test'
+  ...
+# Subtest: FE-75: una cuenta ajena no puede registrar, listar ni abrir sesiones
+ok 547 - FE-75: una cuenta ajena no puede registrar, listar ni abrir sesiones
+  ---
+  duration_ms: 935.9376
+  type: 'test'
+  ...
+# Subtest: FE-75: si el guardado falla no queda la sesión a medias y el siguiente número no se salta
+ok 548 - FE-75: si el guardado falla no queda la sesión a medias y el siguiente número no se salta
+  ---
+  duration_ms: 844.3396
+  type: 'test'
+  ...
+# Subtest: FE-75: con 16 sesiones registradas, la sesión 17 se puede guardar
+ok 549 - FE-75: con 16 sesiones registradas, la sesión 17 se puede guardar
+  ---
+  duration_ms: 1266.0756
+  type: 'test'
+  ...
+# Subtest: FE-75: registros simultáneos reciben números distintos y consecutivos
+ok 550 - FE-75: registros simultáneos reciben números distintos y consecutivos
+  ---
+  duration_ms: 1273.7389
+  type: 'test'
+  ...
+# Subtest: FE-75: el responsable registrado se conserva tras reasignar el caso y la autoría es de quien registra
+ok 551 - FE-75: el responsable registrado se conserva tras reasignar el caso y la autoría es de quien registra
+  ---
+  duration_ms: 849.6542
+  type: 'test'
+  ...
+# Subtest: FE-74: dos casos con 17 sesiones cada uno numeran por separado
+ok 552 - FE-74: dos casos con 17 sesiones cada uno numeran por separado
+  ---
+  duration_ms: 2997.1681
+  type: 'test'
+  ...
+# Subtest: FE-74: dos sesiones con la misma fecha se listan por número
+ok 553 - FE-74: dos sesiones con la misma fecha se listan por número
+  ---
+  duration_ms: 19.0743
+  type: 'test'
+  ...
+# Subtest: FE-74: dos altas simultáneas del mismo caso reciben números distintos
+ok 554 - FE-74: dos altas simultáneas del mismo caso reciben números distintos
+  ---
+  duration_ms: 672.1002
+  type: 'test'
+  ...
+# Subtest: FE-74: fecha inválida o evolución vacía no crean registro parcial
+ok 555 - FE-74: fecha inválida o evolución vacía no crean registro parcial
+  ---
+  duration_ms: 18.2912
+  type: 'test'
+  ...
+# Subtest: FE-74: la responsable registrada se conserva al reasignar el caso
+ok 556 - FE-74: la responsable registrada se conserva al reasignar el caso
+  ---
+  duration_ms: 16.4037
+  type: 'test'
+  ...
+# [32m✔[0m [33mConsole Ninja[0m extension is connected to [33mNest.js[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+# Subtest: FE-80: un caso sin tareas responde 200 con lista vacía
+ok 557 - FE-80: un caso sin tareas responde 200 con lista vacía
+  ---
+  duration_ms: 4018.2845
+  type: 'test'
+  ...
+# Subtest: FE-80: T1 agrega una tarea a S-A1, queda Pendiente, recortada y visible con su sesión
+ok 558 - FE-80: T1 agrega una tarea a S-A1, queda Pendiente, recortada y visible con su sesión
+  ---
+  duration_ms: 690.2206
+  type: 'test'
+  ...
+# Subtest: FE-80: cambiar a Realizada se mantiene al recargar y registra quién y cuándo cambió
+ok 559 - FE-80: cambiar a Realizada se mantiene al recargar y registra quién y cuándo cambió
+  ---
+  duration_ms: 801.4019
+  type: 'test'
+  ...
+# Subtest: FE-80: se puede volver a Pendiente, repetir el mismo estado no reescribe y todo queda auditado
+ok 560 - FE-80: se puede volver a Pendiente, repetir el mismo estado no reescribe y todo queda auditado
+  ---
+  duration_ms: 1018.1523
+  type: 'test'
+  ...
+# Subtest: FE-80: datos inválidos responden 400 y la tarea anterior se conserva
+ok 561 - FE-80: datos inválidos responden 400 y la tarea anterior se conserva
+  ---
+  duration_ms: 969.7119
+  type: 'test'
+  ...
+# Subtest: FE-80: desde A no se puede asociar una sesión del caso B ni una sesión inexistente
+ok 562 - FE-80: desde A no se puede asociar una sesión del caso B ni una sesión inexistente
+  ---
+  duration_ms: 814.2538
+  type: 'test'
+  ...
+# Subtest: FE-80: una tarea del caso B no se puede cambiar usando la ruta del caso A
+ok 563 - FE-80: una tarea del caso B no se puede cambiar usando la ruta del caso A
+  ---
+  duration_ms: 1047.0025
+  type: 'test'
+  ...
+# Subtest: FE-80: una cuenta ajena no puede crear, listar ni cambiar tareas
+ok 564 - FE-80: una cuenta ajena no puede crear, listar ni cambiar tareas
+  ---
+  duration_ms: 916.9548
+  type: 'test'
+  ...
+# Subtest: FE-80: el listado ordena las tareas según la cronología de sus sesiones
+ok 565 - FE-80: el listado ordena las tareas según la cronología de sus sesiones
+  ---
+  duration_ms: 640.5899
+  type: 'test'
+  ...
+# Subtest: FE-80: si el guardado falla no queda la tarea creada ni el cumplimiento cambiado
+ok 566 - FE-80: si el guardado falla no queda la tarea creada ni el cumplimiento cambiado
+  ---
+  duration_ms: 946.2843
+  type: 'test'
+  ...
+# Subtest: FE-80: tras reasignar el caso, la terapeuta anterior pierde acceso y se conserva quién creó la tarea
+ok 567 - FE-80: tras reasignar el caso, la terapeuta anterior pierde acceso y se conserva quién creó la tarea
+  ---
+  duration_ms: 924.1851
+  type: 'test'
+  ...
+# Subtest: FE-79: ejemplos de tarea pendiente y realizada con responsable del cambio
+ok 568 - FE-79: ejemplos de tarea pendiente y realizada con responsable del cambio
+  ---
+  duration_ms: 2475.7155
+  type: 'test'
+  ...
+# Subtest: FE-79: sin sesión, con sesión de otro caso o inexistente se rechaza
+ok 569 - FE-79: sin sesión, con sesión de otro caso o inexistente se rechaza
+  ---
+  duration_ms: 20.4036
+  type: 'test'
+  ...
+# Subtest: FE-79: mover una tarea a la sesión de otro caso se rechaza y no altera el otro caso
+ok 570 - FE-79: mover una tarea a la sesión de otro caso se rechaza y no altera el otro caso
+  ---
+  duration_ms: 16.1701
+  type: 'test'
+  ...
+# Subtest: FE-60: un caso ficticio por cada combinación de tipo, clasificación y estado
+ok 571 - FE-60: un caso ficticio por cada combinación de tipo, clasificación y estado
+  ---
+  duration_ms: 2564.7118
+  type: 'test'
+  ...
+# Subtest: FE-60: cambiar clasificación y estado conserva id, origen, número y paciente
+ok 572 - FE-60: cambiar clasificación y estado conserva id, origen, número y paciente
+  ---
+  duration_ms: 15.24
+  type: 'test'
+  ...
+# Subtest: FE-60: el origen y el número no se pueden cambiar; valores fuera de catálogo se rechazan
+ok 573 - FE-60: el origen y el número no se pueden cambiar; valores fuera de catálogo se rechazan
+  ---
+  duration_ms: 18.4905
+  type: 'test'
+  ...
+# Subtest: transacción asocia actor con parámetros, confirma y libera conexión
+ok 574 - transacción asocia actor con parámetros, confirma y libera conexión
+  ---
+  duration_ms: 3.9979
+  type: 'test'
+  ...
+# Subtest: fallo en escritura revierte, propaga error y libera conexión
+ok 575 - fallo en escritura revierte, propaga error y libera conexión
+  ---
+  duration_ms: 1.4067
+  type: 'test'
+  ...
+1..575
+# tests 578
+# suites 0
+# pass 565
+# fail 0
+# cancelled 0
+# skipped 13
+# todo 0
+# duration_ms 685455.0056

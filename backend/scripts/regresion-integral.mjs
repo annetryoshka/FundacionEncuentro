@@ -16,6 +16,8 @@ if (!['localhost', '127.0.0.1'].includes(base.hostname)) {
   process.exit(1);
 }
 
+const SUBTAREA = process.env.FE_REGRESION_SUBTAREA ?? 'FE-200';
+const CARPETA = process.env.FE_REGRESION_CARPETA ?? '../docs/pruebas/sprint-3';
 const urlDe = (db) => { const u = new URL(base); u.pathname = `/${db}`; return u.toString(); };
 const git = (args) => { try { return execSync(`git ${args}`, { encoding: 'utf8' }).trim(); } catch { return 'desconocido'; } };
 
@@ -83,7 +85,7 @@ const archivos = (await readdir('test')).filter((a) => a.endsWith('.test.mjs')).
 const integracion = correr('integracion', 'node', ['--test', '--test-force-exit', '--test-reporter=tap', '--test-concurrency=1', ...archivos], envPg);
 
 const resultado = {
-  subtarea: 'FE-200',
+  subtarea: SUBTAREA,
   fecha: new Date().toISOString(),
   commit: git('rev-parse --short HEAD'),
   rama: git('branch --show-current'),
@@ -94,9 +96,9 @@ const resultado = {
   integracion: { suites: archivos.length, ...resumenNodeTest(integracion.salida), segundos: integracion.segundos },
 };
 
-await mkdir('../docs/pruebas/sprint-3', { recursive: true });
-await writeFile('../docs/pruebas/sprint-3/regresion-integrada-resultados.json', `${JSON.stringify(resultado, null, 2)}\n`);
-await writeFile('../docs/pruebas/sprint-3/regresion-integrada-salida.txt', integracion.salida.replace(/\r/g, ''));
+await mkdir(CARPETA, { recursive: true });
+await writeFile(`${CARPETA}/regresion-integrada-resultados.json`, `${JSON.stringify(resultado, null, 2)}\n`);
+await writeFile(`${CARPETA}/regresion-integrada-salida.txt`, integracion.salida.replace(/\r/g, ''));
 
 console.log('\nResultado');
 console.table({
@@ -108,4 +110,4 @@ if (resultado.integracion.nombresFallidas.length) {
   for (const n of resultado.integracion.nombresFallidas) console.log(`  ✖ ${n}`);
 }
 console.log('\nOmitidas:', resultado.integracion.omitidas);
-console.log('Guardado en docs/pruebas/sprint-3/regresion-integrada-resultados.json');
+console.log(`Guardado en ${CARPETA}/regresion-integrada-resultados.json`);
