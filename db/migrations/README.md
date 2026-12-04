@@ -476,3 +476,11 @@ con información complementaria y eventos significativos. No rellena registros
 antiguos ni modifica informes/fotografías almacenados. La interfaz y API se
 despliegan juntas; omitir los textos nuevos conserva lo existente y `null` limpia
 el campo. Los ensayos locales no acreditan su ejecución en Supabase.
+
+## 026 · Sin permisos de anon y authenticated en public (FE-229)
+
+Aplicar `026_revocar_permisos_publicos.sql` después de 025. Quita a `anon` y `authenticated` los permisos sobre
+tablas, secuencias y funciones de `public`, y a `PUBLIC` la ejecución de funciones, también para los objetos que
+`postgres` cree después. La aplicación no usa la API de datos de Supabase (solo Auth) y el backend entra como
+`postgres`, dueño de todos los objetos: no cambia su funcionamiento. No modifica datos. Los objetos que cree
+`supabase_admin` (por ejemplo, desde el panel) siguen con los permisos por defecto de Supabase.

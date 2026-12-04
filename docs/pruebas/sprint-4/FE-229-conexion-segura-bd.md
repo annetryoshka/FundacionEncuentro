@@ -46,5 +46,12 @@ No se modificó nada en Supabase: estos puntos necesitan acuerdo del equipo y ac
 1. **Configurar `DATABASE_SSL_CA`** en el `.env` de cada integrante y en el servidor de entrega. Mientras falte, el backend avisa al arrancar.
 2. **Supabase acepta conexiones sin cifrar.** Una conexión con `ssl: false` fue aceptada. Activar *Enforce SSL on incoming connections* (Database → Settings → SSL Configuration). El backend no se ve afectado: siempre usa TLS con bases remotas.
 3. **El backend usa el rol `postgres`**, con `BYPASSRLS`, `CREATEROLE` y `CREATEDB`. Los permisos se aplican en el backend (FE-228), no en la base. Propuesta: un rol propio para la API con `BYPASSRLS` y solo lectura/escritura de datos en `public` y ejecución de funciones, sin crear tablas ni roles; las migraciones se siguen aplicando con `postgres`. Hay que probarlo con todas las suites antes de cambiar la URL.
-4. **Permisos heredados de `anon` y `authenticated`.** Conservan 336 permisos sobre tablas de `public` (los que Supabase da por defecto). Hoy no exponen datos porque RLS no tiene políticas, pero una tabla nueva sin RLS quedaría expuesta (ya pasó en el ensayo de FE-197). Propuesta: `revoke` de esos permisos y de los privilegios por defecto del esquema, como hace la 012.
+4. ~~Permisos heredados de `anon` y `authenticated`~~. **Resuelto con la 026, aplicada en Supabase el 2026-12-03.**
+   Tenían 336 permisos sobre tablas de `public` y podían ejecutar 42 de las 74 funciones. No exponían datos porque
+   RLS no tiene políticas, pero una tabla nueva sin RLS habría quedado expuesta (pasó en el ensayo de FE-197). La
+   aplicación no usa la API de datos de Supabase y todos los objetos son de `postgres`, el rol del backend.
+   Comprobado después:
+   - la API de datos con la clave anónima responde 401 en tablas y vistas y 404 en funciones;
+   - el backend responde 200 en carpetas, familia, diagnóstico, historial, sesiones, pagos, informes, genograma
+     (con descarga), indicadores, gastos, usuarios, investigación y portal (con imágenes), sin errores.
 5. Si alguna vez se publicó `DATABASE_URL` o la clave de servicio fuera del equipo, rotarlas en el panel. No se encontró evidencia de eso.
