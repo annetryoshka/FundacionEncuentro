@@ -63,7 +63,7 @@ export function TarjetaPublicacion({ publicacion, aDetalle }: Props) {
             href={contactoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja"
+            className="inline-flex min-h-11 items-center self-start text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja"
           >
             Contactar<span className="sr-only"> sobre {titulo} (se abre en otra pestaña)</span>
           </a>

@@ -32,7 +32,7 @@ export function PaginaDetallePublicacion() {
 
   return (
     <article className="mx-auto max-w-3xl space-y-6">
-      <EnlaceVolver a="/publicaciones">Ver todas las publicaciones</EnlaceVolver>
+      <EnlaceVolver a="/publicaciones" className="min-h-11">Ver todas las publicaciones</EnlaceVolver>
       <header className="space-y-3">
         <Insignia color={datos.tipo === 'campana' ? 'naranja' : 'verde'}>
           {NOMBRE_TIPO_PUBLICACION[datos.tipo]}

@@ -7,7 +7,7 @@ const ENFOQUE = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-vi
 const ANIO = new Date().getFullYear()
 
 const claseEnlace = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold ${ENFOQUE} ${isActive ? 'text-verde-oscuro underline decoration-2 underline-offset-8' : 'text-suave hover:text-verde-oscuro'}`
+  `inline-flex min-h-11 items-center rounded-full px-1.5 text-sm font-semibold sm:px-3 ${ENFOQUE} ${isActive ? 'text-verde-oscuro underline decoration-2 underline-offset-8' : 'text-suave hover:text-verde-oscuro'}`
 
 /**
  * Estructura del portal público (visitantes sin cuenta). No muestra ninguna navegación clínica.
@@ -23,14 +23,14 @@ export function PlantillaPublica({ anchoCompleto = false }: { anchoCompleto?: bo
         Saltar al contenido
       </a>
       <header className="relative z-20 border-b-4 border-naranja bg-white/95 backdrop-blur sm:sticky sm:top-0">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 sm:px-8">
-          <Link to="/" className={`flex items-center gap-2.5 rounded-full sm:gap-3 ${ENFOQUE}`}>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2.5 sm:gap-x-4 sm:px-8">
+          <Link to="/" className={`flex min-h-11 items-center gap-2.5 rounded-full sm:gap-3 ${ENFOQUE}`}>
             <Logo className="size-10 shrink-0 sm:size-11" />
             <span className="text-sm font-semibold text-verde-oscuro sm:text-base">Fundación Encuentro</span>
           </Link>
           <Link
             to="/login"
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-verde px-3.5 text-sm font-semibold whitespace-nowrap text-verde hover:bg-verde hover:text-white sm:order-last ${ENFOQUE}`}
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-verde px-3 text-sm sm:px-3.5 font-semibold whitespace-nowrap text-verde hover:bg-verde hover:text-white sm:order-last ${ENFOQUE}`}
           >
             <Icono nombre="personas" className="size-4" />
             <span className="sm:hidden" aria-hidden="true">
@@ -38,7 +38,7 @@ export function PlantillaPublica({ anchoCompleto = false }: { anchoCompleto?: bo
             </span>
             <span className="sr-only sm:not-sr-only">Ingreso del personal</span>
           </Link>
-          <nav aria-label="Portal" className="-mx-3 flex w-full items-center sm:mx-0 sm:ml-auto sm:w-auto">
+          <nav aria-label="Portal" className="-mx-1.5 flex w-full flex-wrap items-center sm:mx-0 sm:ml-auto sm:w-auto">
             <NavLink to="/" end className={claseEnlace}>
               Inicio
             </NavLink>
@@ -67,7 +67,7 @@ export function PlantillaPublica({ anchoCompleto = false }: { anchoCompleto?: bo
 }
 
 function PiePublico() {
-  const enlace = `rounded text-white/90 underline-offset-4 hover:text-white hover:underline ${ENFOQUE}`
+  const enlace = `inline-flex min-h-11 items-center rounded text-white/90 underline-offset-4 sm:min-h-0 hover:text-white hover:underline ${ENFOQUE}`
   return (
     <footer className="bg-verde-oscuro text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr]">

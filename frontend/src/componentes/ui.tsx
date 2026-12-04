@@ -54,11 +54,11 @@ export function Boton({
 }
 
 /** Enlace «Volver a …» al principio de una pantalla. */
-export function EnlaceVolver({ a, children }: { a: string; children: ReactNode }) {
+export function EnlaceVolver({ a, children, className = '' }: { a: string; children: ReactNode; className?: string }) {
   return (
     <Link
       to={a}
-      className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja"
+      className={`${className} inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-naranja-texto underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-naranja`}
     >
       <Icono nombre="atras" className="size-4" />
       {children}

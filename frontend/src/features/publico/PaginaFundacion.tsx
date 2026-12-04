@@ -302,7 +302,7 @@ function Contacto() {
                   href={INSTITUCIONAL.comoLlegar}
                   target="_blank"
                   rel="noreferrer"
-                  className={`mt-1 inline-flex items-center gap-1 rounded font-semibold text-naranja-texto underline underline-offset-4 ${ENFOQUE}`}
+                  className={`mt-1 inline-flex min-h-11 items-center gap-1 rounded font-semibold text-naranja-texto underline underline-offset-4 ${ENFOQUE}`}
                 >
                   Cómo llegar
                   <IconoInicio nombre="externo" className="size-4" />

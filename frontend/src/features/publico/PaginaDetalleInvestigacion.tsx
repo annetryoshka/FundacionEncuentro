@@ -43,7 +43,7 @@ export function PaginaDetalleInvestigacion() {
   const fecha = formatearFecha(datos.fechaPublicacion)
   return (
     <article className="mx-auto max-w-3xl space-y-6">
-      <EnlaceVolver a="/investigaciones">Ver todas las investigaciones</EnlaceVolver>
+      <EnlaceVolver a="/investigaciones" className="min-h-11">Ver todas las investigaciones</EnlaceVolver>
       <header className="space-y-3">
         <Insignia color="verde">{ETIQUETA_INVESTIGACION}</Insignia>
         <h1 className="text-3xl font-semibold break-words text-verde-oscuro">{datos.titulo}</h1>
